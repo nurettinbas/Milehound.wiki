@@ -19,6 +19,10 @@ Adding a reminder is not logging an expense. **Mark done** on a schedule closes/
 2. **Tracking & reminders** — due list, Add reminder, Mark done
 3. **Expenses** — list + Add expense
 
+### Vehicle avatar photo
+
+On vehicle info: **Add / Change** opens the atmospheric Library / Camera chooser. Choosing either presents an in-app ~70% overlay (recent gallery grid + All Photos, or live camera). After pick/capture, inline framing crops the avatar; Save writes a 256px thumb via `VehiclePhotoStore` (`photoFileName` on `VehicleProfile`). Used in lists, recording, and Live Activity.
+
 Cost charts live only on **Stats** (`VehicleCostSnapshotLoader` / Vehicle costs).
 
 ## Expense categories (picker)

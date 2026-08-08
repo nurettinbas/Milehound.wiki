@@ -50,7 +50,7 @@ Persistent models (`Trailhound/Models/`):
 | `Trip` | Trip (distance, duration, cost, derived fields) |
 | `TripPoint` | GPS points |
 | `TripStop` | Dwell / stop |
-| `VehicleProfile` | Vehicle (petrol, diesel, hybrid, EV) |
+| `VehicleProfile` | Vehicle (petrol, diesel, hybrid, EV; optional `photoFileName` avatar) |
 | `VehicleSchedule` | Care due dates / reminders (inspection, insurance, service, …) |
 | `VehicleExpense` | Paid vehicle costs (separate from schedules) |
 | `SavedPlace` | Home/work etc. + privacy radius |
@@ -87,6 +87,7 @@ Core services:
 - `GeocodingService` / `GeocodingRetryService` — offline-first reverse geocode
 - `ExportService` — JSON, CSV, GPX, KML, PDF
 - `VehiclePairingService` — Shortcuts / vehicle pairing
+- `VehiclePhotoStore` — on-disk avatar thumbs; source chooser → ~70% gallery/camera overlay → framing
 - `VehicleCareDueCalculator` / `VehicleCareSummaryStore` — due state + shared UI summary
 - `VehicleCareNotificationScheduler` — local care reminders
 - `VehicleScheduleCompletionService` — mark-done / rollover
