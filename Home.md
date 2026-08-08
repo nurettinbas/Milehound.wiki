@@ -1,6 +1,6 @@
 # Trailhound Wiki
 
-Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, and every mile kept on device.
+Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, vehicle care reminders & expenses, and every mile kept on device.
 
 ## Pages
 
@@ -8,6 +8,7 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, and 
 |------|-------------|
 | [Setup](Setup) | Development setup, signing, tests, Shortcuts |
 | [Architecture](Architecture) | Project layout, data layer, recording stack |
+| [Vehicle Care](Vehicle-Care) | Reminders vs expenses, notifications, V13 models |
 | [Contributing](Contributing) | How to contribute (issues, PRs, conventions) |
 
 ## Also in the repo
@@ -16,6 +17,7 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, and 
 - [Battery optimization](https://github.com/nurettinbas/Trailhound/blob/main/docs/BATTERY_OPTIMIZATION.md)
 - [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md)
 - [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md)
+- [Vehicle care plan (TR)](https://github.com/nurettinbas/Trailhound/blob/main/docs/VEHICLE_CARE_PLAN.md)
 
 ---
 

@@ -1,0 +1,60 @@
+# Vehicle care & expenses
+
+Track due dates (reminders) and paid costs (expenses) per vehicle. Shipped with schema **V13**.
+
+**Entry point:** Vehicles tab → vehicle detail (single screen).
+
+## Two layers (do not mix)
+
+| Layer | Purpose | Model |
+|-------|---------|-------|
+| **Tracking & reminders** | Inspection, insurance, comprehensive cover, service due dates + local push | `VehicleSchedule` |
+| **Expenses** | Amount paid (separate ledger) | `VehicleExpense` |
+
+Adding a reminder is not logging an expense. **Mark done** on a schedule closes/rolls the due date and can optionally create an expense. **Add expense** only writes a cost row.
+
+## Screen order
+
+1. **Vehicle info** — profile draft + Save (`PairingVehicleEditorForm` embedded)
+2. **Tracking & reminders** — due list, Add reminder, Mark done
+3. **Expenses** — list + Add expense
+
+Cost charts live only on **Stats** (`VehicleCostSnapshotLoader` / Vehicle costs).
+
+## Expense categories (picker)
+
+Fuel · Comprehensive · Service · Inspection · Breakdown · Accessory · Other
+
+Legacy raw values (`insurance`, `tax`, `parking`, `parts`) map on read; no extra schema bump.
+
+## Notifications
+
+- Service / inspection: **30 / 7 / 1** days before
+- Insurance / comprehensive: **7 / 1** days before
+- Overdue: red **in-app banner** on Trips (no push spam)
+
+Tap notification → open that vehicle’s care screen (`VehicleCareNotificationScheduler` / `TabSelection.openVehicleCare`).
+
+## Key types
+
+| Area | Types |
+|------|--------|
+| Models | `VehicleSchedule`, `VehicleExpense`, `VehicleCareEnums` |
+| Due / summary | `VehicleCareDueCalculator`, `VehicleCareSummaryStore` |
+| Notifications | `VehicleCareNotificationScheduler` |
+| Complete schedule | `VehicleScheduleCompletionService` |
+| Stats costs | `VehicleCostSnapshot`, `VehicleCostSnapshotLoader` |
+| UI | `Views/VehicleCare/*`, banner on trip list, recording service badge |
+
+## Performance notes
+
+- Profile edits: draft + Save
+- Due state: `VehicleCareSummaryStore` (shared summary, not heavy per-row work)
+- Mini cost chart: debounce; avoid faulting trip GPS points
+- Charts use glass / brand colors (no rainbow series)
+
+## Related
+
+- Repo plan (TR): [VEHICLE_CARE_PLAN.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/VEHICLE_CARE_PLAN.md)
+- TestFlight checks: [TESTFLIGHT_RELEASE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md) → Araç bakım & masraf
+- Architecture data layer: [Architecture](Architecture)

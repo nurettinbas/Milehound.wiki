@@ -87,12 +87,13 @@ CI runs the same script on every push and pull request to `main` via `.github/wo
 | Permission | Used for |
 |------------|----------|
 | Location (Always / When In Use) | Route and background recording |
-| Notifications | Trip started/ended alerts |
+| Notifications | Trip started/ended alerts; vehicle care due reminders |
 | Face ID (optional) | App lock |
 | Shortcuts (system) | Auto-start/stop |
 
 ## Next steps
 
 - Architecture: [Architecture](Architecture)
+- Vehicle care: [Vehicle Care](Vehicle-Care)
 - Contributing: [Contributing](Contributing)
 - Release checklist: [TestFlight](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md)
