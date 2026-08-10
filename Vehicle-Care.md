@@ -33,9 +33,12 @@ Legacy raw values (`insurance`, `tax`, `parking`, `parts`) map on read; no extra
 
 ## Notifications
 
-- Service / inspection: **30 / 7 / 1** days before
-- Insurance / comprehensive: **7 / 1** days before
-- Overdue: red **in-app banner** on Trips (no push spam)
+Staged ladder (each stage at most once; no daily spam):
+
+- Service / inspection / custom: **30 days** → **1 week** → **due day** → **one overdue** (morning after due)
+- Insurance / comprehensive: **1 week** → **due day** → **one overdue**
+- OS push + in-app inbox; overdue catch-up fires once if the due date already passed when the app opens
+- Overdue also shows as a red **in-app banner** on Trips
 
 Tap notification → open that vehicle’s care screen (`VehicleCareNotificationScheduler` / `TabSelection.openVehicleCare`).
 
@@ -45,7 +48,7 @@ Tap notification → open that vehicle’s care screen (`VehicleCareNotification
 |------|--------|
 | Models | `VehicleSchedule`, `VehicleExpense`, `VehicleCareEnums` |
 | Due / summary | `VehicleCareDueCalculator`, `VehicleCareSummaryStore` |
-| Notifications | `VehicleCareNotificationScheduler` |
+| Notifications | `CareReminderPlanner`, `VehicleCareNotificationScheduler` |
 | Complete schedule | `VehicleScheduleCompletionService` |
 | Stats costs | `VehicleCostSnapshot`, `VehicleCostSnapshotLoader` |
 | UI | `Views/VehicleCare/*`, banner on trip list, recording service badge |
