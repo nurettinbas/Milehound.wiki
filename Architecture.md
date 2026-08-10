@@ -100,6 +100,14 @@ Core services:
 - **ViewModels:** List paging, detail reveal, stats snapshot, `VehicleCostSnapshotLoader`
 - **L10n:** `Localizable.xcstrings` (TR + EN)
 
+## Trip & Stats filters
+
+- Trips and Stats keep **independent** filter state (not synced across tabs).
+- Shared chips/pickers: date (Trips), period (Stats), category, vehicle, and **favorite place**.
+- Favorite place matches a trip when `startPlaceName` **or** `endPlaceName` equals the selected `SavedPlace.name` (no place ID on `Trip`; no schema change).
+- Stats: category / vehicle / place scope summary **and** chart series; the monthly goal ring stays unfiltered.
+- Performance: place filter on Stats forces the trip fetch path (rollups have no place dimension); see [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md).
+
 ## Extensions and intents
 
 - **App Intents:** Start / Pause / Resume / End trip
