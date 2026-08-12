@@ -11,12 +11,12 @@ Track due dates (reminders) and paid costs (expenses) per vehicle. Shipped with 
 | **Tracking & reminders** | Inspection, insurance, comprehensive cover, service due dates + local push | `VehicleSchedule` |
 | **Expenses** | Amount paid (separate ledger) | `VehicleExpense` |
 
-Adding a reminder is not logging an expense. **Mark done** on a schedule closes/rolls the due date and can optionally create an expense. **Add expense** only writes a cost row.
+Adding a reminder is not logging an expense. **Mark done** (visible checkmark on the reminder row, or leading swipe) opens completion, logs the cost, and rolls the next due date. **Add expense** only writes a cost row.
 
 ## Screen order
 
 1. **Vehicle info** — profile draft + Save (`PairingVehicleEditorForm` embedded)
-2. **Tracking & reminders** — due list, Add reminder, Mark done
+2. **Tracking & reminders** — due list, Add reminder, Done on each row
 3. **Expenses** — list + Add expense
 
 ### Vehicle avatar photo
