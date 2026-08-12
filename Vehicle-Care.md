@@ -62,6 +62,6 @@ Tap notification → open that vehicle’s care screen (`VehicleCareNotification
 
 ## Related
 
-- Repo plan (TR): [VEHICLE_CARE_PLAN.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/VEHICLE_CARE_PLAN.md)
-- TestFlight checks: [TESTFLIGHT_RELEASE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md) → Araç bakım & masraf
+- Repo plan: [VEHICLE_CARE_PLAN.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/VEHICLE_CARE_PLAN.md)
+- TestFlight checks: [TESTFLIGHT_RELEASE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md) → Vehicle care & expenses
 - Architecture data layer: [Architecture](Architecture)
