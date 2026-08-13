@@ -96,7 +96,7 @@ Core services:
 
 ## UI layer
 
-- **Views:** Trip list (care overdue banner), detail (MapKit polyline), active recording, stats (Swift Charts + vehicle cost charts), settings, Pairing, Vehicle care detail / editors
+- **Views:** Trip list (care overdue banner), detail (MapKit polyline), active recording, **live follow map** (recording card expands via a cheap solid fill, then MapKit fades in; close reverses), stats (Swift Charts + vehicle cost charts), settings, Pairing, Vehicle care detail / editors
 - **ViewModels:** List paging, detail reveal, stats snapshot, `VehicleCostSnapshotLoader`
 - **L10n:** `Localizable.xcstrings` (TR + EN)
 
