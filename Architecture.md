@@ -31,7 +31,7 @@ Trailhound/
 ├── Views/            # SwiftUI screens (Pairing, VehicleCare, …)
 ├── ViewModels/       # List, detail, stats, vehicle cost snapshots
 ├── Intents/          # App Intents / Siri Shortcuts
-└── Utilities/        # L10n, migration, ModelContainer, PDF, …
+└── Utilities/        # L10n, migration, ModelContainer, PDF, live-follow camera/presentation, …
 
 TrailhoundShared/     # App Group bridge
 TrailhoundWidget/     # Widget + Live Activity
@@ -96,7 +96,7 @@ Core services:
 
 ## UI layer
 
-- **Views:** Trip list (care overdue banner), detail (MapKit polyline), active recording, **live follow map** (transparent cover; vehicle↔puck hero flight + MapKit fade — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts), settings, Pairing, Vehicle care detail / editors
+- **Views:** Trip list (care overdue banner), detail (MapKit polyline), active recording, **live follow map** (transparent cover; vehicle↔puck hero flight + MapKit fade; `LiveFollowCamera` heading follow — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts), settings, Pairing, Vehicle care detail / editors
 - **ViewModels:** List paging, detail reveal, stats snapshot, `VehicleCostSnapshotLoader`
 - **L10n:** `Localizable.xcstrings` (TR + EN)
 
@@ -121,7 +121,7 @@ Product decision for auto start/stop: not in-app Bluetooth audio-route; **Shortc
 
 | Target | Contents |
 |--------|----------|
-| `TrailhoundTests` | Recording, pairing, data/migration, ViewModels, export, utilities, VehicleCare |
+| `TrailhoundTests` | Recording, pairing, data/migration, ViewModels, export, utilities (incl. live follow), VehicleCare |
 | `TrailhoundUITests` | UI smoke |
 | `scripts/run_tests.sh` | Single entry for local + CI |
 
