@@ -13,7 +13,7 @@ How to run Trailhound for local development.
 | **Bundle IDs** | `com.trailhound.app` · widget: `com.trailhound.app.widget` |
 | **App Group** | `group.com.trailhound.app` |
 
-**iOS 17 is required** — SwiftData, App Intents, Live Activities, and modern WidgetKit need this version.
+**iOS 17 is required** — SwiftData, App Intents, and modern WidgetKit need this version. **Live Activity / CarPlay dashboard tile** needs **iOS 18** (`activityFamily.small` four-column layout).
 
 ## Open the project
 
