@@ -2,27 +2,33 @@
 
 Optional full-screen MapKit view while a trip is recording. Open it from the **map control on the Trips recording card**.
 
-No schema change — presentation and camera math only. Existing trip data is untouched.
+No schema change — presentation, camera math, and session-local pins only. Existing trip data is untouched (manual pauses ≥5s may append a `TripStop` for trip-detail consistency).
 
 ## Product flow
 
 1. Tap the map button on the active recording card.
 2. A transparent `fullScreenCover` presents (system slide disabled).
 3. Map fades in while the road **vehicle mark** flies into the follow **nav puck** (curved side-sweep).
-4. On the map: heading follow, live breadcrumb, **3D / 2D** toggle, recenter after pan, pause / resume / stop.
-5. Close (**X**) reverses the hero flight back to the list-card vehicle while the map and chrome fade out.
-6. **Stop** from the map skips the reverse morph and plays end credits on the list.
+4. On the map: Maps-style heading follow (puck lower-center, look-ahead), live breadcrumb, **start / pause / stop pins**, **3D / 2D** toggle, recenter after pan, pause / resume / stop.
+5. While the cover is open the **screen stays awake** (idle timer disabled); closing the map restores auto-lock.
+6. Close (**X**) reverses the hero flight back to the list-card vehicle while the map and chrome fade out.
+7. **Stop** from the map skips the reverse morph and plays end credits on the list.
 
-While the cover is open, the card’s road `TimelineView` stays paused. **Reduce Motion** opens and closes instantly settled (no hero flight).
+While the cover is open, the card’s road `TimelineView` stays paused. **Reduce Motion** opens and closes instantly settled (no hero flight / no pose interpolation).
 
-Heading only advances when GPS course is trustworthy and speed is high enough (~5 km/h); otherwise the last good heading is held so the map does not spin at a light. The camera looks a short distance ahead of the vehicle (CarPlay-style).
+Heading only advances when GPS course is trustworthy and speed is high enough (~5 km/h); otherwise the last good heading is held so the map does not spin at a light. Between GPS fixes the published pose dead-reckons (capped) and blends heading with a time constant so turns feel continuous rather than 4 Hz jumps.
 
 ## Presentation (implementation)
 
 | Piece | Role |
 |-------|------|
-| `LiveFollowMapView` | Cover UI, open/close choreography, map + HUD, breadcrumb polylines |
-| `LiveFollowCamera` | Follow pose: heading hold, look-ahead, 3D/2D pitch & distance |
+| `LiveFollowMapView` | Cover UI, open/close choreography, HUD, idle lock, display-link loop |
+| `LiveFollowMapKitView` | `MKMapView` host: `setCamera(animated: false)`, polylines, pins, puck |
+| `LiveFollowSession` | Reference-type session so 60 fps pose writes stay off the SwiftUI graph |
+| `LiveFollowCamera` | Target (GPS) + published pose: dead-reckon, time-constant heading, look-ahead, 3D/2D |
+| `DisplayLinkClock` | `CADisplayLink` → `dt` for the interpolator |
+| `ScreenIdleLock` | Ref-counted `isIdleTimerDisabled` while the cover is visible |
+| `LiveFollowMapPin` | Start / pause / trip-stop pin model for the live map |
 | `LiveFollowPresentation` | Source/dest rects, hero flight Bezier, HUD morph math |
 | `RecordingCardAnchor` | Card + vehicle mark global frames from `ActiveTripView` |
 | `TrailhoundMotion.liveFollowReveal` | Shared ease-in-out (~1.05s) for map/hero/chrome |
@@ -30,31 +36,39 @@ Heading only advances when GPS course is trustworthy and speed is high enough (~
 
 Open sequence (high level):
 
-1. Write follow camera **before** Map mounts (`disablesAnimations`) so MapKit does not fly world → local.
+1. Bootstrap follow pose **before** Map mounts so MapKit does not fly world → local.
 2. Fade map opacity + chrome + vehicle→puck hero together.
-3. Crossfade handoff: hide hero, show map annotation puck.
-4. Enable follow-camera easing only after `openSettled`.
+3. Crossfade handoff: hide hero, show map puck annotation.
+4. After `openSettled`, display-link ticks advance the camera (no SwiftUI `withAnimation` on camera).
 
-Close is the reverse: hide puck, show hero at puck, fly back to the card vehicle, fade map/chrome.
+Close stops the display link, releases the idle lock, then reverses the hero.
 
-Hero path uses a quadratic Bezier (`heroFlightPoint`); placement is driven by `LiveFollowHeroArcPlacement` (`AnimatableModifier`) so progress samples the curve each frame.
+Live breadcrumb polylines are decimated via `RouteDisplayPath` (max 1500 points) and updated incrementally on the MapKit host — stored trip points are never rewritten.
 
-Live breadcrumb polylines are decimated via `RouteDisplayPath` (max 1500 points) and split on GPS gaps — stored trip points are never rewritten.
+## Pins
+
+| Pin | When |
+|-----|------|
+| Start (green flag) | First live breadcrumb point |
+| Pause (orange) | Each user pause; stays after resume |
+| Trip stop (orange) | Automatic dwell stops + user pauses ≥5s persisted as `TripStop` |
 
 ## Tests
 
 Unit (in `TrailhoundTests`):
 
-- `LiveFollowCameraTests` — heading hold, pause freeze, smoothing, 3D/2D pose, recenter
+- `LiveFollowCameraTests` — interpolator, dead-reckon cap, pause freeze, 3D/2D lerp, Reduce Motion snap
 - `LiveFollowPresentationTests` — HUD/hero rects, Reduce Motion start, close morph
 - `LiveFollowMapViewTests` — breadcrumb segment assembly
+- `LiveFollowMapPinTests` — start once, pause accumulate, resume keeps pins
+- `ScreenIdleLockTests` — retain/release refcount
 - `AppSettingsLiveFollowMapTests` — 3D preference default + persist
 
-Device checks live in `DeviceTestChecklist` and [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md).
+Device checks live in `DeviceTestChecklist` and [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md) (smooth follow, keep-awake, start/pause pins).
 
 ## Related repo docs
 
-- [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md) — recording card + live follow cost
+- [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md) — display-link + MKMapView camera path
 - [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md) — device checks for follow feel
 
 ## See also

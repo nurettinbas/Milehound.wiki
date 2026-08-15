@@ -96,7 +96,7 @@ Core services:
 
 ## UI layer
 
-- **Views:** Trip list (care overdue banner), detail (MapKit polyline), active recording, **live follow map** (transparent cover; vehicle↔puck hero flight + MapKit fade; `LiveFollowCamera` heading follow — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts), settings, Pairing, Vehicle care detail / editors
+- **Views:** Trip list (care overdue banner), detail (MapKit polyline), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` + display-link camera; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts), settings, Pairing, Vehicle care detail / editors
 - **ViewModels:** List paging, detail reveal, stats snapshot, `VehicleCostSnapshotLoader`
 - **L10n:** `Localizable.xcstrings` (TR + EN)
 
