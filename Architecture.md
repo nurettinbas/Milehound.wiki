@@ -47,7 +47,7 @@ Persistent models (`Trailhound/Models/`):
 
 | Model | Role |
 |-------|------|
-| `Trip` | Trip (distance, duration, cost, derived fields) |
+| `Trip` | Trip (distance, duration, cost, night/cruise/stop derived fields) |
 | `TripPoint` | GPS points |
 | `TripStop` | Dwell / stop |
 | `VehicleProfile` | Vehicle (petrol, diesel, hybrid, EV; optional `photoFileName` avatar) |
@@ -56,7 +56,7 @@ Persistent models (`Trailhound/Models/`):
 | `SavedPlace` | Home/work etc. + privacy radius |
 | `UserCategory` | Personal / business / custom categories |
 | `MatchedRoutePoint` | Frequent-route matching |
-| `TripDailyRollup` | Daily aggregate (derived) |
+| `TripDailyRollup` | Daily aggregate (derived; includes cruise/stop totals) |
 
 Supporting enums: `VehicleCareEnums` (`VehicleScheduleKind`, `VehicleExpenseCategory`, due state helpers).
 
@@ -64,10 +64,11 @@ Product rules for schedules vs expenses: [Vehicle Care](Vehicle-Care).
 
 ### Schema and migration
 
-- Version: `ModelContainerFactory.currentSchemaVersion` (currently **13**)
-- Schemas: `TrailhoundSchemaMigration.swift` (`TrailhoundSchemaV5` … `V13`)
+- Version: `ModelContainerFactory.currentSchemaVersion` (currently **15**)
+- Schemas: `TrailhoundSchemaMigration.swift` (`TrailhoundSchemaV5` … `V15`)
 - Production container: `ModelContainerFactory.makeSafe()` — on-disk store `Trailhound.store`
 - Tests: `makeInMemory()` and migration-plan tests (incl. vehicle-care migration coverage)
+- **V15:** optional cruise / stop derived fields on `Trip` (`cruiseSpeedKmh`, `cruiseDurationSeconds`, `stopDurationSeconds`) plus matching totals on `TripDailyRollup`; backfilled by `TripDerivedBackfillService`, rollups rebuilt (`rebuildVersion` 3). Shown on trip detail and Stats (summary cards + daily charts).
 
 **User data is sacred.** Adding, removing, or renaming `@Model` properties requires a versioned migration. Resetting the store on a normal release is not acceptable; `resetStoreWithBackup()` is last-resort disaster recovery only. If the store cannot open, prefer a clear error and Settings backup restore over a silent empty database.
 
@@ -96,7 +97,7 @@ Core services:
 
 ## UI layer
 
-- **Views:** Trip list (care overdue banner), detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` + display-link camera; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts), settings, Pairing, Vehicle care detail / editors
+- **Views:** Trip list (care overdue banner), detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable; summary includes cruise speed and stop time), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` + display-link camera; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts + daily cruise/stop), settings, Pairing, Vehicle care detail / editors
 - **ViewModels:** List paging, detail reveal, stats snapshot, `VehicleCostSnapshotLoader`
 - **L10n:** `Localizable.xcstrings` (TR + EN)
 
