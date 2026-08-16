@@ -8,7 +8,7 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, vehi
 |------|-------------|
 | [Setup](Setup) | Development setup, signing, tests, Shortcuts |
 | [Architecture](Architecture) | Project layout, data layer, recording stack |
-| [Live Follow](Live-Follow) | Maps-style smooth follow, keep-awake, start/pause pins |
+| [Live Follow](Live-Follow) | Maps-style smooth follow, vehicle mark at screen center, keep-awake, start/pause pins |
 | [Vehicle Care](Vehicle-Care) | Reminders vs expenses, notifications, V13 models |
 | [Contributing](Contributing) | How to contribute (issues, PRs, conventions) |
 

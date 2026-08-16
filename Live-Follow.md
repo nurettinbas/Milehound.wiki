@@ -9,7 +9,7 @@ No schema change — presentation, camera math, and session-local pins only. Exi
 1. Tap the map button on the active recording card.
 2. A transparent `fullScreenCover` presents (system slide disabled).
 3. Map fades in while the road **vehicle mark** flies into the follow **nav puck** (curved side-sweep).
-4. On the map: Maps-style heading follow (puck lower-center, look-ahead), live breadcrumb, **start / pause / stop pins**, **3D / 2D** toggle, recenter after pan, pause / resume / stop.
+4. On the map: Maps-style heading follow with the **vehicle mark locked to screen center**, live breadcrumb, **start / pause / stop pins**, **3D / 2D** toggle, recenter after pan, pause / resume / stop.
 5. While the cover is open the **screen stays awake** (idle timer disabled); closing the map restores auto-lock.
 6. Close (**X**) reverses the hero flight back to the list-card vehicle while the map and chrome fade out.
 7. **Stop** from the map skips the reverse morph and plays end credits on the list.
@@ -25,7 +25,7 @@ Heading only advances when GPS course is trustworthy and speed is high enough (~
 | `LiveFollowMapView` | Cover UI, open/close choreography, HUD, idle lock, display-link loop |
 | `LiveFollowMapKitView` | `MKMapView` host: `setCamera(animated: false)`, polylines, pins, puck |
 | `LiveFollowSession` | Reference-type session so 60 fps pose writes stay off the SwiftUI graph |
-| `LiveFollowCamera` | Target (GPS) + published pose: dead-reckon, time-constant heading, look-ahead, 3D/2D |
+| `LiveFollowCamera` | Target (GPS) + published pose: dead-reckon, time-constant heading, camera on the vehicle (screen-center puck), 3D/2D |
 | `DisplayLinkClock` | `CADisplayLink` → `dt` for the interpolator |
 | `ScreenIdleLock` | Ref-counted `isIdleTimerDisabled` while the cover is visible |
 | `LiveFollowMapPin` | Start / pause / trip-stop pin model for the live map |
@@ -57,8 +57,8 @@ Live breadcrumb polylines are decimated via `RouteDisplayPath` (max 1500 points)
 
 Unit (in `TrailhoundTests`):
 
-- `LiveFollowCameraTests` — interpolator, dead-reckon cap, pause freeze, 3D/2D lerp, Reduce Motion snap
-- `LiveFollowPresentationTests` — HUD/hero rects, Reduce Motion start, close morph
+- `LiveFollowCameraTests` — interpolator, dead-reckon cap, pause freeze, camera-on-vehicle, 3D/2D lerp, Reduce Motion snap
+- `LiveFollowPresentationTests` — HUD/hero rects, screen-center puck, Reduce Motion start, close morph
 - `LiveFollowMapViewTests` — breadcrumb segment assembly
 - `LiveFollowMapPinTests` — start once, pause accumulate, resume keeps pins
 - `ScreenIdleLockTests` — retain/release refcount
