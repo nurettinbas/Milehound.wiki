@@ -47,7 +47,7 @@ Persistent models (`Trailhound/Models/`):
 
 | Model | Role |
 |-------|------|
-| `Trip` | Trip (distance, duration, cost, night/cruise/stop derived fields) |
+| `Trip` | Trip (distance, duration, estimated fuel cost, optional per-trip consumption/unit price, night/cruise/stop derived fields) |
 | `TripPoint` | GPS points |
 | `TripStop` | Dwell / stop |
 | `VehicleProfile` | Vehicle (petrol, diesel, hybrid, EV; optional `photoFileName` avatar) |
@@ -64,11 +64,12 @@ Product rules for schedules vs expenses: [Vehicle Care](Vehicle-Care).
 
 ### Schema and migration
 
-- Version: `ModelContainerFactory.currentSchemaVersion` (currently **15**)
-- Schemas: `TrailhoundSchemaMigration.swift` (`TrailhoundSchemaV5` … `V15`)
+- Version: `ModelContainerFactory.currentSchemaVersion` (currently **16**)
+- Schemas: `TrailhoundSchemaMigration.swift` (`TrailhoundSchemaV5` … `V16`)
 - Production container: `ModelContainerFactory.makeSafe()` — on-disk store `Trailhound.store`
 - Tests: `makeInMemory()` and migration-plan tests (incl. vehicle-care migration coverage)
 - **V15:** optional cruise / stop derived fields on `Trip` (`cruiseSpeedKmh`, `cruiseDurationSeconds`, `stopDurationSeconds`) plus matching totals on `TripDailyRollup`; backfilled by `TripDerivedBackfillService`, rollups rebuilt (`rebuildVersion` 3). Shown on trip detail and Stats (summary cards + daily charts).
+- **V16:** optional per-trip fuel estimate inputs on `Trip` (`fuelConsumptionPer100`, `fuelUnitPrice`). Additive only — existing trips keep stored `estimatedFuelCost` until re-saved. Defaults come from the vehicle’s average consumption and Settings fuel/charge price; trip detail can override them so cost = distance × consumption × unit price for that trip only (`FuelCostCalculator`).
 
 **User data is sacred.** Adding, removing, or renaming `@Model` properties requires a versioned migration. Resetting the store on a normal release is not acceptable; `resetStoreWithBackup()` is last-resort disaster recovery only. If the store cannot open, prefer a clear error and Settings backup restore over a silent empty database.
 
@@ -97,7 +98,7 @@ Core services:
 
 ## UI layer
 
-- **Views:** Trip list (care overdue banner), detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable; summary includes cruise speed and stop time), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` + display-link camera; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts + daily cruise/stop), settings, Pairing, Vehicle care detail / editors
+- **Views:** Trip list (care overdue banner), detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable; summary includes cruise speed and stop time; editable per-trip fuel consumption and unit price), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` + display-link camera; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts + daily cruise/stop), settings, Pairing, Vehicle care detail / editors
 - **ViewModels:** List paging, detail reveal, stats snapshot, `VehicleCostSnapshotLoader`
 - **L10n:** `Localizable.xcstrings` (TR + EN)
 
