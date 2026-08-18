@@ -9,7 +9,7 @@ No schema change — presentation, camera math, and session-local pins only. Exi
 1. Tap the map button on the active recording card.
 2. A transparent `fullScreenCover` presents (system slide disabled).
 3. Map fades in while the road **vehicle mark** flies into the follow **nav puck** (curved side-sweep).
-4. On the map: Maps-style heading follow with the **vehicle mark locked to screen center**, a **smooth traveled path** sampled at display rate (not GPS-rate kinks) that tucks under the heading chevron, **start / pause / stop pins**, **3D / 2D** toggle, recenter after pan, pause / resume / stop.
+4. On the map: Maps-style heading follow with the **vehicle mark locked to screen center** while following, a **single draped blue traveled path** that grows with the puck (visible as soon as two points exist), **start / pause / stop pins**, **3D / 2D** toggle. Panning the map unlocks the camera; the trail and puck keep advancing with GPS. Recenter re-locks follow without clearing the trail. Pause / resume / stop stay on the HUD.
 5. While the cover is open the **screen stays awake** (idle timer disabled); closing the map restores auto-lock.
 6. Close (**X**) reverses the hero flight back to the list-card vehicle while the map and chrome fade out.
 7. **Stop** from the map skips the reverse morph and plays end credits on the list.
@@ -23,7 +23,7 @@ Heading only advances when GPS course is trustworthy and speed is high enough (~
 | Piece | Role |
 |-------|------|
 | `LiveFollowMapView` | Cover UI, open/close choreography, HUD, idle lock, display-link loop |
-| `LiveFollowMapKitView` | `MKMapView` host: `setCamera(animated: false)`, screen-space traveled stroke, pins, puck |
+| `LiveFollowMapKitView` | `MKMapView` host: `setCamera(animated: false)` while following, one `MKOverlay` traveled path, pins, puck annotation |
 | `LiveFollowSession` | Reference-type session so 60 fps pose writes stay off the SwiftUI graph |
 | `LiveFollowCamera` | Target (GPS) + published pose: dead-reckon, time-constant heading, camera on the vehicle (screen-center puck), 3D/2D |
 | `DisplayLinkClock` | `CADisplayLink` → `dt` for the interpolator |
@@ -39,11 +39,11 @@ Open sequence (high level):
 1. Bootstrap follow pose **before** Map mounts so MapKit does not fly world → local.
 2. Fade map opacity + chrome + vehicle→puck hero together.
 3. Crossfade handoff: hide hero, show map puck annotation.
-4. After `openSettled`, display-link ticks advance the camera (no SwiftUI `withAnimation` on camera).
+4. Display-link ticks advance the interpolated vehicle (puck + path tip) immediately; after `openSettled`, they also write `map.camera` while following (no SwiftUI `withAnimation` on camera).
 
 Close stops the display link, releases the idle lock, then reverses the hero.
 
-The traveled path is drawn in **screen space** (`CAShapeLayer` on the map host) at constant point width — not as a MapKit overlay that thickens with pitch. Aged GPS body plus a display-rate tail; newest GPS vertices are held back; the tip joins the chevron in screen space. Stored trip points are never rewritten.
+The traveled path is a **single MapKit overlay** (`.aboveRoads`). One renderer strokes a white casing then the blue solid on the same path — no duplicate blue line. GPS body updates ~1 Hz; an interpolated tip follows `LiveFollowCamera` between fixes. There is no GPS hold-back window (two points are enough to draw). Real GPS gaps stay split (no bird-flight chord). Stored trip points are never rewritten. After the user pans, follow camera stops but the overlay and puck annotation keep updating.
 
 ## Pins
 
@@ -57,10 +57,10 @@ The traveled path is drawn in **screen space** (`CAShapeLayer` on the map host) 
 
 Unit (in `TrailhoundTests`):
 
-- `LiveFollowCameraTests` — interpolator, dead-reckon cap, pause freeze, camera-on-vehicle, 3D/2D lerp, Reduce Motion snap
+- `LiveFollowCameraTests` — interpolator, dead-reckon cap, pause freeze, camera-on-vehicle, 3D/2D lerp, Reduce Motion snap, pose ticks while not following
 - `LiveFollowPresentationTests` — HUD/hero rects, screen-center puck, Reduce Motion start, close morph
 - `LiveFollowMapViewTests` — breadcrumb segment assembly
-- `LiveFollowMapPinTests` — start once, pause accumulate, resume keeps pins, growing route tip
+- `LiveFollowMapPinTests` — start once, pause accumulate, resume keeps pins, growing route (two points, one stroke, gap split, no hold-back)
 - `ScreenIdleLockTests` — retain/release refcount
 - `AppSettingsLiveFollowMapTests` — 3D preference default + persist
 
