@@ -9,7 +9,7 @@ No schema change — presentation, camera math, and session-local pins only. Exi
 1. Tap the map button on the active recording card.
 2. A transparent `fullScreenCover` presents (system slide disabled).
 3. Map fades in while the road **vehicle mark** flies into the follow **nav puck** (curved side-sweep).
-4. On the map: Maps-style heading follow with the **vehicle mark locked to screen center**, a **continuous traveled path** that grows with the puck, **start / pause / stop pins**, **3D / 2D** toggle, recenter after pan, pause / resume / stop.
+4. On the map: Maps-style heading follow with the **vehicle mark locked to screen center**, a **continuous traveled path** that tucks under the heading chevron (not through the photo), **start / pause / stop pins**, **3D / 2D** toggle, recenter after pan, pause / resume / stop.
 5. While the cover is open the **screen stays awake** (idle timer disabled); closing the map restores auto-lock.
 6. Close (**X**) reverses the hero flight back to the list-card vehicle while the map and chrome fade out.
 7. **Stop** from the map skips the reverse morph and plays end credits on the list.
@@ -43,7 +43,7 @@ Open sequence (high level):
 
 Close stops the display link, releases the idle lock, then reverses the hero.
 
-The traveled path is one growing overlay: committed breadcrumbs plus the interpolated vehicle as the last vertex. Display ticks only move that tip. Completed older runs may be decimated; the live tail stays raw so the stroke does not jump. Stored trip points are never rewritten.
+The traveled path is one growing overlay: committed breadcrumbs plus a tip under the chevron (not through the photo circle). Display ticks only move that tip. Completed older runs may be decimated; the live tail stays raw so the stroke does not jump. Stored trip points are never rewritten.
 
 ## Pins
 
