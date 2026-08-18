@@ -23,7 +23,7 @@ Heading only advances when GPS course is trustworthy and speed is high enough (~
 | Piece | Role |
 |-------|------|
 | `LiveFollowMapView` | Cover UI, open/close choreography, HUD, idle lock, display-link loop |
-| `LiveFollowMapKitView` | `MKMapView` host: `setCamera(animated: false)`, one growing route stroke, pins, puck |
+| `LiveFollowMapKitView` | `MKMapView` host: `setCamera(animated: false)`, screen-space traveled stroke, pins, puck |
 | `LiveFollowSession` | Reference-type session so 60 fps pose writes stay off the SwiftUI graph |
 | `LiveFollowCamera` | Target (GPS) + published pose: dead-reckon, time-constant heading, camera on the vehicle (screen-center puck), 3D/2D |
 | `DisplayLinkClock` | `CADisplayLink` → `dt` for the interpolator |
@@ -43,7 +43,7 @@ Open sequence (high level):
 
 Close stops the display link, releases the idle lock, then reverses the hero.
 
-The traveled path is one growing overlay: aged GPS body plus a display-rate interpolated tail. Newest GPS vertices are held back so they cannot snap the hinge; display ticks append ~0.4 m samples and only invalidate the last segment. The tip sits a few meters behind the vehicle along heading so it tucks under the chevron. Stored trip points are never rewritten.
+The traveled path is drawn in **screen space** (`CAShapeLayer` on the map host) at constant point width — not as a MapKit overlay that thickens with pitch. Aged GPS body plus a display-rate tail; newest GPS vertices are held back; the tip joins the chevron in screen space. Stored trip points are never rewritten.
 
 ## Pins
 
