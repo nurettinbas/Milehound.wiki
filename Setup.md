@@ -76,6 +76,7 @@ CI runs the same script on every push and pull request to `main` via `.github/wo
 1. In Trailhound open **Pairing** → follow **Auto-start with Shortcuts**  
    or add Trailhound actions in the **Shortcuts** app: *Start trip*, *Pause trip*, *Resume trip*, *End trip*
 2. For hands-free start/stop, create Personal Automations (Bluetooth / CarPlay / Wi‑Fi connect & disconnect)
+3. On each **Start trip** action, optionally set **Vehicle** so one trigger (e.g. CarPlay) can assign your car and another (e.g. Bluetooth) your bike. Leave empty to use the default / last-selected vehicle.
 
 **Siri (EN):** “Start trip in Trailhound”  
 **Siri (TR):** “Trailhound yolculuğu başlat / duraklat / sürdür / bitir”

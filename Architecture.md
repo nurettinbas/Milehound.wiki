@@ -114,7 +114,7 @@ Core services:
 
 ## Extensions and intents
 
-- **App Intents:** Start / Pause / Resume / End trip
+- **App Intents:** Start / Pause / Resume / End trip. *Start trip* accepts an optional **Vehicle** parameter (`VehicleEntity`) for Shortcuts automations; omit to use the default / last-selected vehicle.
 - **Widget (Home / Lock):** recording state and controls (iOS 17+)
 - **Live Activity (iOS 18+):** Lock Screen + Dynamic Island; CarPlay Dashboard uses `activityFamily.small` with four equal columns (vehicle icon, duration, distance, speed). CarPlay is non-interactive (no pause/stop on the tile). Declared via `supplementalActivityFamilies([.small])` in `TrailhoundWidget`.
 - **Deep link / App Group:** widget or shortcut request → app foreground → recording
