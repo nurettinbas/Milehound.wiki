@@ -75,13 +75,15 @@ CI runs the same script on every push and pull request to `main` via `.github/wo
 
 1. In Trailhound open **Pairing** → follow **Auto-start with Shortcuts**  
    or add Trailhound actions in the **Shortcuts** app: *Start trip*, *Pause trip*, *Resume trip*, *End trip*
-2. For hands-free start/stop, create Personal Automations (Bluetooth / CarPlay / Wi‑Fi connect & disconnect)
-3. On each **Start trip** action, optionally set **Vehicle** so one trigger (e.g. CarPlay) can assign your car and another (e.g. Bluetooth) your bike. Leave empty to use the default / last-selected vehicle.
+2. **Vehicle for automations:** create a *named Shortcut* with *Start trip* and pick **Vehicle** there (e.g. “Start Vespa”). Personal Automations often hide the Vehicle picker if you add Start trip directly.
+3. Create a Personal Automation (Bluetooth / CarPlay / Wi‑Fi connect) whose action is **Run Shortcut** → that named Shortcut. Use *End trip* on disconnect.
+4. Repeat with a second named Shortcut + automation for another vehicle/trigger.
 
-**Siri (EN):** “Start trip in Trailhound”  
-**Siri (TR):** “Trailhound yolculuğu başlat / duraklat / sürdür / bitir”
+**Siri (EN):** “Start Vespa trip in Trailhound” (vehicle is part of the phrase)  
+**Siri (TR):** vehicle-aware start phrases; pause / resume / end as before
 
-> In-app Bluetooth audio-route auto-start was removed. Auto-record now relies on Shortcuts Personal Automations.
+> In-app Bluetooth audio-route auto-start was removed. Auto-record relies on Shortcuts (named Shortcut + Run Shortcut automation).
+
 
 ## Permissions
 
