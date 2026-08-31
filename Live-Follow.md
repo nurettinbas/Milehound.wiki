@@ -16,7 +16,7 @@ No schema change — presentation, camera math, and session-local pins only. Exi
 
 While the cover is open, the card’s road `TimelineView` stays paused. **Reduce Motion** opens and closes instantly settled (no hero flight / no pose interpolation).
 
-Heading only advances when GPS course is trustworthy and speed is high enough (~5 km/h); otherwise the last good heading is held so the map does not spin at a light. Between GPS fixes the published pose dead-reckons at 60 fps (capped) and **does not rewind** if the next sample lands behind the puck — same continuous follow feel as Apple Maps.
+Heading only advances when GPS course is trustworthy and speed is high enough (~5 km/h); otherwise the last good heading is held so the map does not spin at a light. Between GPS fixes the camera **integrates speed × dt** at 60 fps (implied speed and path bearing when Core Location omits them, as Simulator often does). A stale sample behind the puck never rewinds — same continuous follow feel as Apple Maps.
 
 ## Presentation (implementation)
 
