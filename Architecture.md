@@ -100,7 +100,7 @@ Core services:
 
 ## UI layer
 
-- **Views:** Trip list (care overdue banner), detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable; summary includes cruise, most-common / median speeds, stop time, **Avg fuel** and **Estimated** fuel; editable per-trip fuel consumption and unit price), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` + display-link camera; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts + daily cruise / most-common / stop / dual avg+estimated fuel), settings, Pairing, Vehicle care detail / editors
+- **Views:** Trip list (care overdue banner), detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable; summary includes cruise, most-common / median speeds, stop time, **Avg fuel** and **Estimated** fuel; editable per-trip fuel consumption and unit price), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` GPS history `MKMultiPolyline` + two-point tip; display-link camera; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts + daily cruise / most-common / stop / dual avg+estimated fuel), settings, Pairing, Vehicle care detail / editors
 - **ViewModels:** List paging, detail reveal, stats snapshot, `VehicleCostSnapshotLoader`
 - **L10n:** `Localizable.xcstrings` (TR + EN)
 
