@@ -16,14 +16,14 @@ No schema change — presentation, camera math, and session-local pins only. Exi
 
 While the cover is open, the card’s road `TimelineView` stays paused. **Reduce Motion** opens and closes instantly settled (no hero flight / no pose interpolation).
 
-Heading only advances when GPS course is trustworthy and speed is high enough (~5 km/h); otherwise the last good heading is held so the map does not spin at a light. Between GPS fixes the published pose dead-reckons (capped) and blends heading with a time constant so turns feel continuous rather than 4 Hz jumps.
+Heading only advances when GPS course is trustworthy and speed is high enough (~5 km/h); otherwise the last good heading is held so the map does not spin at a light. Between GPS fixes the published pose dead-reckons at 60 fps (capped) and **does not rewind** if the next sample lands behind the puck — same continuous follow feel as Apple Maps.
 
 ## Presentation (implementation)
 
 | Piece | Role |
 |-------|------|
 | `LiveFollowMapView` | Cover UI, open/close choreography, HUD, idle lock, display-link loop |
-| `LiveFollowMapKitView` | `MKMapView` host: follow camera, GPS history `MKMultiPolyline`, two-point tip overlay, pins, puck annotation |
+| `LiveFollowMapKitView` | `MKMapView` host: follow camera, in-place history overlay, two-point tip, pins, puck annotation |
 | `LiveFollowSession` | Reference-type session so 60 fps pose writes stay off the SwiftUI graph |
 | `LiveFollowCamera` | Target (GPS) + published pose: dead-reckon, time-constant heading, camera on the vehicle (screen-center puck), 3D/2D |
 | `DisplayLinkClock` | `CADisplayLink` → `dt` for the interpolator |
@@ -45,8 +45,8 @@ Close stops the display link, releases the idle lock, then reverses the hero.
 
 The traveled path is two non-overlapping layers (`.aboveRoads`):
 
-- **History** — `MKMultiPolyline` + `MKMultiPolylineRenderer`. MapKit computes `boundingMapRect` when the overlay is added (~1 Hz replace). This is the GPS body only.
-- **Tip** — a two-point overlay from the last breadcrumb to the puck, with **fixed** `.world` bounds so the renderer is never dropped. Cleared while paused, and refused if the chord would be longer than 120 m (GPS gap / dead-reckon runaway).
+- **History** — one overlay added once with **fixed** `.world` bounds. Vertices mutate in place; MapKit only invalidates a small dirty rect. No 1 Hz add/remove (that hitch is what made follow look choppy).
+- **Tip** — a two-point overlay from the last breadcrumb to the puck, also world-bounded, dirty-rect invalidated. Cleared while paused, and refused if the chord would be longer than 120 m (GPS gap / dead-reckon runaway).
 
 One solid blue stroke (no white casing). History and tip never share interior vertices, so a second parallel line cannot appear. Real GPS gaps stay split (no bird-flight chord). Stored trip points are never rewritten. After the user pans, follow camera stops but the overlays and puck annotation keep updating.
 
@@ -62,10 +62,10 @@ One solid blue stroke (no white casing). History and tip never share interior ve
 
 Unit (in `TrailhoundTests`):
 
-- `LiveFollowCameraTests` — interpolator, dead-reckon cap, pause freeze, camera-on-vehicle, 3D/2D lerp, Reduce Motion snap, pose ticks while not following
+- `LiveFollowCameraTests` — interpolator, dead-reckon cap, no along-track rewind, pause freeze, camera-on-vehicle, 3D/2D lerp, Reduce Motion snap, pose ticks while not following
 - `LiveFollowPresentationTests` — HUD/hero rects, screen-center puck, Reduce Motion start, close morph
 - `LiveFollowMapViewTests` — breadcrumb segment assembly
-- `LiveFollowMapPinTests` — start once, pause accumulate, resume keeps pins, history pieces, non-null `MKMultiPolyline` bounds, two-point tip (nil across gaps / >120 m), overview rect covers start + puck
+- `LiveFollowMapPinTests` — start once, pause accumulate, resume keeps pins, history pieces, in-place overlay world bounds, two-point tip (nil across gaps / >120 m), overview rect covers start + puck
 - `ScreenIdleLockTests` — retain/release refcount
 - `AppSettingsLiveFollowMapTests` — 3D preference default + persist
 
