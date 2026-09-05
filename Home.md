@@ -1,15 +1,16 @@
 # Trailhound Wiki
 
-Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, vehicle care reminders & expenses, and every mile kept on device.
+Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, travel journals, vehicle care reminders & expenses, and every mile kept on device.
 
 ## Pages
 
 | Page | Description |
 |------|-------------|
 | [Setup](Setup) | Development setup, signing, tests, Shortcuts |
-| [Architecture](Architecture) | Project layout, data layer, recording stack |
+| [Architecture](Architecture) | Project layout, data layer, recording stack (schema V20) |
 | [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, single blue traveled path (smooth, not 1 Hz chunks), show entire route (heading chevron still faces travel), pan to look back at the start, keep-awake, start/pause pins |
-| [Vehicle Care](Vehicle-Care) | Reminders vs expenses, notifications, V13 models |
+| [Travel Journal](Travel-Journal) | Seyahat grouping on the Trips tab, suggestion chip, multi-route map (V19) |
+| [Vehicle Care](Vehicle-Care) | Reminders vs expenses, installments (V14), notifications (V13+) |
 | [Contributing](Contributing) | How to contribute (issues, PRs, conventions) |
 
 ## Also in the repo
@@ -19,6 +20,7 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, vehi
 - [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md)
 - [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md)
 - [Vehicle care plan (TR)](https://github.com/nurettinbas/Trailhound/blob/main/docs/VEHICLE_CARE_PLAN.md)
+- [Travel journal plan](https://github.com/nurettinbas/Trailhound/blob/main/docs/TRAVEL_JOURNAL_PLAN.md)
 
 ---
 

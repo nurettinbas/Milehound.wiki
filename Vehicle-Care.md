@@ -1,8 +1,8 @@
 # Vehicle care & expenses
 
-Track due dates (reminders) and paid costs (expenses) per vehicle. Shipped with schema **V13**.
+Track due dates (reminders) and paid costs (expenses) per vehicle. Shipped with schema **V13**; monthly installments in **V14**.
 
-**Entry point:** Vehicles tab → vehicle detail (single screen).
+**Entry point:** **Pairing** tab → vehicle detail (single screen). Tabs are `trips | stats | pairing | settings` — there is no separate Vehicles tab.
 
 ## Two layers (do not mix)
 
@@ -24,6 +24,10 @@ Adding a reminder is not logging an expense. **Mark done** (visible checkmark on
 On vehicle info: **Add / Change** opens the atmospheric Library / Camera chooser. Choosing either presents an in-app ~70% overlay (recent gallery grid + All Photos, or live camera). After pick/capture, inline framing crops the avatar; Save writes a 256px thumb via `VehiclePhotoStore` (`photoFileName` on `VehicleProfile`). Used in lists, recording, and Live Activity.
 
 Cost charts live only on **Stats** (`VehicleCostSnapshotLoader` / Vehicle costs).
+
+## Installments (V14)
+
+When adding (or completing) an expense, split the purchase into **monthly installments** (2–24). Each month’s equal share appears on Stats in that month (leftover kuruş on the last slice). Existing one-shot expenses stay one-shot.
 
 ## Expense categories (picker)
 

@@ -98,6 +98,7 @@ CI runs the same script on every push and pull request to `main` via `.github/wo
 
 - Architecture: [Architecture](Architecture)
 - Live follow map: [Live Follow](Live-Follow)
+- Travel journal: [Travel Journal](Travel-Journal)
 - Vehicle care: [Vehicle Care](Vehicle-Care)
 - Contributing: [Contributing](Contributing)
 - Release checklist: [TestFlight](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md)
