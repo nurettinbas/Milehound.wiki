@@ -1,0 +1,22 @@
+# Stats
+
+The Stats tab is a **List** of glass cards — one chrome, not three. Colors stay on brand blue / `StatsChartTheme`. Opening the tab does not add a third store scan.
+
+## Layout
+
+1. **Filter** — full-width card (period, category, vehicle, place, travel).
+2. **2-up** — goal ring (monthly, unfiltered) beside hero numbers (distance, duration, expenses; trips instead of expenses when expense MoM is hidden). Previous-period values sit under the numbers.
+3. **Summary** — remaining metrics as nested tiles in one full-width card (frost fills, not extra Material). Comparison data that used to live in a spreadsheet strip is on those tiles / the hero.
+4. **Daily / vehicles / categories** — existing swipe pagers, each in a full-width card. Vehicle ranking (Capsule bars, not Swift Charts) is inside the vehicles card, above the donut pager.
+5. **Year in review** — full-width card, medals nested 2×3. Loads after the first snapshot (idle ~300 ms unless the row is on screen). Rollups + expenses only — never yearly trip GPS.
+
+## Performance
+
+- Still a `List`. Do not flatten into one `ScrollView`.
+- One `Material` per card (`glassCard` on a clear row). Nested tiles are fills.
+- No `GeometryReader` in the 2-up row (fixed half-card height).
+- `StatsSnapshotLoader` / `VehicleCostSnapshotLoader` on a `@ModelActor`. Window stays `selected ∪ previous ∪ goalMonth`.
+- Pagers mount Swift Charts only for the visible slide (`StatsDeferredChart` / `isPageActive`).
+- Place, journal, or category chips hide expense MoM and vehicle $/km.
+
+Repo detail: [docs/STATS_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/STATS_TAB.md) and the Stats section in [PERFORMANCE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md).

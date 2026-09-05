@@ -117,6 +117,7 @@ Core services:
 - Stats: category / vehicle / place / journal scope trip summary **and** chart series; the monthly goal ring and year-in-review card stay unfiltered.
 - Place, journal, or category chips **hide** expense MoM and vehicle $/km (expenses have no those dimensions). Vehicle filter still scopes recorded expenses. In-progress month comparison uses the same days last month (MTD), not the full prior month.
 - Comparison does **not** add a third store scan on tab open: MoM is a slice of the existing trip/cost snapshots; year awards load after the first snapshot from rollups + expenses only (schema still **V20**).
+- Stats **card chrome** (2-up + nested tiles, one `glassCard` per List row) is documented on [Stats](Stats) — no schema change.
 - Performance: place or journal filter on Stats forces the trip fetch path (rollups have no those dimensions); see [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md).
 
 ## Extensions and intents
