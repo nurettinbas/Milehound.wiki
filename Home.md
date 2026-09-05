@@ -7,7 +7,7 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, trav
 | Page | Description |
 |------|-------------|
 | [Setup](Setup) | Development setup, signing, tests, Shortcuts |
-| [Architecture](Architecture) | Project layout, data layer, recording stack (schema V20) |
+| [Architecture](Architecture) | Project layout, data layer, Stats comparison loaders, recording stack (schema V20) |
 | [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, single blue traveled path (smooth, not 1 Hz chunks), show entire route (heading chevron still faces travel), pan to look back at the start, keep-awake, start/pause pins |
 | [Travel Journal](Travel-Journal) | Seyahat grouping on the Trips tab, suggestion chip, multi-route map (V19) |
 | [Vehicle Care](Vehicle-Care) | Reminders vs expenses, installments (V14), notifications (V13+) |

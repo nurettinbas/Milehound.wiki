@@ -105,8 +105,8 @@ Core services:
 
 ## UI layer
 
-- **Views:** Trip list (care overdue banner; **Trips | Travels** segment), travel journal detail (multi-route map), trip detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable; summary metrics pack left-to-right in a 3-column grid — **travel time** next to duration, cruise, most-common / median speeds, stop time, **Avg fuel** and **Estimated** fuel both as currency · volume; **Avg fuel calculate** section with ? plus **Avg fuel estimate** preview for consumption/price; **share card** with privacy-clipped route; **Add to travel**), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` completed-chunk history + growing tail; 60 fps display-link camera with speed-based eye distance; heading puck on overview; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts + daily cruise / most-common / stop / night driving / dual avg+estimated fuel), settings (incl. smart-category toggle), Pairing, Vehicle care detail / editors
-- **ViewModels:** List paging, detail reveal, stats snapshot, `VehicleCostSnapshotLoader`
+- **Views:** Trip list (care overdue banner; **Trips | Travels** segment), travel journal detail (multi-route map), trip detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable; summary metrics pack left-to-right in a 3-column grid — **travel time** next to duration, cruise, most-common / median speeds, stop time, **Avg fuel** and **Estimated** fuel both as currency · volume; **Avg fuel calculate** section with ? plus **Avg fuel estimate** preview for consumption/price; **share card** with privacy-clipped route; **Add to travel**), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` completed-chunk history + growing tail; 60 fps display-link camera with speed-based eye distance; heading puck on overview; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts + daily cruise / most-common / stop / night driving / dual avg+estimated fuel; polarity-aware MoM strip, vehicle expense ranking, deferred year-in-review), settings (incl. smart-category toggle), Pairing, Vehicle care detail / editors
+- **ViewModels:** List paging, detail reveal, `StatsSnapshotLoader` / `StatsTrend` / `StatsYearAwardsLoader`, `VehicleCostSnapshotLoader`
 - **L10n:** `Localizable.xcstrings` (TR + EN)
 
 ## Trip & Stats filters
@@ -114,7 +114,9 @@ Core services:
 - Trips and Stats keep **independent** filter state (not synced across tabs).
 - Shared chips/pickers: date (Trips), period (Stats), category, vehicle, **favorite place**, and on Stats a **Travel** journal chip.
 - Favorite place matches a trip when `startPlaceName` **or** `endPlaceName` equals the selected `SavedPlace.name` (no place ID on `Trip`; no schema change).
-- Stats: category / vehicle / place / journal scope summary **and** chart series; the monthly goal ring stays unfiltered.
+- Stats: category / vehicle / place / journal scope trip summary **and** chart series; the monthly goal ring and year-in-review card stay unfiltered.
+- Place, journal, or category chips **hide** expense MoM and vehicle $/km (expenses have no those dimensions). Vehicle filter still scopes recorded expenses. In-progress month comparison uses the same days last month (MTD), not the full prior month.
+- Comparison does **not** add a third store scan on tab open: MoM is a slice of the existing trip/cost snapshots; year awards load after the first snapshot from rollups + expenses only (schema still **V20**).
 - Performance: place or journal filter on Stats forces the trip fetch path (rollups have no those dimensions); see [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md).
 
 ## Extensions and intents
