@@ -95,6 +95,7 @@ Core services:
 - `ExportService` — JSON, CSV, GPX, KML
 - `VehiclePairingService` — Shortcuts / vehicle pairing
 - `VehiclePhotoStore` — on-disk avatar thumbs; source chooser → ~70% gallery/camera overlay → framing
+- `TripMapSnapshotCache` — list and travel-mosaic route thumbs; memory/disk keyed by trip **and** appearance (`{uuid}-light.jpg` / `{uuid}-dark.jpg`); MapKit `traitCollection` on miss only; share cards stay dark and do not use this cache
 - `VehicleCareDueCalculator` / `VehicleCareSummaryStore` — due state + shared UI summary
 - `VehicleCareNotificationScheduler` — local care reminders
 - `VehicleScheduleCompletionService` — mark-done / rollover
@@ -105,7 +106,7 @@ Core services:
 
 ## UI layer
 
-- **Views:** Trip list (care overdue banner; **Trips | Travels** segment), travel journal detail (multi-route map), trip detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable; summary metrics pack left-to-right in a 3-column grid — **travel time** next to duration, cruise, most-common / median speeds, stop time, **Avg fuel** and **Estimated** fuel both as currency · volume; **Avg fuel calculate** section with ? plus **Avg fuel estimate** preview for consumption/price; **share card** with privacy-clipped route; **Add to travel**), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` completed-chunk history + growing tail; 60 fps display-link camera with speed-based eye distance; heading puck on overview; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts + daily cruise / most-common / stop / night driving / dual avg+estimated fuel; polarity-aware MoM strip, vehicle expense ranking, deferred year-in-review), settings (incl. smart-category toggle), Pairing, Vehicle care detail / editors
+- **Views:** Trip list (care overdue banner; **Trips | Travels** segment; route thumbnails follow light/dark appearance), travel journal detail (multi-route map), trip detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable; summary metrics pack left-to-right in a 3-column grid — **travel time** next to duration, cruise, most-common / median speeds, stop time, **Avg fuel** and **Estimated** fuel both as currency · volume; **Avg fuel calculate** section with ? plus **Avg fuel estimate** preview for consumption/price; **share card** with privacy-clipped route (always dark); **Add to travel**), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` completed-chunk history + growing tail; 60 fps display-link camera with speed-based eye distance; heading puck on overview; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts + daily cruise / most-common / stop / night driving / dual avg+estimated fuel; polarity-aware MoM strip, vehicle expense ranking, deferred year-in-review), settings (incl. smart-category toggle), Pairing, Vehicle care detail / editors
 - **ViewModels:** List paging, detail reveal, `StatsSnapshotLoader` / `StatsTrend` / `StatsYearAwardsLoader`, `VehicleCostSnapshotLoader`
 - **L10n:** `Localizable.xcstrings` (TR + EN)
 
