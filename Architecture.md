@@ -113,7 +113,7 @@ Core services:
 ## Trip & Stats filters
 
 - Trips and Stats keep **independent** filter state (not synced across tabs).
-- Shared chips/pickers: date (Trips), period (Stats), category, vehicle, **favorite place**, and on Stats a **Travel** journal chip.
+- Shared filter dimensions: date (Trips chips), period (Stats chips), category, vehicle, **favorite place**, and on Stats a **Travel** journal field. Stats uses titled one-line selection fields plus **Clear All** (not a dense picker grid).
 - Favorite place matches a trip when `startPlaceName` **or** `endPlaceName` equals the selected `SavedPlace.name` (no place ID on `Trip`; no schema change).
 - Stats: category / vehicle / place / journal scope trip summary **and** chart series; the monthly goal ring and year-in-review card stay unfiltered.
 - Place, journal, or category chips **hide** expense MoM and vehicle $/km (expenses have no those dimensions). Vehicle filter still scopes recorded expenses. In-progress month comparison uses the same days last month (MTD), not the full prior month.

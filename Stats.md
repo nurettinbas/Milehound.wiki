@@ -4,7 +4,7 @@ The Stats tab is a **List** of glass cards — one chrome, not three. Colors sta
 
 ## Layout
 
-1. **Filter** — full-width card (period, category, vehicle, place, travel).
+1. **Filter** — full-width card. Period chips (Last 7 days / Month / Custom) stay on the card with month stepper and custom dates. Category, vehicle, place, and travel are titled selection fields: one-line truncated values, 44 pt tap targets, two columns at standard type (one column at accessibility sizes). **Clear All** appears when anything is not the default and restores Last 7 days plus empty category / vehicle / place / travel. No extra fetch.
 2. **2-up** — goal ring (monthly, unfiltered) beside hero numbers (distance, duration, expenses; trips instead of expenses when expense MoM is hidden). Previous-period values sit under the numbers.
 3. **Summary** — remaining metrics as nested tiles in one full-width card (frost fills, not extra Material). Comparison data that used to live in a spreadsheet strip is on those tiles / the hero.
 4. **Daily / vehicles / categories** — existing swipe pagers, each in a full-width card. Vehicle ranking (Capsule bars, not Swift Charts) is inside the vehicles card, above the donut pager.
