@@ -110,6 +110,14 @@ Core services:
 - **ViewModels:** List paging, detail reveal, `StatsSnapshotLoader` / `StatsTrend` / `StatsYearAwardsLoader`, `VehicleCostSnapshotLoader`
 - **L10n:** `Localizable.xcstrings` (TR + EN)
 
+## Design system / Glass engine
+
+Light theme is a saturated sky-blue atmosphere (`TrailhoundBrandColors.atmosphere*`) with frosted white cards and a white type hierarchy. Dark theme keeps the previous Material recipe.
+
+`GlassEngineResolver` (`GlassEngine.swift`) chooses **solid** (Reduce Transparency / frozen map panels), **material** (dark, iOS 17/18, list rows, or the Dev Log override), or **native** (`glassEffect` + `GlassEffectContainer` on iOS 26+ standalone cards/chips/chrome only). List rows never host native glass. Tokens live in `GlassPalette.swift`. Root shell: `.onGlassShell()`.
+
+See [Design system](https://github.com/nurettinbas/Trailhound/blob/main/docs/DESIGN_SYSTEM.md) in the repo. No schema change.
+
 ## Trip & Stats filters
 
 - Trips and Stats keep **independent** filter state (not synced across tabs).

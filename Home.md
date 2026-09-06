@@ -18,6 +18,7 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, trav
 
 - [README](https://github.com/nurettinbas/Trailhound#readme)
 - [Battery optimization](https://github.com/nurettinbas/Trailhound/blob/main/docs/BATTERY_OPTIMIZATION.md)
+- [Design system](https://github.com/nurettinbas/Trailhound/blob/main/docs/DESIGN_SYSTEM.md) — Liquid Glass light theme, engine rules
 - [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md)
 - [Stats tab](https://github.com/nurettinbas/Trailhound/blob/main/docs/STATS_TAB.md)
 - [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md)
