@@ -77,5 +77,6 @@ License: [MIT](https://github.com/nurettinbas/Trailhound/blob/main/LICENSE)
 
 - [Setup](Setup)
 - [Architecture](Architecture)
+- [Appearance](Appearance)
 - [Travel Journal](Travel-Journal)
 - [Vehicle Care](Vehicle-Care)

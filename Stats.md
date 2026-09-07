@@ -1,6 +1,6 @@
 # Stats
 
-The Stats tab is a **List** of glass cards — one chrome, not three. Colors stay on brand blue / `StatsChartTheme`. Opening the tab does not add a third store scan.
+The Stats tab is a **List** of glass cards — one chrome, not three. Colors follow the selected **shell palette** (`GlassContrast` / `StatsChartTheme`), not a fixed brand-blue skin. Opening the tab does not add a third store scan.
 
 ## Layout
 
@@ -20,4 +20,4 @@ The Stats tab is a **List** of glass cards — one chrome, not three. Colors sta
 - Filter changes show packed summary-tile skeletons until the snapshot returns (no extra fetch).
 - Place, journal, or category chips hide expense MoM and vehicle $/km.
 
-Repo detail: [docs/STATS_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/STATS_TAB.md) and the Stats section in [PERFORMANCE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md).
+Repo detail: [docs/STATS_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/STATS_TAB.md) and the Stats section in [PERFORMANCE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md). Palette / glass: [Appearance](Appearance).

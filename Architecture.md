@@ -38,7 +38,7 @@ TrailhoundWidget/     # Widget + Live Activity
 TrailhoundTests/      # Unit / integration (incl. VehicleCare/)
 TrailhoundUITests/    # UI smoke (XCUITest)
 scripts/              # CI simulator + xcodebuild
-docs/                 # Battery, performance, TestFlight, vehicle care, travel journal
+docs/                 # Battery, design system, Stats, performance, TestFlight, privacy, support
 ```
 
 ## Data layer (SwiftData)
@@ -95,7 +95,9 @@ Core services:
 - `ExportService` — JSON, CSV, GPX, KML
 - `VehiclePairingService` — Shortcuts / vehicle pairing
 - `VehiclePhotoStore` — on-disk avatar thumbs; source chooser → ~70% gallery/camera overlay → framing
-- `TripMapSnapshotCache` — list and travel-mosaic route thumbs; memory/disk keyed by trip **and** appearance (`{uuid}-light.jpg` / `{uuid}-dark.jpg`); MapKit `traitCollection` on miss only; share cards stay dark and do not use this cache
+- `TripMapSnapshotCache` — list, travel-mosaic, and share-card route thumbs; memory/disk keyed by trip **and** appearance (`{uuid}-light.jpg` / `{uuid}-dark.jpg`); MapKit `traitCollection` on miss only
+- `AppIconSync` — selected `shellPalette` → alternate Home Screen icon (coalesced `setAlternateIconName`); Sky keeps the primary Liquid Glass icon
+- `DevLog` — on-device sanitized recording diagnostics (30-day / 2 MB cap). Settings → About → **Report a problem** mails or shares `trailhound-debug.txt`. There is no Dev Log tab.
 - `VehicleCareDueCalculator` / `VehicleCareSummaryStore` — due state + shared UI summary
 - `VehicleCareNotificationScheduler` — local care reminders
 - `VehicleScheduleCompletionService` — mark-done / rollover
@@ -106,17 +108,17 @@ Core services:
 
 ## UI layer
 
-- **Views:** Trip list (care overdue banner; **Trips | Travels** segment; route thumbnails follow light/dark appearance), travel journal detail (multi-route map), trip detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable; summary metrics pack left-to-right in a 3-column grid — **travel time** next to duration, cruise, most-common / median speeds, stop time, **Avg fuel** and **Estimated** fuel both as currency · volume; **Avg fuel calculate** section with ? plus **Avg fuel estimate** preview for consumption/price; **share card** with privacy-clipped route (always dark); **Add to travel**), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` completed-chunk history + growing tail; 60 fps display-link camera with speed-based eye distance; heading puck on overview; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts + daily cruise / most-common / stop / night driving / dual avg+estimated fuel; polarity-aware MoM strip, vehicle expense ranking, deferred year-in-review), settings (incl. smart-category toggle), Pairing, Vehicle care detail / editors
+- **Views:** Trip list (care overdue banner; **Trips | Travels** segment; route thumbnails follow Light/Dark **and** the selected palette), travel journal detail (multi-route map), trip detail (full-screen MapKit polyline + fixed-height details card; toolbar expands the map in place — card is not user-resizable; summary metrics pack left-to-right in a 3-column grid — **travel time** next to duration, cruise, most-common / median speeds, stop time, **Avg fuel** and **Estimated** fuel both as currency · volume; **Avg fuel calculate** section with ? plus **Avg fuel estimate** preview for consumption/price; **share card** with privacy-clipped route in the current Light/Dark palette plus matching app mark; **Add to travel**), active recording, **live follow map** (transparent cover; `LiveFollowMapKitView` completed-chunk history + growing tail; 60 fps display-link camera with speed-based eye distance; heading puck on overview; keep-awake; start/pause pins — see [Live Follow](Live-Follow)), stats (Swift Charts + vehicle cost charts + daily cruise / most-common / stop / night driving / dual avg+estimated fuel; polarity-aware MoM strip, vehicle expense ranking, deferred year-in-review), settings (Appearance System/Light/Dark + 20-color palette; smart-category toggle; **Report a problem**), Pairing, Vehicle care detail / editors
 - **ViewModels:** List paging, detail reveal, `StatsSnapshotLoader` / `StatsTrend` / `StatsYearAwardsLoader`, `VehicleCostSnapshotLoader`
 - **L10n:** `Localizable.xcstrings` (TR + EN)
 
 ## Design system / Glass engine
 
-Light theme is a saturated sky-blue atmosphere (`TrailhoundBrandColors.atmosphere*`) with frosted white cards and a white type hierarchy. Dark theme keeps the previous Material recipe.
+One stored hue (`ShellPalette`, App Group `shellPalette`; default Sky) plus Light / Dark / System (`AppearanceMode`). Light is an **open frosted wash** of that family with white type (`GlassContrast` mid-family tint — not chrome plates). Dark is a deep shade of the same color. Reduce Transparency uses opaque mid-family fill.
 
-`GlassEngineResolver` (`GlassEngine.swift`) chooses **solid** (Reduce Transparency / frozen map panels), **material** (dark, iOS 17/18, list rows, or the Dev Log override), or **native** (`glassEffect` + `GlassEffectContainer` on iOS 26+ standalone cards/chips/chrome only). List rows never host native glass. Tokens live in `GlassPalette.swift`. Root shell: `.onGlassShell()`.
+`GlassEngineResolver` (`GlassEngine.swift`) chooses **solid** (Reduce Transparency / frozen map panels), **material** (dark, iOS 17/18, list rows), or **native** (`glassEffect` + `GlassEffectContainer` on iOS 26+ standalone cards/chips/chrome only). List rows never host native glass. Tokens: `GlassPalette.swift` / `GlassContrast.swift`. Root shell: `.onGlassShell()`. Home Screen icon: `AppIconSync`.
 
-See [Design system](https://github.com/nurettinbas/Trailhound/blob/main/docs/DESIGN_SYSTEM.md) in the repo. No schema change.
+Product flow: [Appearance](Appearance). Tokens: [Design system](https://github.com/nurettinbas/Trailhound/blob/main/docs/DESIGN_SYSTEM.md). No schema change.
 
 ## Trip & Stats filters
 
@@ -154,3 +156,4 @@ When changing SwiftData, update migration tests; do not rely only on empty in-me
 - iPhone-first (iPad runs as iPhone app)
 - No macOS / visionOS / tvOS
 - No analytics / tracking / third-party SDKs
+- No public Dev Log tab — support uses Settings → **Report a problem** only

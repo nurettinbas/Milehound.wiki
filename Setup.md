@@ -97,6 +97,7 @@ CI runs the same script on every push and pull request to `main` via `.github/wo
 ## Next steps
 
 - Architecture: [Architecture](Architecture)
+- Appearance: [Appearance](Appearance)
 - Live follow map: [Live Follow](Live-Follow)
 - Travel journal: [Travel Journal](Travel-Journal)
 - Vehicle care: [Vehicle Care](Vehicle-Care)

@@ -1,0 +1,44 @@
+# Appearance
+
+Settings → **Appearance**. No schema change — Light/Dark/System and the shell hue live in the App Group (`appearanceMode`, `shellPalette`).
+
+## Product flow
+
+1. Open **Settings → Appearance**.
+2. Pick **System** (default; follows the iPhone), **Light**, or **Dark**.
+3. Pick a **shell color** from the 20-hue palette (default **Sky**). Light uses an **open frosted wash** of that family with a **white** type hierarchy — not a dark chrome plate and not a milky white card. Dark uses a deep shade of the same color. Reduce Transparency uses an opaque mid-family fill.
+4. The **Home Screen icon** follows the selected color. **Sky** keeps the Liquid Glass icon; every other hue uses a matching light/dark pair. iOS shows **one** confirmation when the icon changes. Home Screen light/dark still follows the **iPhone** appearance, not the in-app Light/Dark picker.
+5. The live recording card, live-follow path, and vehicle puck use the same hue. **Stop** stays solid red. The live-follow **Pause** chip stays opaque orange.
+6. Trip-list thumbnails, travel-mosaic maps, and **share cards** follow Light/Dark and the selected palette (including the themed app mark). Switching Light/Dark keeps the last thumbnail on screen until the matching map image is ready.
+
+Palette hues: Sky, Ocean, Teal, Mint, Forest, Lime, Gold, Sunset, Orange, Coral, Rose, Pink, Magenta, Purple, Violet, Indigo, Slate, Graphite, Sand, Ember.
+
+Help sheets (`?`) keep black type in Light so body copy stays readable on the system sheet. Overlay chrome (camera, photo grid, delete confirm) is Material / solid — never native `glassEffect` over a live camera or map.
+
+## Engine
+
+`GlassEngineResolver` picks one renderer:
+
+1. Reduce Transparency or `frozen` → **solid** fill (no Material resampling of a live map).
+2. Dark → **material** (legacy).
+3. Light + iOS 26+ + `allowsNative` → **native** (`glassEffect` + `GlassEffectContainer`).
+4. Otherwise → **material**.
+
+List rows always pass `allowsNative: false`. Native glass is reserved for standalone cards, chips, chrome, and buttons. Budget: at most eight native glass hosts on screen.
+
+Form/list nav items use the system iOS 26 toolbar platter with palette glyphs. Map-backed nav stays 36 pt frozen circles so MapKit is not resampled.
+
+Tokens and code map: [docs/DESIGN_SYSTEM.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/DESIGN_SYSTEM.md). Performance / glass budget: [PERFORMANCE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md).
+
+## Tests
+
+Unit: `GlassPaletteTests`, `GlassContrastTests`, `ShellPaletteTests`, `GlassEngineTests`, `TripShareCaptionTests` (palette wash, not fixed charcoal), `BundleBrandAssetTests`.
+
+Device checks live in `DeviceTestChecklist` (open Light wash on Forest/Gold, one iOS icon confirmation, share card follows palette).
+
+## See also
+
+- [Architecture](Architecture) — glass engine, `AppIconSync`, snapshot cache
+- [Live Follow](Live-Follow) — path and puck use the selected hue
+- [Stats](Stats) — glass cards follow the same palette
+- [Home](Home)
