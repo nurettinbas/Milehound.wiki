@@ -29,7 +29,7 @@ CI (`iOS Tests`) runs unit + UI tests on `main` pushes and PRs; it should stay g
 
 - Match existing SwiftUI / SwiftData style; avoid unnecessary abstraction
 - Stay strict-concurrency friendly
-- User-facing strings go in `Localizable.xcstrings` (TR + EN)
+- User-facing strings go in `Localizable.xcstrings` (TR + EN; premium surfaces also ship AR / DE / IT)
 - Do not add third-party SDKs or analytics
 
 ### SwiftData / persistence (required)
@@ -78,5 +78,6 @@ License: [MIT](https://github.com/nurettinbas/Trailhound/blob/main/LICENSE)
 - [Setup](Setup)
 - [Architecture](Architecture)
 - [Appearance](Appearance)
+- [Stats](Stats)
 - [Travel Journal](Travel-Journal)
 - [Vehicle Care](Vehicle-Care)

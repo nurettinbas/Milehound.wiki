@@ -90,7 +90,7 @@ CI runs the same script on every push and pull request to `main` via `.github/wo
 | Permission | Used for |
 |------------|----------|
 | Location (Always / When In Use) | Route and background recording |
-| Notifications | Trip started/ended alerts; vehicle care due reminders |
+| Notifications | Trip started/ended alerts; vehicle care due reminders; badge unlocks; January year recap |
 | Face ID (optional) | App lock |
 | Shortcuts (system) | Auto-start/stop |
 
@@ -98,8 +98,11 @@ CI runs the same script on every push and pull request to `main` via `.github/wo
 
 - Architecture: [Architecture](Architecture)
 - Appearance: [Appearance](Appearance)
+- Stats (year recap / badges / routes / forecast): [Stats](Stats)
 - Live follow map: [Live Follow](Live-Follow)
 - Travel journal: [Travel Journal](Travel-Journal)
 - Vehicle care: [Vehicle Care](Vehicle-Care)
 - Contributing: [Contributing](Contributing)
+- Fuel estimation: [docs/FUEL_ESTIMATION.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/FUEL_ESTIMATION.md)
+- Shortcuts wizard: [docs/SHORTCUTS_AUTORECORD.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/SHORTCUTS_AUTORECORD.md)
 - Release checklist: [TestFlight](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md)

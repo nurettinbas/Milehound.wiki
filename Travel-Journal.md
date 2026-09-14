@@ -42,7 +42,7 @@ A **Travel** chip next to the favorite-place filter (independent per tab). Place
 
 - New model `TravelJournal` (title, date range, optional note, denormalized trip count / distance / fuel, mosaic cover).
 - Optional `Trip.journalID` + relationship (`deleteRule: .nullify`).
-- Existing trips open unassigned. Live tip schema is **V20** (smart-category fields on `Trip`); journals are unchanged by V20.
+- Existing trips open unassigned. Live tip schema is **V22**; journals themselves are unchanged after V19.
 
 List rows read denormalized totals. Do not fault `trips` or GPS points while scrolling. Mosaic cover thumbs come from `TripMapSnapshotCache` and follow light/dark appearance (same as trip-list maps; share cards stay dark).
 
