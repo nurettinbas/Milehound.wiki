@@ -9,7 +9,7 @@ Settings → **Appearance**. No schema change — Light/Dark/System and the shel
 3. Pick a **shell color** from the 20-hue palette (default **Sky**). Light uses an **open frosted wash** of that family with a **white** type hierarchy — not a dark chrome plate and not a milky white card. Dark uses a deep shade of the same color. Reduce Transparency uses an opaque mid-family fill.
 4. The **Home Screen icon** follows the selected color. **Sky** keeps the Liquid Glass icon; every other hue uses a matching light/dark pair. iOS shows **one** confirmation when the icon changes. Home Screen light/dark still follows the **iPhone** appearance, not the in-app Light/Dark picker.
 5. The live recording card, live-follow path, and vehicle puck use the same hue. **Stop** stays solid red. The live-follow **Pause** chip stays opaque orange.
-6. Trip-list thumbnails, travel-mosaic maps, and **share cards** follow Light/Dark and the selected palette (including the themed app mark). Switching Light/Dark keeps the last thumbnail on screen until the matching map image is ready.
+6. Trip-list thumbnails, travel-mosaic maps, and **share cards** follow Light/Dark and the selected palette (including the themed app mark). Trip share is a route poster; **badge share** is a 9:16 story card (glass plate + 3D medal). Switching Light/Dark keeps the last thumbnail on screen until the matching map image is ready.
 
 Palette hues: Sky, Ocean, Teal, Mint, Forest, Lime, Gold, Sunset, Orange, Coral, Rose, Pink, Magenta, Purple, Violet, Indigo, Slate, Graphite, Sand, Ember.
 
@@ -32,7 +32,7 @@ Tokens and code map: [docs/DESIGN_SYSTEM.md](https://github.com/nurettinbas/Trai
 
 ## Tests
 
-Unit: `GlassPaletteTests`, `GlassContrastTests`, `ShellPaletteTests`, `GlassEngineTests`, `TripShareCaptionTests` (palette wash, not fixed charcoal), `BundleBrandAssetTests`.
+Unit: `GlassPaletteTests`, `GlassContrastTests`, `ShellPaletteTests`, `GlassEngineTests`, `TripShareCaptionTests` (palette wash, not fixed charcoal), `AchievementShareRendererTests` (9:16 badge poster), `BundleBrandAssetTests`.
 
 Device checks live in `DeviceTestChecklist` (open Light wash on Forest/Gold, one iOS icon confirmation, share card follows palette).
 

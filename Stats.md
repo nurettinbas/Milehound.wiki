@@ -10,6 +10,10 @@ The Stats tab is a **List** of glass cards — one chrome, not three. Colors fol
 4. **Daily / vehicles / categories** — existing swipe pagers, each in a full-width card. Vehicle ranking (Capsule bars, not Swift Charts) is inside the vehicles card, above the donut pager.
 5. **Year in review** — full-width card, medals nested 2×3. Loads after the first snapshot (idle ~300 ms unless the row is on screen). Rollups + expenses only — never yearly trip GPS.
 
+## Premium (recap, badges, routes, forecast)
+
+Inserted after the chart pagers. **Badges** expand in place into a glass gallery. Unlocked medals have a compact palette-tint **Share** chip (same in-card CTA as recap Play). Share exports a **9:16 story PNG** — atmosphere, Trailhound mark, frozen glass plate, 3D medal and copy — so Instagram / WhatsApp stories and Messages get the card, not a title string. Year recap Share is the visible story page at the same 9:16 size.
+
 ## Performance
 
 - Still a `List`. Do not flatten into one `ScrollView`.
