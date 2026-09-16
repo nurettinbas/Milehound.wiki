@@ -24,7 +24,7 @@ Help sheets (`?`) keep black type in Light so body copy stays readable on the sy
 3. Light + iOS 26+ + `allowsNative` → **native** (`glassEffect` + `GlassEffectContainer`).
 4. Otherwise → **material**.
 
-Light cards, Stats full/half cards, and grouped list rows use native `glassEffect` **behind** content (deeper mid-family tint). Do **not** wrap a `List` in `GlassEffectContainer` — that milks every row. Nested tiles and field wells stay frost fills. Camera, map overlays, badge-gallery cells, and share rasters stay pinned (`allowsNative: false` / `frozen:`). Budget: at most eight native glass hosts on screen.
+Light cards, Stats full/half cards, grouped list rows, and Badges gallery cells use native `glassEffect` **behind** content (deeper mid-family tint). Do **not** wrap a `List` in `GlassEffectContainer` — that milks every row. Nested tiles and field wells stay frost fills. Camera, map overlays, share rasters, and the Badges expand morph plate stay pinned (`allowsNative: false` / `frozen:`). Budget: at most eight native glass hosts on screen.
 
 Form/list nav items use the system iOS 26 toolbar platter with palette glyphs. Map-backed nav stays 36 pt frozen circles so MapKit is not resampled.
 
