@@ -8,7 +8,7 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, trav
 |------|-------------|
 | [Setup](Setup) | Development setup, signing, tests, Shortcuts |
 | [Architecture](Architecture) | Project layout, data layer, Stats comparison loaders, recording stack (schema **V22**) |
-| [Appearance](Appearance) | Settings theme (System / Light / Dark), 20-color palette, Home Screen icon, themed share cards |
+| [Appearance](Appearance) | Settings theme (System / Light / Dark), 20-color palette, Home Screen icon, themed share cards, palette merge confirm, full-chrome button hits |
 | [Stats](Stats) | Glass-card layout, year recap, 3D badges, frequent-route map, month forecast, widgets |
 | [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, palette-colored traveled path (smooth, not 1 Hz chunks), show entire route (heading chevron still faces travel), pan to look back at the start, keep-awake, start/pause pins |
 | [Travel Journal](Travel-Journal) | Seyahat grouping on the Trips tab, suggestion chip, multi-route map (V19) |

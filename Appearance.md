@@ -14,7 +14,11 @@ Settings → **Appearance**. No schema change — Light/Dark/System and the shel
 
 Palette hues: Sky, Ocean, Teal, Mint, Forest, Lime, Gold, Sunset, Orange, Coral, Rose, Pink, Magenta, Purple, Violet, Indigo, Slate, Graphite, Sand, Ember.
 
-Help sheets (`?`) keep black type in Light so body copy stays readable on the system sheet. Overlay chrome (camera, photo grid, delete confirm) is Material / solid — never native `glassEffect` over a live camera or map.
+Help sheets (`?`) keep black type in Light so body copy stays readable on the system sheet. Overlay chrome (camera, photo grid) is Material / solid — never native `glassEffect` over a live camera or map.
+
+Glass **delete / merge confirm** (`DeleteConfirmPresenter`) is a root overlay, not a system `.alert`. Destructive confirm stays solid red. **Merge trips** uses the selected palette `tintColor` for the glyph, the Merge capsule, and the “Merging trips…” spinner — never iOS system blue / default Sky. The overlay reads `AppSettings.shellPalette` so it matches Appearance even though it sits above the tab tree.
+
+**Buttons are the chrome**, not the label. Taps on a capsule, circle, or row fire the action — not only the title glyphs or SF Symbol. Custom controls use `.buttonStyle(.glassPlainHit)`; icon-only field clears use `.glassGlyphHit()`. Destructive / prominent recipes put the fill in `ButtonStyle.makeBody`. Compact DatePicker and menu Picker stay system `.plain`.
 
 ## Engine
 
@@ -27,15 +31,15 @@ Help sheets (`?`) keep black type in Light so body copy stays readable on the sy
 
 Light cards, Stats full/half cards, grouped list rows, and Badges gallery cells use native `glassEffect` **behind** content (deeper mid-family tint). Do **not** wrap a `List` in `GlassEffectContainer` — that milks every row. Nested tiles and field wells stay frost fills. Camera, map overlays, share rasters, and the Badges expand morph plate stay pinned (`allowsNative: false` / `frozen:`). Budget: at most eight native glass hosts on screen.
 
-Form/list nav text actions (Save / Cancel / Done) use the system iOS 26 toolbar platter. Trip/Travel **back / share / map-expand** are 44 pt Liquid Glass circles (`GlassToolbarCircleButton`). Map overlay chips stay frozen so MapKit is not resampled.
+Form/list nav text actions (Save / Cancel / Done / Merge) are `GlassToolbarTitle` (`tintColor` ink) on the system iOS 26 toolbar platter — never white / accent. Trip/Travel **back / share / map-expand** are 44 pt Liquid Glass circles (`GlassToolbarCircleButton`); the **circle** is the control, not the chevron. Map overlay chips stay frozen so MapKit is not resampled.
 
 Tokens and code map: [docs/DESIGN_SYSTEM.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/DESIGN_SYSTEM.md). Performance / glass budget: [PERFORMANCE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md).
 
 ## Tests
 
-Unit: `GlassPaletteTests`, `GlassContrastTests`, `ShellPaletteTests`, `GlassEngineTests`, `TripShareCaptionTests` (palette wash, not fixed charcoal), `AchievementShareRendererTests` (9:16 badge poster), `BundleBrandAssetTests`.
+Unit: `GlassPaletteTests`, `GlassContrastTests`, `ShellPaletteTests`, `GlassEngineTests`, `DeleteConfirmPresenterTests` (palette merge confirm, not system blue), `TripShareCaptionTests` (palette wash, not fixed charcoal), `AchievementShareRendererTests` (9:16 badge poster), `BundleBrandAssetTests`.
 
-Device checks live in `DeviceTestChecklist` (open Light wash on Forest/Gold, one iOS icon confirmation, share card follows palette).
+Device checks live in `DeviceTestChecklist` (open Light wash on Forest/Gold, one iOS icon confirmation, share card follows palette, merge confirm + spinner match the shell hue, tap the **capsule** on delete/merge confirm — not only the title).
 
 ## See also
 
