@@ -129,7 +129,7 @@ Core services:
 
 One stored hue (`ShellPalette`, App Group `shellPalette`; default Sky) plus Light / Dark / System (`AppearanceMode`). Light is an **open frosted wash** of that family with white type (`GlassContrast` mid-family tint — not chrome plates). Dark is a deep shade of the same color. Reduce Transparency uses opaque mid-family fill.
 
-`GlassEngineResolver` (`GlassEngine.swift`) chooses **solid** (Reduce Transparency / frozen map panels), **material** (dark, iOS 17/18, list rows), or **native** (`glassEffect` + `GlassEffectContainer` on iOS 26+ standalone cards/chips/chrome only). List rows never host native glass. Tokens: `GlassPalette.swift` / `GlassContrast.swift`. Root shell: `.onGlassShell()`. Home Screen icon: `AppIconSync`.
+`GlassEngineResolver` (`GlassEngine.swift`) chooses **solid** (Reduce Transparency / frozen map panels), **material** (dark, iOS 17/18, pinned overlays), or **native** (`glassEffect` + `GlassEffectContainer` on iOS 26+ Light cards, Stats full/half cards, and grouped list rows). Camera, map overlays, badge-gallery cells, and share rasters stay pinned. Nested tiles are frost fills, not a second glass host. Tokens: `GlassPalette.swift` / `GlassContrast.swift`. Root shell: `.onGlassShell()`. Home Screen icon: `AppIconSync`.
 
 Product flow: [Appearance](Appearance). Tokens: [Design system](https://github.com/nurettinbas/Trailhound/blob/main/docs/DESIGN_SYSTEM.md). No schema change.
 
@@ -141,7 +141,7 @@ Product flow: [Appearance](Appearance). Tokens: [Design system](https://github.c
 - Stats: category / vehicle / place / journal scope trip summary **and** chart series; the monthly goal ring, year recap, and year-awards card stay unfiltered.
 - Place, journal, or category chips **hide** expense MoM and vehicle $/km (expenses have no those dimensions). Vehicle filter still scopes recorded expenses. In-progress month comparison uses the same days last month (MTD), not the full prior month.
 - Comparison does **not** add a third store scan on tab open: MoM is a slice of the existing trip/cost snapshots; premium loaders and year awards run after the first snapshot from rollups + expenses (schema **V21** / **V22**).
-- Stats **card chrome** (2-up + nested tiles, one `glassCard` per List row) is documented on [Stats](Stats) — no schema change.
+- Stats **card chrome** (2-up + nested tiles, one native `glassCard` per List row) is documented on [Stats](Stats) — no schema change.
 - Performance: place or journal filter on Stats forces the trip fetch path (rollups have no those dimensions); see [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md).
 
 ## Extensions and intents
