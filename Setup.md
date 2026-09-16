@@ -98,7 +98,8 @@ CI runs the same script on every push and pull request to `main` via `.github/wo
 
 - Architecture: [Architecture](Architecture)
 - Appearance: [Appearance](Appearance)
-- Stats (year recap / badges / routes / forecast): [Stats](Stats)
+- Recap (year awards / recap / badges / routes / forecast): [Recap](Recap)
+- Stats (filters / comparison): [Stats](Stats)
 - Live follow map: [Live Follow](Live-Follow)
 - Fuel estimation: [Fuel Estimation](Fuel-Estimation)
 - Shortcuts wizard: [Shortcuts](Shortcuts)

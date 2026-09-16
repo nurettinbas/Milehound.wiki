@@ -1,0 +1,58 @@
+# Recap
+
+The **Recap** tab sits between Statistics and Settings (Trips → Vehicles → Statistics → **Recap** → Settings). English label **Recap**, Turkish **Yıllık**. Sparkles icon. Same glass-card chrome as [Stats](Stats) (`statsFullCard`). Colors follow the selected **shell palette**.
+
+This tab does **not** run `StatsSnapshotLoader`. Recap, forecast, and badges start when the tab appears. Forecast and recap are unfiltered (all vehicles / full year — not the Stats chips).
+
+Repo layout: [docs/YEAR_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/YEAR_TAB.md).
+
+## Layout
+
+1. **Year awards** — unfiltered calendar-year medal grid first (distance, night owl, goal months, busiest day, costliest vehicle / month). Year picker when more than one year has trips. Recap is the story; awards are the grid. Locked medals keep the full-color disc + dim scrim + rim lock — not a washed-out fill. Rollups + expenses only (never yearly trip GPS).
+2. **Badges** — unlocked medals only on the compact strip.
+3. **Frequent routes** — top corridor + MapKit thumbnail; expand is the map itself.
+4. **Month cost forecast** — Recap-style poster hub (Canvas sparkline).
+5. **Year recap** — last card. Compact poster hub; Play opens the cinematic story.
+
+## Year recap
+
+Compact poster when the year has trips: intro scene fills the card, year chip top-left, km + **Play** on one row, trips caption below (same overlay padding as forecast). Empty years show a static teaser — no Play.
+
+Full-screen cinematic story: palette Canvas pages fill the cover with looping scenes. Tap the **left third** of the screen (including the edge) to go back and the rest to go forward like Instagram — no Next. Segment bars tuck under the Dynamic Island. Close and Share sit under them as **44pt Liquid Glass circles** (same chrome as Trip detail back) and stay tappable. Share exports the **page you’re on** (same scene and copy, 9:16), not a leftover km poster. The badges page sits 3D medals inside glowing orbs. The last page wraps the year (not a slogan); its segment fills like the others, then the story closes. Hold to pause.
+
+January plays the **previous** calendar year; other months are year-to-date. Corridor counts are for that year only. Estimated driving fuel and logged expenses stay on separate lines. Replay any time from Settings → **Play year recap**. December–January autoplay once when Recap opens. In January a local notification + inbox row opens the story when last year’s recap has trips and you have not watched it yet.
+
+## Badges
+
+Cumulative km (100 silver, 1,000 gold, 10,000 teal platinum, 100,000 lavender diamond — the full km ladder stays in the gallery even while locked), plus business / streak / cities / night / corridor ladders and trips, hours, long haul, dawn, weekend, fleet, and countries. Each family has its own color, icon, and idle.
+
+The Recap strip shows **unlocked medals only**. Expand is a plain toolbar glyph on the card; once expanded, collapse is a **44pt Liquid Glass circle** (`GlassToolbarCollapseButton`). The card grows into a glass gallery with 3D round medals (unlocked first). Locked badges show formatted progress (km or counts) without spoiling the next non-km tier.
+
+Share on an unlocked medal is a compact palette-tint chip and exports a **9:16 story card** (atmosphere, Trailhound mark, glass plate, 3D medal + copy) for Instagram / WhatsApp stories or Messages — not a title string.
+
+Newly unlocked badges celebrate on Recap (3 s each, then the next) and also land in the notifications inbox with a local banner (tap opens the gallery). Medals already earned from trips that existed before badges shipped show as unlocked without inbox spam; Recap plays that overlay once so missed unlocks can be watched.
+
+## Frequent routes
+
+Top corridor + MapKit snapshot thumbnail framed on that corridor (not a regional overview). Same compact expand as Badges: the rounded card grows into a habit map.
+
+The map is a **habit portrait**: repeated corridors (count ≥ 2) in the same city as your top run (at most 8 on screen; store cap 40). Strokes are **driving polylines on the road**, not sky-arcs; the hero stroke is strongest. Tapping another line zooms to it. Corridors merge by saved place or a ~500 m geo cell and treat A→B as the same as B→A. Home/work labels stay privacy-safe. Collapse is the same 44pt Liquid Glass circle as Badges.
+
+## Month cost forecast
+
+Projected month-end total: driving fuel estimate + this month’s installments and other expenses. **Logged pump fuel is a separate line** and is never double-counted into the hero total. Independent of the Stats comparison Logged vehicle expenses card. Unfiltered (all vehicles).
+
+The hub is a **poster**: Canvas sparkline fills the card edge-to-edge. Title frost chip top-left, huge amount + caption metrics bottom-left, copy on a bottom atmosphere gradient (no whitish veil). The sparkline is a glow stroke in the **complementary hue** of the selected shell (Gold reads blue, Sky reads warm — never a fixed orange). The “higher / lower this month” line uses that same ink. Same compact expand glyph as Badges; the card grows into a taller poster, composition bar, and frost breakdown rows — not a grouped list. Collapse is a 44pt Liquid Glass circle.
+
+## Widgets and deep links
+
+Extra Home Screen widgets: **goal ring** opens Statistics; **monthly cost forecast** and last-trip stay as before. Deep links `trailhound://stats/forecast|recap|routes|achievements` open **this** tab and the matching expand/cover (URLs stay under `stats/` so widgets and inbox rows keep working). `trailhound://stats/goal` stays on Statistics.
+
+## Performance
+
+- Mounts only while selected. Does **not** run `StatsSnapshotLoader`.
+- Recap / forecast / badges / routes start on appear. Year awards loads on appear (first card).
+- Year recap never faults GPS `points`. Frequent-route strokes are cached road polylines (`MKDirections`), not a GPS walk.
+- Forecast sparkline is Canvas — not Swift Charts, no list `TimelineView`.
+
+Repo detail: [docs/YEAR_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/YEAR_TAB.md) and the Recap tab section in [PERFORMANCE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md). Palette / glass: [Appearance](Appearance). Stats filters stay on [Stats](Stats).
