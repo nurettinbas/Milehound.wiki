@@ -44,7 +44,7 @@ A **Travel** chip next to the favorite-place filter (independent per tab). Place
 - Optional `Trip.journalID` + relationship (`deleteRule: .nullify`).
 - Existing trips open unassigned. Live tip schema is **V22**; journals themselves are unchanged after V19.
 
-List rows read denormalized totals. Do not fault `trips` or GPS points while scrolling. Mosaic cover thumbs come from `TripMapSnapshotCache` and follow light/dark appearance (same as trip-list maps; share cards stay dark).
+List rows read denormalized totals. Do not fault `trips` or GPS points while scrolling. Mosaic cover thumbs come from `TripMapSnapshotCache` and follow Light/Dark **and** the selected palette (same as trip-list maps and trip share cards).
 
 ## Key types
 

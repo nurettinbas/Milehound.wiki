@@ -22,7 +22,7 @@ Place, journal, or category chips hide expense MoM and vehicle $/km (those filte
 
 Compact poster hub when the year has trips: intro scene fills the card, year chip top-left, km/trips bottom-left, **Play** bottom-right (never truncates; the whole card opens the story). Empty years show a static teaser — no Play.
 
-Full-screen cinematic story: palette Canvas pages fill the cover with looping scenes. Tap the **left third** of the screen (including the edge) to go back and the rest to go forward like Instagram — no Next. Segment bars tuck under the Dynamic Island. Close and Share sit under them. Share exports the **page you’re on** (same scene and copy, 9:16), not a leftover km poster. The badges page sits 3D medals inside glowing orbs. The last page wraps the year (not a slogan); its segment fills like the others, then the story closes. Hold to pause.
+Full-screen cinematic story: palette Canvas pages fill the cover with looping scenes. Tap the **left third** of the screen (including the edge) to go back and the rest to go forward like Instagram — no Next. Segment bars tuck under the Dynamic Island. Close and Share sit under them as **44pt Liquid Glass circles** (same chrome as Trip detail back) and stay tappable. Share exports the **page you’re on** (same scene and copy, 9:16), not a leftover km poster. The badges page sits 3D medals inside glowing orbs. The last page wraps the year (not a slogan); its segment fills like the others, then the story closes. Hold to pause.
 
 January plays the **previous** calendar year; other months are year-to-date. Corridor counts are for that year only. Estimated driving fuel and logged expenses stay on separate lines. Replay any time from Settings → **Play year recap**. December–January autoplay once. In January a local notification + inbox row opens the story when last year’s recap has trips and you have not watched it yet.
 
@@ -30,7 +30,7 @@ January plays the **previous** calendar year; other months are year-to-date. Cor
 
 Cumulative km (100 silver, 1,000 gold, 10,000 teal platinum, 100,000 lavender diamond — the full km ladder stays in the gallery even while locked), plus business / streak / cities / night / corridor ladders and trips, hours, long haul, dawn, weekend, fleet, and countries. Each family has its own color, icon, and idle.
 
-Stats strip shows **unlocked medals only**. Expand is a plain toolbar glyph on the card, then a circled collapse once expanded; the card grows into a glass gallery with 3D round medals (unlocked first). Locked badges show formatted progress (km or counts) without spoiling the next non-km tier.
+Stats strip shows **unlocked medals only**. Expand is a plain toolbar glyph on the card; once expanded, collapse is a **44pt Liquid Glass circle** (`GlassToolbarCollapseButton`). The card grows into a glass gallery with 3D round medals (unlocked first). Locked badges show formatted progress (km or counts) without spoiling the next non-km tier.
 
 Share on an unlocked medal is a compact palette-tint chip and exports a **9:16 story card** (atmosphere, Trailhound mark, glass plate, 3D medal + copy) for Instagram / WhatsApp stories or Messages — not a title string.
 
@@ -40,13 +40,13 @@ Newly unlocked badges celebrate on Stats (3 s each, then the next) and also land
 
 Top corridor + MapKit snapshot thumbnail framed on that corridor (not a regional overview). Same compact expand as Badges: the rounded card grows into a habit map.
 
-The map is a **habit portrait**: repeated corridors (count ≥ 2) in the same city as your top run (at most 8 on screen; store cap 40). Strokes are **driving polylines on the road**, not sky-arcs; the hero stroke is strongest. Tapping another line zooms to it. Corridors merge by saved place or a ~500 m geo cell and treat A→B as the same as B→A. Home/work labels stay privacy-safe.
+The map is a **habit portrait**: repeated corridors (count ≥ 2) in the same city as your top run (at most 8 on screen; store cap 40). Strokes are **driving polylines on the road**, not sky-arcs; the hero stroke is strongest. Tapping another line zooms to it. Corridors merge by saved place or a ~500 m geo cell and treat A→B as the same as B→A. Home/work labels stay privacy-safe. Collapse is the same 44pt Liquid Glass circle as Badges.
 
 ### Month cost forecast
 
 Projected month-end total: driving fuel estimate + this month’s installments and other expenses. **Logged pump fuel is a separate line** and is never double-counted into the hero total. Independent of the comparison Logged vehicle expenses card.
 
-The hub is a Recap-style poster (sparkline fills the card). Same compact expand glyph as Badges; the card grows into a taller poster, composition bar, and frost breakdown rows — not a grouped list.
+The hub is a Recap-style **poster**: Canvas sparkline fills the card edge-to-edge. Title frost chip top-left, huge amount + caption metrics bottom-left, copy on a bottom atmosphere gradient (no whitish veil). The sparkline is a glow stroke in the **complementary hue** of the selected shell (Gold reads blue, Sky reads warm — never a fixed orange). The “higher / lower this month” line uses that same ink. Same compact expand glyph as Badges; the card grows into a taller poster, composition bar, and frost breakdown rows — not a grouped list. Collapse is a 44pt Liquid Glass circle.
 
 ## Widgets and deep links
 
@@ -63,4 +63,4 @@ Extra Home Screen widgets: **goal ring**, **last trip** (privacy-clipped thumbna
 - Premium loaders run after the first snapshot path, not as an extra fetch on tab open.
 - Year recap never faults GPS `points`. Frequent-route strokes are cached road polylines (`MKDirections`), not a GPS walk.
 
-Repo detail: [docs/STATS_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/STATS_TAB.md) and the Stats / Premium derived caches sections in [PERFORMANCE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md). Palette / glass: [Appearance](Appearance). Fuel totals: [Fuel estimation](https://github.com/nurettinbas/Trailhound/blob/main/docs/FUEL_ESTIMATION.md).
+Repo detail: [docs/STATS_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/STATS_TAB.md) and the Stats / Premium derived caches sections in [PERFORMANCE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md). Palette / glass: [Appearance](Appearance). Fuel totals: [Fuel Estimation](Fuel-Estimation).

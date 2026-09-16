@@ -8,9 +8,11 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, trav
 |------|-------------|
 | [Setup](Setup) | Development setup, signing, tests, Shortcuts |
 | [Architecture](Architecture) | Project layout, data layer, Stats comparison loaders, recording stack (schema **V22**) |
-| [Appearance](Appearance) | Settings theme (System / Light / Dark), 20-color palette, Home Screen icon, themed share cards, palette merge confirm, full-chrome button hits |
-| [Stats](Stats) | Glass-card layout, year recap, 3D badges, frequent-route map, month forecast, widgets |
-| [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, palette-colored traveled path (smooth, not 1 Hz chunks), show entire route (heading chevron still faces travel), pan to look back at the start, keep-awake, start/pause pins |
+| [Appearance](Appearance) | Settings theme (System / Light / Dark), 20-color palette, Home Screen icon, system tab bar, 44pt Liquid Glass circles, themed share cards |
+| [Stats](Stats) | Glass-card layout, year recap, 3D badges, frequent-route map, month forecast (complementary sparkline), widgets |
+| [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, palette-colored traveled path, pause locks pan/zoom, keep-awake, start/pause pins |
+| [Fuel Estimation](Fuel-Estimation) | Avg vs estimated fuel (v6 additive GPS litres), not a pump reading (V22) |
+| [Shortcuts](Shortcuts) | Pairing wizard, named Shortcut + Run Shortcut Personal Automations |
 | [Travel Journal](Travel-Journal) | Seyahat grouping on the Trips tab, suggestion chip, multi-route map (V19) |
 | [Vehicle Care](Vehicle-Care) | Reminders vs expenses, installments (V14), notifications (V13+) |
 | [Contributing](Contributing) | How to contribute (issues, PRs, conventions) |
@@ -21,9 +23,9 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, trav
 - [Battery optimization](https://github.com/nurettinbas/Trailhound/blob/main/docs/BATTERY_OPTIMIZATION.md)
 - [Design system](https://github.com/nurettinbas/Trailhound/blob/main/docs/DESIGN_SYSTEM.md) — Liquid Glass, 20-color shell palette, engine rules
 - [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md)
-- [Fuel estimation](https://github.com/nurettinbas/Trailhound/blob/main/docs/FUEL_ESTIMATION.md) — Avg vs estimated (v6 additive GPS litres)
+- [Fuel estimation (engine)](https://github.com/nurettinbas/Trailhound/blob/main/docs/FUEL_ESTIMATION.md) — bands, write/read paths, calibration (wiki: [Fuel Estimation](Fuel-Estimation))
 - [Stats tab](https://github.com/nurettinbas/Trailhound/blob/main/docs/STATS_TAB.md)
-- [Shortcuts auto-record](https://github.com/nurettinbas/Trailhound/blob/main/docs/SHORTCUTS_AUTORECORD.md)
+- [Shortcuts wizard (repo)](https://github.com/nurettinbas/Trailhound/blob/main/docs/SHORTCUTS_AUTORECORD.md) (wiki: [Shortcuts](Shortcuts))
 - [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md)
 - [Vehicle care plan (TR)](https://github.com/nurettinbas/Trailhound/blob/main/docs/VEHICLE_CARE_PLAN.md)
 - [Travel journal plan](https://github.com/nurettinbas/Trailhound/blob/main/docs/TRAVEL_JOURNAL_PLAN.md)

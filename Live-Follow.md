@@ -9,12 +9,12 @@ No schema change — presentation, camera math, and session-local pins only. Exi
 1. Tap the map button on the active recording card.
 2. A transparent `fullScreenCover` presents (system slide disabled).
 3. Map fades in while the road **vehicle mark** flies into the follow **nav puck** (curved side-sweep). If that handoff never settles, a short failsafe still reveals the map and unlocks follow.
-4. On the map: Maps-style heading follow with the **vehicle mark locked to screen center** while following, a **single traveled path** in the selected Appearance hue that fills in behind you **smoothly** (same thickness in 2D and 3D — not glued on in 1 Hz chunks), **start / pause / stop pins**, **3D / 2D** toggle. The camera **pulls back as speed rises** so a motorway sweep stays readable. Panning (including while paused) unlocks the camera so you can look back at the start; the trail and puck keep advancing with GPS. **Show entire route** fits start + traveled path + puck, north-up 2D, then leaves the camera free — the vehicle photo and heading chevron still face the direction of travel. Recenter re-locks follow (screen-up puck) without clearing the trail. Pause / resume / stop stay on the HUD. **Pause** is opaque orange; **Stop** and close stay solid red.
+4. On the map: Maps-style heading follow with the **vehicle mark locked to screen center** while following, a **single traveled path** in the selected Appearance hue that fills in behind you **smoothly** (same thickness in 2D and 3D — not glued on in 1 Hz chunks), **start / pause / stop pins**, **3D / 2D** toggle. The camera **pulls back as speed rises** so a motorway sweep stays readable. Panning while recording unlocks the camera so you can look back at the start; the trail and puck keep advancing with GPS. **Show entire route** fits start + traveled path + puck, north-up 2D, then leaves the camera free — the vehicle photo and heading chevron still face the direction of travel. Recenter re-locks follow (screen-up puck) without clearing the trail. Pause / resume / stop stay on the HUD. **Pause** is opaque orange; **Stop** and close stay solid red. While **paused**, the map cannot pan/zoom and 2D/3D / overview tools are locked so the vehicle stays put — Resume, Stop, and close still work.
 5. While the cover is open the **screen stays awake** (idle timer disabled); closing the map restores auto-lock.
 6. Close (**X**) reverses the hero flight back to the list-card vehicle while the map and chrome fade out.
 7. **Stop** from the map skips the reverse morph and plays end credits on the list.
 
-While the cover is open, the card’s road `TimelineView` stays paused. **Reduce Motion** opens and closes instantly settled (no hero flight / no pose interpolation).
+While the cover is open, the card’s road animation stays paused (`TrailhoundDisplayLinkTicker`, not `TimelineView`). **Reduce Motion** opens and closes instantly settled (no hero flight / no pose interpolation).
 
 Heading only advances when GPS course is trustworthy and speed is high enough (~5 km/h); otherwise the last good heading is held so the map does not spin at a light. Between GPS fixes the camera **integrates speed × dt** at 60 fps (implied speed and path bearing when Core Location omits them, as Simulator often does). The published center aims at where the car should be *now* (last fix advanced by speed × age), so the traveled path stays **behind** the puck instead of drawing out ahead and hitching once a second. A spent coast never rewinds.
 
@@ -73,7 +73,7 @@ Unit (in `TrailhoundTests`):
 - `ScreenIdleLockTests` — retain/release refcount
 - `AppSettingsLiveFollowMapTests` — 3D preference default + persist
 
-Device checks live in `DeviceTestChecklist` and [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md) (smooth follow of camera + vehicle + palette-colored path with no 1 Hz stall, camera pull-back, trail behind the puck, show entire route with heading chevron, pan while paused, keep-awake, start/pause pins).
+Device checks live in `DeviceTestChecklist` and [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md) (smooth follow of camera + vehicle + palette-colored path with no 1 Hz stall, camera pull-back, trail behind the puck, show entire route with heading chevron, pause locks pan/zoom, keep-awake, start/pause pins).
 
 ## Related repo docs
 
