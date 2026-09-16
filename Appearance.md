@@ -6,7 +6,7 @@ Settings → **Appearance**. No schema change — Light/Dark/System and the shel
 
 1. Open **Settings → Appearance**.
 2. Pick **System** (default; follows the iPhone), **Light**, or **Dark**.
-3. Pick a **shell color** from the 20-hue palette (default **Sky**). Light cards use native Liquid Glass (`glassEffect`) so the atmosphere shows through — not a dark chrome plate and not a milky white card. Type is **white**. Dark uses a deep shade of the same color. Reduce Transparency uses an opaque mid-family fill.
+3. Pick a **shell color** from the 20-hue palette (default **Sky**). Light cards use native Liquid Glass **behind** the content so the atmosphere shows through as colored glass — not ice, not a dark chrome plate. Type is **white**. Dark uses a deep shade of the same color. Reduce Transparency uses an opaque mid-family fill.
 4. The **Home Screen icon** follows the selected color. **Sky** keeps the Liquid Glass icon; every other hue uses a matching light/dark pair. iOS shows **one** confirmation when the icon changes. Home Screen light/dark still follows the **iPhone** appearance, not the in-app Light/Dark picker.
 5. The live recording card, live-follow path, and vehicle puck use the same hue. **Stop** stays solid red. The live-follow **Pause** chip stays opaque orange.
 6. Trip-list thumbnails, travel-mosaic maps, and **share cards** follow Light/Dark and the selected palette (including the themed app mark). Trip share is a route poster; **year recap Share** is the visible story page (9:16); **badge share** is a 9:16 story card (atmosphere, Trailhound mark, glass plate, 3D medal). Switching Light/Dark keeps the last thumbnail on screen until the matching map image is ready.
@@ -24,7 +24,7 @@ Help sheets (`?`) keep black type in Light so body copy stays readable on the sy
 3. Light + iOS 26+ + `allowsNative` → **native** (`glassEffect` + `GlassEffectContainer`).
 4. Otherwise → **material**.
 
-Light cards, Stats full/half cards, and grouped list rows use native `glassEffect` (grouped by `GlassEffectContainer` via `glassListChrome`). Nested tiles and field wells stay frost fills. Camera, map overlays, badge-gallery cells, and share rasters stay pinned (`allowsNative: false` / `frozen:`). Budget: at most eight native glass hosts on screen.
+Light cards, Stats full/half cards, and grouped list rows use native `glassEffect` **behind** content (deeper mid-family tint). Do **not** wrap a `List` in `GlassEffectContainer` — that milks every row. Nested tiles and field wells stay frost fills. Camera, map overlays, badge-gallery cells, and share rasters stay pinned (`allowsNative: false` / `frozen:`). Budget: at most eight native glass hosts on screen.
 
 Form/list nav items use the system iOS 26 toolbar platter with palette glyphs. Map-backed nav stays 36 pt frozen circles so MapKit is not resampled.
 

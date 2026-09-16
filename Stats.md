@@ -55,7 +55,7 @@ Extra Home Screen widgets: **goal ring**, **last trip** (privacy-clipped thumbna
 ## Performance
 
 - Still a `List`. Do not flatten into one `ScrollView`.
-- One native `glassEffect` per card (`glassCard` on a clear row, grouped by `glassListChrome`). Nested tiles are fills.
+- One native `glassEffect` per card (`glassCard` on a clear row, behind content). Nested tiles are fills.
 - No `GeometryReader` in the 2-up row (fixed half-card height).
 - `StatsSnapshotLoader` / `VehicleCostSnapshotLoader` on a `@ModelActor`. Window stays `selected ∪ previous ∪ goalMonth`.
 - Pagers mount Swift Charts only for the visible slide (`StatsDeferredChart` / `isPageActive`).
