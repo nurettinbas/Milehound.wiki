@@ -11,7 +11,7 @@ Settings → **Appearance**. No schema change — Light/Dark/System and the shel
 5. The live recording card, live-follow path, and vehicle puck use the same hue. **Stop** stays solid red. The live-follow **Pause** chip stays opaque orange.
 6. The **tab bar** is the system iOS 26 Liquid Glass bar (`UITabBar`). Light uses the default system bar with a **white selected** tab (icon + title). Dark keeps unselected white and a palette selected tint. Native press + pill morph — do not copy `UITabBarAppearance`.
 7. **Toolbar circles** (Trip/Travel back, share, map-expand; Stats expand collapse; Year recap Share/Close) are the **whole** 44pt Liquid Glass circle (`GlassNavCircleIcon` / `GlassToolbarCollapseButton` / `.glassCircleChrome()`). Native `glassEffect` in Light **and** Dark — same chrome as Trip detail back. Text actions (Save / Cancel / Done / Merge) stay `GlassToolbarTitle` on the system platter. The Trips merge + bell pair uses a tighter shared platter so the inline title is not truncated.
-8. Trip-list thumbnails, travel-mosaic maps, and **share cards** follow Light/Dark and the selected palette (including the themed app mark). Trip share is a route poster; **year recap Share** is the visible story page (9:16); **badge share** is a 9:16 story card (atmosphere, Trailhound mark, glass plate, 3D medal). Switching Light/Dark keeps the last thumbnail on screen until the matching map image is ready.
+8. Trip-list thumbnails, travel-mosaic maps, and **share cards** follow Light/Dark and the selected palette (including the themed app mark). Trip / recap / badge share all export **9:16 JPEG** so Instagram Stories fills edge-to-edge. **Trip share** is the trip-detail poster (privacy-clipped map + the same 3-column `glassChrome` metric tiles as the details card). The preview **Share** capsule uses `.trailhoundProminentButton()` — Appearance `tintColor`, never a fixed Sky blue. **Year recap Share** is the visible story page. **Badge share** is atmosphere + Trailhound mark + glass plate + 3D medal. Instagram / Facebook get the image only; WhatsApp / Messages / Mail keep the caption. Switching Light/Dark keeps the last thumbnail on screen until the matching map image is ready.
 9. **CarPlay Dashboard** Live Activity uses CarPlay’s system Liquid Glass like Now Playing — no solid plate and no `activityBackgroundTint`. Phone-call snapshot stacking is skipped while the in-call UI owns the dashboard. Lock Screen / Dynamic Island chrome is unchanged.
 
 Palette hues: Sky, Ocean, Teal, Mint, Forest, Lime, Gold, Sunset, Orange, Coral, Rose, Pink, Magenta, Purple, Violet, Indigo, Slate, Graphite, Sand, Ember.
@@ -20,7 +20,7 @@ Help sheets (`?`) keep black type in Light so body copy stays readable on the sy
 
 Glass **delete / merge confirm** (`DeleteConfirmPresenter`) is a root overlay, not a system `.alert`. Destructive confirm stays solid red. **Merge trips** uses the selected palette `tintColor` for the glyph, the Merge capsule, and the “Merging trips…” spinner — never iOS system blue / default Sky. The overlay reads `AppSettings.shellPalette` so it matches Appearance even though it sits above the tab tree.
 
-**Buttons are the chrome**, not the label. Taps on a capsule, circle, or row fire the action — not only the title glyphs or SF Symbol. Custom controls use `.buttonStyle(.glassPlainHit)`; icon-only field clears use `.glassGlyphHit()`. Destructive / prominent recipes put the fill in `ButtonStyle.makeBody`. Compact DatePicker and menu Picker stay system `.plain`.
+**Buttons are the chrome**, not the label. Taps on a capsule, circle, or row fire the action — not only the title glyphs or SF Symbol. Custom controls use `.buttonStyle(.glassPlainHit)`; icon-only field clears use `.glassGlyphHit()`. Destructive / prominent recipes put the fill in `ButtonStyle.makeBody`. `.trailhoundProminentButton()` is a `shellPalette.tintColor` capsule + white rim in Light **and** Dark — never system blue. Compact DatePicker and menu Picker stay system `.plain`.
 
 ## Engine
 
@@ -41,9 +41,9 @@ Tokens and code map: [docs/DESIGN_SYSTEM.md](https://github.com/nurettinbas/Trai
 
 ## Tests
 
-Unit: `GlassPaletteTests`, `GlassContrastTests`, `ShellPaletteTests`, `GlassEngineTests`, `DeleteConfirmPresenterTests` (palette merge confirm, not system blue), `TripShareCaptionTests` (palette wash, not fixed charcoal), `AchievementShareRendererTests` (9:16 badge poster), `BundleBrandAssetTests`.
+Unit: `GlassPaletteTests`, `GlassContrastTests`, `ShellPaletteTests`, `GlassEngineTests`, `DeleteConfirmPresenterTests` (palette merge confirm, not system blue), `TripShareCaptionTests` (9:16 story canvas + palette wash, not fixed charcoal), `SocialImageShareTests` (JPEG file; Instagram/Facebook omit caption), `AchievementShareRendererTests` (9:16 badge poster), `BundleBrandAssetTests`.
 
-Device checks live in `DeviceTestChecklist` (open Light wash on Forest/Gold, one iOS icon confirmation, share card follows palette, merge confirm + spinner match the shell hue, tap the **capsule** on delete/merge confirm — not only the title).
+Device checks live in `DeviceTestChecklist` (open Light wash on Forest/Gold, one iOS icon confirmation, share card is 9:16 and follows palette including the Share capsule, merge confirm + spinner match the shell hue, tap the **capsule** on delete/merge confirm — not only the title).
 
 ## See also
 
