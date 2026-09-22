@@ -10,7 +10,7 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, trav
 | [Architecture](Architecture) | Project layout, data layer, Stats comparison loaders, recording stack (schema **V22**) |
 | [Appearance](Appearance) | Settings theme (System / Light / Dark), 20-color palette, Home Screen icon, system tab bar, 44pt Liquid Glass circles, themed share cards |
 | [Stats](Stats) | Glass-card layout, filters, comparison, widgets |
-| [Recap](Recap) | Recap tab: year awards, 3D badges, frequent-route map, month forecast, year recap story |
+| [Recap](Recap) | Recap tab: year awards, 3D badges, frequent-route map, month forecast, year recap story + chapter rail, January invitation |
 | [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, palette-colored traveled path, pause locks pan/zoom, keep-awake, start/pause pins |
 | [Fuel Estimation](Fuel-Estimation) | Avg vs estimated fuel (v6 additive GPS litres), not a pump reading (V22) |
 | [Shortcuts](Shortcuts) | Pairing wizard, named Shortcut + Run Shortcut Personal Automations |
