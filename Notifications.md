@@ -2,11 +2,17 @@
 
 The bell on every tab opens the in-app inbox: trip started/ended, vehicle care, badge unlocks, and the January recap. The bell stays visible while a trip is recording.
 
+## Rows
+
+Every row is the same height and has exactly two lines: the title and time, then the place or route. A finished trip adds its distance and duration at the end of the second line. A long route is cut off with "…", but the distance and duration always show. The only taller row is an abandoned recording, because it has **Resume** and **Delete** under it.
+
 ## Choosing a row
 
 On a phone, choosing a row closes the inbox first, then opens the matching screen.
 
-On the open book and on a wide landscape iPhone, choosing a row stays in the inbox and shows that notice beside the list. Both sides share one atmosphere. The list and the preview use the **saved place names**, not the coordinates stored on the notice. A finished trip adds one distance and duration line, and the preview card adds distance, duration, and speed. **Open** is what leaves the inbox and goes to the matching screen.
+On the open book and on a wide landscape iPhone, choosing a row stays in the inbox and shows that notice beside the list. Both sides share one atmosphere. The list and the preview use the **saved place names**, not the coordinates stored on the notice. **Open** is what leaves the inbox and goes to the matching screen.
+
+The preview card fits beside the list and never scrolls. Distance, duration, and speed sit side by side in one row of equal tiles, with no icons, so the row fits a small screen. Vehicle, category, top speed, and fuel sit in two columns under them, and the trip note shows at most two lines. When the screen is short, the card hides the note first, then the details, instead of scrolling.
 
 A started or ended trip notification opens that trip on the **Trips** tab, read or unread. If the trip was deleted, the inbox stays open and says the trip could not be found. A trip never opens inside the inbox.
 
