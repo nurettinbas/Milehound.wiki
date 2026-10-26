@@ -37,6 +37,14 @@ Traffic is a label, not a multiplier. Same GPS trace at C₀=5 vs C₀=12 keeps 
 
 Short stop-go is usually **above** your average; a steady highway trip is usually **below**.
 
+## LPG
+
+LPG is a liquid fuel next to petrol, diesel, and hybrid. It uses the petrol speed knots, idle, cold start, and transient. It is still litres and L/100 km. Absolute volume scales with that vehicle’s `C₀` — switching a car to LPG does not invent a higher consumption.
+
+Settings shows one price row per fuel type on your vehicles. LPG has its own liter price (not the petrol/diesel/hybrid price, and not the EV kWh price). A trip that already stored `fuelUnitPrice` keeps that snapshot. No schema change: `fuelTypeRaw` is already a string (`lpg`).
+
+In a mixed Stats filter, cost still totals. Litres and kWh are not added together. LPG counts as liquid litres, so it adds with petrol, diesel, and hybrid.
+
 ## Measurements
 
 Changing L/100 on a trip and saving marks **that trip** as a measurement. It does not replace the vehicle average. Enough accepted samples learn a bounded per-vehicle bias (`VehicleFuelCalibration`, schema **V22**). Logged pump expenses are not training labels.
@@ -49,6 +57,6 @@ Engine, bands, and write/read paths: [docs/FUEL_ESTIMATION.md](https://github.co
 
 ## See also
 
-- [Architecture](Architecture) — V18 / V22 fuel fields
+- [Architecture](Architecture) — V18 / V22 fuel fields; store tip V23 is the receipt column, not fuel
 - [Stats](Stats) — dual avg / estimated charts
 - [Home](Home)

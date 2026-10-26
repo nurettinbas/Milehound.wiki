@@ -1,21 +1,23 @@
 # Trailhound Wiki
 
-Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, travel journals, vehicle care reminders & expenses, Recap tab (year awards / badges / habit routes / forecast / year story), a 20-color Liquid Glass shell, and every mile kept on device.
+Privacy-first trip recorder for iOS — GPS routes, fuel/EV/LPG cost estimates, travel journals, vehicle care reminders & expenses (including an on-device receipt photo), Recap tab (year awards / badges / habit routes / forecast / year story), a 20-color Liquid Glass shell, wide-phone and Duo books, and every mile kept on device. Optional tips in Settings → About unlock nothing.
 
 ## Pages
 
 | Page | Description |
 |------|-------------|
 | [Setup](Setup) | Development setup, signing, tests, Shortcuts |
-| [Architecture](Architecture) | Project layout, data layer, Stats comparison loaders, recording stack (schema **V22**) |
-| [Appearance](Appearance) | Settings theme (System / Light / Dark), 20-color palette, Home Screen icon, system tab bar, 44pt Liquid Glass circles, themed share cards |
-| [Stats](Stats) | Glass-card layout, filters, comparison, widgets |
+| [Architecture](Architecture) | Project layout, data layer, Stats comparison loaders, recording stack (schema **V23**) |
+| [Device Support](Device-Support) | iPhone, wide landscape phone book, Duo closed/open, iPad landscape pane shares |
+| [Appearance](Appearance) | Settings theme (System / Light / Dark), 20-color palette, Home Screen icon, system tab bar, cold-launch intro, confirmation toasts, 44pt Liquid Glass circles, themed share cards |
+| [Stats](Stats) | Glass-card layout, filters, comparison, 45/55 book, widgets |
 | [Recap](Recap) | Recap tab: year awards, 3D badges, frequent-route map, month forecast, year recap story + chapter rail, January invitation |
-| [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, palette-colored traveled path, pause locks pan/zoom, keep-awake, start/pause pins |
-| [Fuel Estimation](Fuel-Estimation) | Avg vs estimated fuel (v6 additive GPS litres), not a pump reading (V22) |
+| [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, palette-colored traveled path, route overview clear of the recording card, pause locks pan/zoom, keep-awake, start/pause pins |
+| [Fuel Estimation](Fuel-Estimation) | Avg vs estimated fuel (v6 additive GPS litres), LPG on the petrol curve, not a pump reading (V22 fields, store tip **V23**) |
 | [Shortcuts](Shortcuts) | Pairing wizard, named Shortcut + Run Shortcut Personal Automations |
-| [Travel Journal](Travel-Journal) | Seyahat grouping on the Trips tab, suggestion chip, multi-route map (V19) |
-| [Vehicle Care](Vehicle-Care) | Reminders vs expenses, installments (V14), notifications (V13+) |
+| [Notifications](Notifications) | Inbox from the bell: phone push-through vs book preview, place names, trip deep links |
+| [Travel Journal](Travel-Journal) | Seyahat grouping; side-by-side Trips \| Travels on the wide book (V19) |
+| [Vehicle Care](Vehicle-Care) | Reminders vs expenses, installments (V14), receipt photo + on-device amount (V23) |
 | [Contributing](Contributing) | How to contribute (issues, PRs, conventions) |
 
 ## Also in the repo
@@ -31,8 +33,8 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV cost estimates, trav
 - [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md)
 - [Vehicle care plan (TR)](https://github.com/nurettinbas/Trailhound/blob/main/docs/VEHICLE_CARE_PLAN.md)
 - [Travel journal plan](https://github.com/nurettinbas/Trailhound/blob/main/docs/TRAVEL_JOURNAL_PLAN.md)
-- [Privacy policy](https://github.com/nurettinbas/Trailhound/blob/main/docs/PRIVACY.md)
-- [Support](https://github.com/nurettinbas/Trailhound/blob/main/docs/SUPPORT.md) — Report a problem
+- [Privacy policy](https://github.com/nurettinbas/Trailhound/blob/main/docs/PRIVACY.md) — on-device data, receipt photos, optional tips, diagnostic reports
+- [Support](https://github.com/nurettinbas/Trailhound/blob/main/docs/SUPPORT.md) — contact and Report a problem
 
 ---
 

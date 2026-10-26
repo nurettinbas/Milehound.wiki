@@ -1,0 +1,45 @@
+# Device support
+
+Trailhound lays out a normal iPhone, the iPhone Duo (closed and open), a wide landscape iPhone, and iPad. Minimum iOS is **17**. There is no macOS, visionOS, or tvOS target.
+
+The gate is the **window width**, not the marketing name. The closed Duo cover is about 678 pt wide. A landscape window from about 700 pt up to the open-fold span uses the **phone book**: the same panes as the fully flat Duo, while the system tab bar stays on the bottom. iPhone SE and any landscape narrower than that cover stay one column.
+
+## Pane shares
+
+When the Duo hinge is fully open, and on a landscape iPhone wider than the closed cover:
+
+| Surface | Leading | Trailing |
+|---------|---------|----------|
+| Trips \| Travels | Trips, half the content | Travels, half |
+| Vehicles | List, 60% | Focused vehicle, 40% |
+| Vehicle detail | Profile, 40% | Tracking & reminders + expenses, 60% |
+| Statistics | Summary, 45% | Distribution charts, 55% |
+| Recap | Card column, 45% | Card column, 55% |
+| Settings | Section list, 40% | Form, 60% |
+
+A partially open Duo hinge keeps those seams on the fold. One atmosphere covers both panes. On that wide iPhone the Settings form does not paint a second background behind the split. The section list uses short rows so every section fits without scrolling; only the form scrolls.
+
+## iPhone Duo
+
+- **Closed landscape** stays one list. The recording card scrolls with the trips. Pairing stays that same list, so the shortcuts card and saved vehicles use the width. The default-vehicle pane is the open book.
+- **Open landscape** centers the recording card vertically in the leading half and puts the trip list on the trailing half. The card stays as tall as its contents. Idle shows Trips on the leading half and Travels on the trailing half. Turning upright fades Travels, then widens Trips; turning back narrows the list, then fades Travels in.
+- **Open portrait** sits the recording card on the horizontal fold; the trip list stays below it. Upright trip detail matches the phone: the map fills the screen and the info sheet sits below it.
+- **Fold vertical:** detail cards fill the leading screen and the route map fills the trailing screen. Turning either way keeps the open trip on screen. That page has no sheet grabber. After a turn, fold, or unfold, the route glides back to the center of the map that is still visible.
+- Badges, Frequent routes, and month-forecast close circles sit on the **leading** side so they clear the camera and status cluster. Open landscape Badges is four columns. Recap cards break on the fold rather than in equal halves, so the side tab does not pull the seam off the notch. Statistics chart dates shrink to fit each half. The fold gutter stays empty.
+
+Narrow phone landscape, including the closed cover and iPhone SE, rests the trip-detail card on the bottom edge and frames the route in the map above it. A landscape iPhone wider than that cover matches the open book: details on the leading half, the route map on the trailing half.
+
+## iPad
+
+Landscape Trips shows Trips and Travels side by side. Lists, stats, and settings use the wide canvas. Maps use a side panel. Narrow Split View and portrait stay the phone layout.
+
+## See also
+
+- [Travel Journal](Travel-Journal) — side-by-side libraries
+- [Vehicle Care](Vehicle-Care) — 60/40 list and 40/60 detail
+- [Stats](Stats) — 45/55 summary and charts
+- [Recap](Recap) — 45/55 card columns
+- [Appearance](Appearance) — Settings 40/60
+- [Notifications](Notifications) — inbox preview on the book
+- [Live Follow](Live-Follow) — route overview clear of the recording card
+- [Home](Home)

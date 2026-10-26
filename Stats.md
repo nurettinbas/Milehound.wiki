@@ -16,6 +16,10 @@ Premium derived caches shipped with schema **V21**. Estimated fuel volume fields
 
 Place, journal, or category chips hide expense MoM and vehicle $/km (those filters have no expense dimension). The goal ring stays unfiltered.
 
+When the Duo hinge is fully open, the summary column is 45% of the content and the distribution charts are 55%. A landscape iPhone wider than the closed Duo cover uses that same 45/55. A partially open hinge keeps the seam on the fold. The closed cover and a narrower phone stay one column. See [Device Support](Device-Support).
+
+LPG litres add with petrol, diesel, and hybrid. Kilowatt-hours stay on their own total. See [Fuel Estimation](Fuel-Estimation).
+
 ## Widgets and deep links
 
 Extra Home Screen widgets: **goal ring**, **last trip** (privacy-clipped thumbnail, optional), **monthly cost forecast**. Goal opens **this** tab (`trailhound://stats/goal`). Forecast, recap, routes, and achievements open [Recap](Recap). Recording Pause/Stop stay on the original control widget.

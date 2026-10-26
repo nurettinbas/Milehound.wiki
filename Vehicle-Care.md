@@ -1,8 +1,8 @@
 # Vehicle care & expenses
 
-Track due dates (reminders) and paid costs (expenses) per vehicle. Shipped with schema **V13**; monthly installments in **V14**.
+Track due dates (reminders) and paid costs (expenses) per vehicle. Shipped with schema **V13**; monthly installments in **V14**; receipt photos in **V23**.
 
-**Entry point:** **Pairing** tab → vehicle detail (single screen). Tabs are `trips | stats | pairing | settings` — there is no separate Vehicles tab.
+**Entry point:** **Pairing** tab → vehicle detail (single screen). Wide layouts: [Device Support](Device-Support).
 
 ## Two layers (do not mix)
 
@@ -15,15 +15,25 @@ Adding a reminder is not logging an expense. **Mark done** (visible checkmark on
 
 ## Screen order
 
-1. **Vehicle info** — profile draft + Save (`PairingVehicleEditorForm` embedded)
-2. **Tracking & reminders** — due list, Add reminder, Done on each row
-3. **Expenses** — list + Add expense
+1. **Vehicle info** — profile draft. Save sits under the vehicle card, not in the nav bar (`PairingVehicleEditorForm` embedded)
+2. **Tracking & reminders** — **Add reminder** is the row button at the top of the section, above the rows. Done stays on each row
+3. **Expenses** — **Add expense** is the same kind of row button, at the top of the section, above the rows
+
+On the open book, on a landscape iPhone wider than the closed Duo cover, and on iPad landscape, the focused vehicle’s photo or icon sits beside its name. When the hinge is fully open, the Vehicles list is 60% and the focus pane is 40%. Vehicle detail keeps the profile on the leading side (40%) and scrolls Tracking & reminders plus expenses together on the trailing side (60%). A partially open hinge keeps both seams on the fold. Add reminder and Add expense slide in from the trailing edge and fill that pane; back and Save slide it back out. The closed cover and a narrower phone, including iPhone SE, stay one list in landscape. The Shortcuts card keeps the setup copy above the guide.
 
 ### Vehicle avatar photo
 
 On vehicle info: **Add / Change** opens the atmospheric Library / Camera chooser. Choosing either presents an in-app ~70% overlay (recent gallery grid + All Photos, or live camera). After pick/capture, inline framing crops the avatar; Save writes a 256px thumb via `VehiclePhotoStore` (`photoFileName` on `VehicleProfile`). Used in lists, recording, and Live Activity.
 
 Cost charts live only on **Stats** (`VehicleCostSnapshotLoader` / Vehicle costs).
+
+## Receipt photo (V23)
+
+An expense can carry one receipt photo. Take a photo or pick one from the library (same Library / Camera sheet as vehicle photos, no framing step). The form shows a thumbnail; tap it for a full-screen viewer with pinch and double-tap zoom. A receipt glyph marks expenses that have one. Every slice of an installment plan shares the same file. Deleting one slice keeps the file while any expense still references it.
+
+**Read Amount** is optional. Apple’s on-device text recognition (Vision) finds the total line (GENEL TOPLAM, ÖDENECEK, TOPLAM, TOTAL…, skipping ARA TOPLAM / KDV / change), outlines it on the photo, and can offer other amounts it found. Nothing fills in until **Use This Amount**. The sheet warns that text recognition can make mistakes. It works offline. The photo and its text never leave the iPhone.
+
+The JPEG is stored in Application Support `ExpenseReceipts/` (`ExpenseReceiptStore`). SwiftData stores only `receiptFileName`. Opening an existing store adds that optional column; amounts, dates, and installments stay.
 
 ## Installments (V14)
 
@@ -46,13 +56,14 @@ Staged ladder (each stage at most once; no daily spam):
 - OS push + in-app inbox; overdue catch-up fires once if the due date already passed when the app opens
 - Overdue also shows as a red **in-app banner** on Trips
 
-Tap notification → open that vehicle’s care screen (`VehicleCareNotificationScheduler` / `TabSelection.openVehicleCare`).
+Tap notification → open that vehicle’s care screen (`VehicleCareNotificationScheduler` / `TabSelection.openVehicleCare`). Inbox layout: [Notifications](Notifications).
 
 ## Key types
 
 | Area | Types |
 |------|--------|
-| Models | `VehicleSchedule`, `VehicleExpense`, `VehicleCareEnums` |
+| Models | `VehicleSchedule`, `VehicleExpense` (`receiptFileName`), `VehicleCareEnums` |
+| Receipt | `ExpenseReceiptStore`, `ReceiptAmountParser` |
 | Due / summary | `VehicleCareDueCalculator`, `VehicleCareSummaryStore` |
 | Notifications | `CareReminderPlanner`, `VehicleCareNotificationScheduler` |
 | Complete schedule | `VehicleScheduleCompletionService` |

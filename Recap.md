@@ -4,6 +4,8 @@ The **Recap** tab sits between Statistics and Settings (Trips → Vehicles → S
 
 This tab does **not** run `StatsSnapshotLoader`. Recap, forecast, and badges start when the tab appears. Forecast and recap are unfiltered (all vehicles / full year — not the Stats chips).
 
+When the Duo hinge is fully open, the leading card column is 45% of the content and the trailing column is 55%. A landscape iPhone wider than the closed Duo cover packs the same cards into those columns. A partially open hinge keeps the seam on the fold. Cards still drop into the shorter column. The closed cover and a narrower phone stay one column. Badges, Frequent routes, and month-forecast close circles sit on the **leading** side so they clear the Duo camera and status cluster. Open landscape Badges is four columns. See [Device Support](Device-Support).
+
 Repo layout: [docs/YEAR_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/YEAR_TAB.md).
 
 ## Layout
