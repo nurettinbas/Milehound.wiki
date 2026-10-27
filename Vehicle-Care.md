@@ -41,9 +41,11 @@ When adding (or completing) an expense, split the purchase into **monthly instal
 
 ## Expense categories (picker)
 
-Fuel · Traffic insurance · Comprehensive · Service · Inspection · Breakdown · Accessory · Other
+Fuel · Traffic insurance · Casco · Service · Inspection · Repair · Accessory · HGS · Parking · Vehicle tax (MTV) · Other
 
-Legacy raw values (`insurance` → traffic insurance, `tax` / `parking` → other, `parts` → accessory) map on read; no extra schema bump.
+`VehicleExpense.categoryRaw` is already a string. HGS, parking, and MTV are cases on that string — schema stays **23**. Opening the store does not rewrite or delete rows. Legacy raw values map on read: `insurance` → traffic insurance, `tax` → MTV, `parts` → accessory. Stored `parking` is the parking case. A row saved as `other` is not guessed into HGS from its note.
+
+Stats and Recap do not add a query. HGS, parking, and MTV roll into the **other** cost bucket with inspection and accessory. The month-forecast hero counts them on the non-fuel line. Year-recap logged pump fuel stays fuel only. The category bar still draws every amount; its legend names the eight largest when more than eight categories are present.
 
 **Mark done** on a traffic-insurance reminder prefills **Traffic insurance**; the same category is available when adding an expense manually.
 

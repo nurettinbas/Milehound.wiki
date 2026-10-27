@@ -12,9 +12,13 @@ Premium derived caches shipped with schema **V21**. Estimated fuel volume fields
 2. **2-up** — goal ring (monthly, unfiltered) beside hero numbers (distance, duration, expenses; trips instead of expenses when expense MoM is hidden). Previous-period values sit under the numbers.
 3. **Summary** — remaining metrics as nested tiles in one full-width card (frost fills, not extra Material). While a filter snapshot is in flight, packed tile skeletons fill the grid so trips/expenses moving to the hero cannot leave an empty cell. Comparison data that used to live in a spreadsheet strip is on those tiles / the hero.
 4. **Logged vehicle expenses** — its own full-width card. Sums **Pairing** expenses, not trip GPS fuel. A `?` explains the source. Cost/km and vehicle share bars live here; vehicle donut charts stay in the following pager.
-5. **Daily / vehicles / categories** — existing swipe pagers, each in a full-width card.
+5. **Daily / vehicles / categories** — existing swipe pagers, each in a full-width card. Section titles sit on the card: Daily, Weekday, Split, Vehicles, Categories.
+
+Phone Stats puts **Summary** on the goal card and the period inside the hero card and the metrics grid. As you scroll, that title stays on the card while the card shortens from the top. Once only the title strip is left, the strip fades out where it sits and fades back in when you scroll down. The filter card stays in the list.
 
 Place, journal, or category chips hide expense MoM and vehicle $/km (those filters have no expense dimension). The goal ring stays unfiltered.
+
+On an open Duo, Daily distance is a titled card on the trailing chart column in both the upright fold and the landscape book.
 
 When the Duo hinge is fully open, the summary column is 45% of the content and the distribution charts are 55%. A landscape iPhone wider than the closed Duo cover uses that same 45/55. A partially open hinge keeps the seam on the fold. The closed cover and a narrower phone stay one column. See [Device Support](Device-Support).
 

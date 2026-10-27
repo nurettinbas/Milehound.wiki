@@ -17,7 +17,7 @@ When the Duo hinge is fully open, and on a landscape iPhone wider than the close
 | Recap | Card column, 45% | Card column, 55% |
 | Settings | Section list, 40% | Form, 60% |
 
-A partially open Duo hinge keeps those seams on the fold. One atmosphere covers both panes. On that wide iPhone the Settings form does not paint a second background behind the split. The section list uses short rows so every section fits without scrolling; only the form scrolls.
+A partially open Duo hinge keeps those seams on the fold. One atmosphere covers both panes. On that wide iPhone the Settings form does not paint a second background behind the split. The section list uses short rows, and the checkmark follows the visible form section; only the form is the long scroller. Phone Settings stays one form.
 
 ## iPhone Duo
 
@@ -25,13 +25,13 @@ A partially open Duo hinge keeps those seams on the fold. One atmosphere covers 
 - **Open landscape** centers the recording card vertically in the leading half and puts the trip list on the trailing half. The card stays as tall as its contents. Idle shows Trips on the leading half and Travels on the trailing half. Turning upright fades Travels, then widens Trips; turning back narrows the list, then fades Travels in.
 - **Open portrait** sits the recording card on the horizontal fold; the trip list stays below it. Upright trip detail matches the phone: the map fills the screen and the info sheet sits below it.
 - **Fold vertical:** detail cards fill the leading screen and the route map fills the trailing screen. Turning either way keeps the open trip on screen. That page has no sheet grabber. After a turn, fold, or unfold, the route glides back to the center of the map that is still visible.
-- Badges, Frequent routes, and month-forecast close circles sit on the **leading** side so they clear the camera and status cluster. Open landscape Badges is four columns. Recap cards break on the fold rather than in equal halves, so the side tab does not pull the seam off the notch. Statistics chart dates shrink to fit each half. The fold gutter stays empty.
+- Badges, Frequent routes, and month-forecast close circles sit on the **leading** side so they clear the camera and status cluster. Open landscape Badges is four columns. Open landscape Recap cards break on the fold (45/55) rather than in equal halves, so the side tab does not pull the seam off the notch. Upright Duo packs the four Recap hubs into two equal columns from the top: Year in Review then Frequent routes, Badges then This month’s forecast. The year recap story stays full width under them. Daily distance on Statistics is a titled card on the trailing column in both the upright fold and the landscape book. Statistics chart dates shrink to fit each half. The fold gutter stays empty.
 
 Narrow phone landscape, including the closed cover and iPhone SE, rests the trip-detail card on the bottom edge and frames the route in the map above it. A landscape iPhone wider than that cover matches the open book: details on the leading half, the route map on the trailing half.
 
 ## iPad
 
-Landscape Trips shows Trips and Travels side by side. Lists, stats, and settings use the wide canvas. Maps use a side panel. Narrow Split View and portrait stay the phone layout.
+Landscape Trips shows Trips and Travels side by side. Lists, stats, and settings use the wide canvas. Maps use a side panel. Narrow Split View stays the phone layout. iPad portrait, including iPad mini, packs Recap hubs the same way as upright Duo (two equal columns from the top, story full width underneath). Other portrait surfaces stay the phone layout.
 
 ## See also
 

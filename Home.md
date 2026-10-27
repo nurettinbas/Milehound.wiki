@@ -8,16 +8,16 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV/LPG cost estimates, 
 |------|-------------|
 | [Setup](Setup) | Development setup, signing, tests, Shortcuts |
 | [Architecture](Architecture) | Project layout, data layer, Stats comparison loaders, recording stack (schema **V23**) |
-| [Device Support](Device-Support) | iPhone, wide landscape phone book, Duo closed/open, iPad landscape pane shares |
-| [Appearance](Appearance) | Settings theme (System / Light / Dark), 20-color palette, Home Screen icon, system tab bar, cold-launch intro, confirmation toasts, 44pt Liquid Glass circles, themed share cards |
-| [Stats](Stats) | Glass-card layout, filters, comparison, 45/55 book, widgets |
-| [Recap](Recap) | Recap tab: year awards, 3D badges, frequent-route map, month forecast, year recap story + chapter rail, January invitation |
+| [Device Support](Device-Support) | iPhone, wide landscape phone book, Duo closed/open, upright Recap columns, iPad pane shares |
+| [Appearance](Appearance) | Settings theme (System / Light / Dark), 20-color palette, Home Screen icon, system tab bar, cold-launch intro, Start gallop, confirmation toasts, 44pt Liquid Glass circles, themed share cards |
+| [Stats](Stats) | Glass-card layout, pinned section titles, filters, comparison, 45/55 book, widgets |
+| [Recap](Recap) | Recap tab: pinned titles, upright two-column hubs, year awards, 3D badges, frequent-route map, month forecast, year recap story + chapter rail, January invitation |
 | [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, palette-colored traveled path, route overview clear of the recording card, pause locks pan/zoom, keep-awake, start/pause pins |
 | [Fuel Estimation](Fuel-Estimation) | Avg vs estimated fuel (v6 additive GPS litres), LPG on the petrol curve, not a pump reading (V22 fields, store tip **V23**) |
 | [Shortcuts](Shortcuts) | Pairing wizard, named Shortcut + Run Shortcut Personal Automations |
 | [Notifications](Notifications) | Inbox from the bell: phone push-through vs book preview, place names, trip deep links |
 | [Travel Journal](Travel-Journal) | Seyahat grouping; side-by-side Trips \| Travels on the wide book (V19) |
-| [Vehicle Care](Vehicle-Care) | Reminders vs expenses, installments (V14), receipt photo + on-device amount (V23) |
+| [Vehicle Care](Vehicle-Care) | Reminders vs expenses, HGS / parking / vehicle tax, installments (V14), receipt photo + on-device amount (V23) |
 | [Contributing](Contributing) | How to contribute (issues, PRs, conventions) |
 
 ## Also in the repo
