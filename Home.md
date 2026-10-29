@@ -33,7 +33,9 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV/LPG cost estimates, 
 - [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md)
 - [Vehicle care plan (TR)](https://github.com/nurettinbas/Trailhound/blob/main/docs/VEHICLE_CARE_PLAN.md)
 - [Travel journal plan](https://github.com/nurettinbas/Trailhound/blob/main/docs/TRAVEL_JOURNAL_PLAN.md)
-- [Privacy policy](https://github.com/nurettinbas/Trailhound/blob/main/docs/PRIVACY.md) — on-device data, receipt photos, optional tips, diagnostic reports
+- [Privacy policy](https://github.com/nurettinbas/Trailhound/blob/main/docs/PRIVACY.md) — on-device data, receipt photos, optional tips, diagnostic reports, GDPR / KVKK rights
+- [Gizlilik Politikası ve KVKK Aydınlatma Metni](https://github.com/nurettinbas/Trailhound/blob/main/docs/PRIVACY_TR.md) — Turkish privacy policy and KVKK notice
+- [Acknowledgements](https://github.com/nurettinbas/Trailhound/blob/main/docs/ACKNOWLEDGEMENTS.md) — CC BY-SA 3.0 credits for the trip sounds
 - [Support](https://github.com/nurettinbas/Trailhound/blob/main/docs/SUPPORT.md) — contact and Report a problem
 
 ---
