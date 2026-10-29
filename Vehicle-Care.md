@@ -1,6 +1,6 @@
 # Vehicle care & expenses
 
-Track due dates (reminders) and paid costs (expenses) per vehicle. Shipped with schema **V13**; monthly installments in **V14**; receipt photos in **V23**.
+Track due dates (reminders) and paid costs (expenses) per vehicle. Shipped with schema **V13**; monthly installments in **V14**; receipt photos in **V23**; odometer anchor in **V24**.
 
 **Entry point:** **Pairing** tab → vehicle detail (single screen). Wide layouts: [Device Support](Device-Support).
 
@@ -8,14 +8,14 @@ Track due dates (reminders) and paid costs (expenses) per vehicle. Shipped with 
 
 | Layer | Purpose | Model |
 |-------|---------|-------|
-| **Tracking & reminders** | Inspection, insurance, comprehensive cover, service due dates + local push | `VehicleSchedule` |
+| **Tracking & reminders** | Inspection, insurance, comprehensive cover, service — by date, by kilometres, or whichever comes first — plus local push | `VehicleSchedule` |
 | **Expenses** | Amount paid (separate ledger) | `VehicleExpense` |
 
 Adding a reminder is not logging an expense. **Mark done** (visible checkmark on the reminder row, or leading swipe) opens completion, logs the cost, and rolls the next due date. **Add expense** only writes a cost row.
 
 ## Screen order
 
-1. **Vehicle info** — profile draft. Save sits under the vehicle card, not in the nav bar (`PairingVehicleEditorForm` embedded)
+1. **Vehicle info** — profile draft, including an optional **Odometer**. Save sits under the vehicle card, not in the nav bar (`PairingVehicleEditorForm` embedded)
 2. **Tracking & reminders** — **Add reminder** is the row button at the top of the section, above the rows. Done stays on each row
 3. **Expenses** — **Add expense** is the same kind of row button, at the top of the section, above the rows
 
@@ -43,11 +43,19 @@ When adding (or completing) an expense, split the purchase into **monthly instal
 
 Fuel · Traffic insurance · Casco · Service · Inspection · Repair · Accessory · HGS · Parking · Vehicle tax (MTV) · Other
 
-`VehicleExpense.categoryRaw` is already a string. HGS, parking, and MTV are cases on that string — schema stays **23**. Opening the store does not rewrite or delete rows. Legacy raw values map on read: `insurance` → traffic insurance, `tax` → MTV, `parts` → accessory. Stored `parking` is the parking case. A row saved as `other` is not guessed into HGS from its note.
+`VehicleExpense.categoryRaw` is already a string. HGS, parking, and MTV are cases on that string — they did not bump the store. The live store is **V24** for the odometer anchor. Opening the store does not rewrite or delete rows. Legacy raw values map on read: `insurance` → traffic insurance, `tax` → MTV, `parts` → accessory. Stored `parking` is the parking case. A row saved as `other` is not guessed into HGS from its note.
 
 Stats and Recap do not add a query. HGS, parking, and MTV roll into the **other** cost bucket with inspection and accessory. The month-forecast hero counts them on the non-fuel line. Year-recap logged pump fuel stays fuel only. The category bar still draws every amount; its legend names the eight largest when more than eight categories are present.
 
 **Mark done** on a traffic-insurance reminder prefills **Traffic insurance**; the same category is available when adding an expense manually.
+
+## Odometer (V24)
+
+The vehicle profile has an optional **Odometer** (digits only, 0…2,000,000). The typed number is the anchor. Trips that start at or after that moment add their distance. Earlier trips are not added again. Clearing the field turns kilometre reminders off; date reminders stay. A typed reading, including one entered when a service is marked done, replaces the anchor. Deleting or editing a trip adjusts the cache. Merging trips recomputes it from the trips that remain.
+
+V24 only adds `odometerAnchorKm`, `odometerAnchorAt`, and `odometerTripMetersSinceAnchor` on `VehicleProfile`. `currentOdometerKm` stays the cached total. Existing rows open with `nil`. The first launch copies a stored reading into the anchor and does not add old trips.
+
+A service or inspection can repeat every N kilometres, or use whichever of the date and the kilometre comes first. The first target can differ from the repeating interval (first service at 1,000 km, then every 4,000). Quick picks are 1,000, 4,000, 6,000, 10,000, and 15,000; the stepper runs from 500 to 50,000. The “soon” window is 15% of the interval, clamped to 300…1,500 km. With no odometer, only the date is used.
 
 ## Notifications
 
@@ -56,6 +64,7 @@ Staged ladder (each stage at most once; no daily spam):
 - Service / inspection / custom: **30 days** → **1 week** → **due day** → **one overdue** (morning after due)
 - Insurance / comprehensive: **1 week** → **due day** → **one overdue**
 - OS push + in-app inbox; overdue catch-up fires once if the due date already passed when the app opens
+- Kilometres: one early, one at the target, one overdue, per target kilometre. They fire after a trip is saved or when the app becomes active. They do not fire while a trip is recording or paused. Marking the service done moves the target, so the next cycle can notify again
 - Overdue also shows as a red **in-app banner** on Trips
 
 Tap notification → open that vehicle’s care screen (`VehicleCareNotificationScheduler` / `TabSelection.openVehicleCare`). Inbox layout: [Notifications](Notifications).
@@ -66,8 +75,9 @@ Tap notification → open that vehicle’s care screen (`VehicleCareNotification
 |------|--------|
 | Models | `VehicleSchedule`, `VehicleExpense` (`receiptFileName`), `VehicleCareEnums` |
 | Receipt | `ExpenseReceiptStore`, `ReceiptAmountParser` |
+| Odometer | `VehicleOdometerService` |
 | Due / summary | `VehicleCareDueCalculator`, `VehicleCareSummaryStore` |
-| Notifications | `CareReminderPlanner`, `VehicleCareNotificationScheduler` |
+| Notifications | `CareReminderPlanner`, `KmReminderPlanner`, `VehicleCareNotificationScheduler` |
 | Complete schedule | `VehicleScheduleCompletionService` |
 | Stats costs | `VehicleCostSnapshot`, `VehicleCostSnapshotLoader` |
 | UI | `Views/VehicleCare/*`, banner on trip list, recording service badge |

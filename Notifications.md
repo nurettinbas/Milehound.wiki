@@ -16,7 +16,7 @@ The preview card fits beside the list and never scrolls. Distance, duration, and
 
 A started or ended trip notification opens that trip on the **Trips** tab, read or unread. If the trip was deleted, the inbox stays open and says the trip could not be found. A trip never opens inside the inbox.
 
-Vehicle-care taps still open Pairing → that vehicle. A badge tap opens the Recap gallery. The January recap row opens last year’s story.
+Vehicle-care taps still open Pairing → that vehicle. Date reminders use the staged ladder on [Vehicle Care](Vehicle-Care). Kilometre reminders (early, at the target, one overdue) are sent after a trip is saved or when the app opens, never while a trip is recording or paused. A badge tap opens the Recap gallery. The January recap row opens last year’s story.
 
 ## Where the bell sits
 
@@ -28,7 +28,7 @@ On the split Trips | Travels book that capsule is the bell, plus, and merge toge
 
 ## See also
 
-- [Vehicle Care](Vehicle-Care) — staged care reminders
+- [Vehicle Care](Vehicle-Care) — staged date reminders and kilometre reminders
 - [Recap](Recap) — badge unlocks and the January recap row
 - [Device Support](Device-Support) — when the inbox is a split
 - [Home](Home)

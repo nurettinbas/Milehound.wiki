@@ -90,7 +90,7 @@ CI runs the same script on every push and pull request to `main` via `.github/wo
 | Permission | Used for |
 |------------|----------|
 | Location (Always / When In Use) | Route and background recording |
-| Notifications | Trip started/ended alerts; vehicle care due reminders; badge unlocks; January year recap |
+| Notifications | Trip started/ended alerts; vehicle care due reminders (date and kilometres; kilometres never while recording); badge unlocks; January year recap |
 | Face ID (optional) | App lock |
 | Shortcuts (system) | Auto-start/stop |
 

@@ -57,6 +57,6 @@ Engine, bands, and write/read paths: [docs/FUEL_ESTIMATION.md](https://github.co
 
 ## See also
 
-- [Architecture](Architecture) — V18 / V22 fuel fields; store tip V23 is the receipt column, not fuel
+- [Architecture](Architecture) — V18 / V22 fuel fields; store tip V24 is the odometer anchor. V23 is the receipt column, not fuel
 - [Stats](Stats) — dual avg / estimated charts
 - [Home](Home)
