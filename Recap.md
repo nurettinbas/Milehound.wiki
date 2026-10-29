@@ -4,7 +4,7 @@ The **Recap** tab sits between Statistics and Settings (Trips → Vehicles → S
 
 This tab does **not** run `StatsSnapshotLoader`. Recap, forecast, and badges start when the tab appears. Forecast and recap are unfiltered (all vehicles / full year — not the Stats chips).
 
-Phone Recap puts each section title on its glass card. As you scroll, the title stays pinned while the card shortens from the top; the year picker stays on the awards card. Expanded badges, routes, and forecast shrink back onto the card when you swipe in from the leading edge.
+Phone Recap puts each section title on its glass card. As you scroll, the title stays pinned while the card shortens from the top; the year picker stays on the awards card. Badges, frequent routes, and the month forecast open and close like Settings → Support the developer: the card dissolves, then the full-screen surface scales up from that card’s center (a slight overshoot, and a blur that clears). Closing shrinks and blurs it back toward the card while the card sharpens. A leading-edge swipe runs that same close. Reduce Motion fades only. The routes map itself is not blurred.
 
 Upright Duo and iPad portrait, including iPad mini, pack the four hubs into two equal columns from the top: Year in Review then Frequent routes, Badges then This month’s forecast. A short card does not leave a hole above the next one. The year recap story stays full width under that grid.
 
@@ -32,7 +32,7 @@ January plays the **previous** calendar year; other months are year-to-date. Cor
 
 Cumulative km (100 silver, 1,000 gold, 10,000 teal platinum, 100,000 lavender diamond — the full km ladder stays in the gallery even while locked), plus business / streak / cities / night / corridor ladders and trips, hours, long haul, dawn, weekend, fleet, and countries. Each family has its own color, icon, and idle.
 
-The Recap strip shows **unlocked medals only**. Expand is a plain toolbar glyph on the card; once expanded, collapse is a **44pt Liquid Glass circle** (`GlassToolbarCollapseButton`). The card grows into a glass gallery with 3D round medals (unlocked first). Locked badges show formatted progress (km or counts) without spoiling the next non-km tier.
+The Recap strip shows **unlocked medals only**. Expand is a plain toolbar glyph on the card; once expanded, collapse is a **44pt Liquid Glass circle** (`GlassToolbarCollapseButton`). The gallery is full screen, with 3D round medals (unlocked first). Medals stay still until the open has settled. Locked badges show formatted progress (km or counts) without spoiling the next non-km tier.
 
 Share on an unlocked medal is a compact palette-tint chip and exports a **9:16 JPEG story card** (atmosphere, Trailhound mark, glass plate, 3D medal + copy). Instagram / Facebook get the image only; WhatsApp / Messages / Mail keep the badge caption — not a title string.
 
@@ -40,7 +40,7 @@ Newly unlocked badges celebrate on Recap (3 s each, then the next) and also land
 
 ## Frequent routes
 
-Top corridor + MapKit snapshot thumbnail framed on that corridor (not a regional overview). Same compact expand as Badges: the rounded card grows into a habit map.
+Top corridor + MapKit snapshot thumbnail framed on that corridor (not a regional overview). Same open and close as Badges. The map stays sharp; the legend and close circle take the blur.
 
 The map is a **habit portrait**: repeated corridors (count ≥ 2) in the same city as your top run (at most 8 on screen; store cap 40). Strokes are **driving polylines on the road**, not sky-arcs; the hero stroke is strongest. Tapping another line zooms to it. Corridors merge by saved place or a ~500 m geo cell and treat A→B as the same as B→A. Home/work labels stay privacy-safe. Collapse is the same 44pt Liquid Glass circle as Badges.
 
@@ -48,11 +48,11 @@ The map is a **habit portrait**: repeated corridors (count ≥ 2) in the same ci
 
 Projected month-end total: driving fuel estimate + this month’s installments and other expenses. **Logged pump fuel is a separate line** and is never double-counted into the hero total. Independent of the Stats comparison Logged vehicle expenses card. Unfiltered (all vehicles).
 
-The hub is a **poster**: Canvas sparkline fills the card edge-to-edge. On the phone the collapsing section title replaces the frost chip and keeps the standard card inset, so the corner does not clip the title; the sparkline stays edge-to-edge. The wide book and the expanded poster keep the frost chip top-left. Huge amount + caption metrics sit bottom-left, copy on a bottom atmosphere gradient (no whitish veil). The sparkline is a glow stroke in the **complementary hue** of the selected shell (Gold reads blue, Sky reads warm — never a fixed orange). The “higher / lower this month” line uses that same ink. Same compact expand glyph as Badges; the card grows into a taller poster, composition bar, and frost breakdown rows — not a grouped list. Collapse is a 44pt Liquid Glass circle.
+The hub is a **poster**: Canvas sparkline fills the card edge-to-edge. On the phone the collapsing section title replaces the frost chip and keeps the standard card inset, so the corner does not clip the title; the sparkline stays edge-to-edge. The wide book and the expanded poster keep the frost chip top-left. Huge amount + caption metrics sit bottom-left, copy on a bottom atmosphere gradient (no whitish veil). The sparkline is a glow stroke in the **complementary hue** of the selected shell (Gold reads blue, Sky reads warm — never a fixed orange). The “higher / lower this month” line uses that same ink. Same open and close as Badges. The surface is a taller poster, a composition bar, and frost breakdown rows — not a grouped list. Collapse is a 44pt Liquid Glass circle.
 
 ## Widgets and deep links
 
-Extra Home Screen widgets: **goal ring** opens Statistics; **monthly cost forecast** and last-trip stay as before. Deep links `trailhound://stats/forecast|recap|routes|achievements` open **this** tab and the matching expand/cover (URLs stay under `stats/` so widgets and inbox rows keep working). `trailhound://stats/goal` stays on Statistics.
+Extra Home Screen widgets: **goal ring** opens Statistics; **monthly cost forecast** and last-trip stay as before. Deep links `trailhound://stats/forecast|recap|routes|achievements` open **this** tab and the matching full-screen card (URLs stay under `stats/` so widgets and inbox rows keep working). A badge notification opens the gallery already grown. `trailhound://stats/goal` stays on Statistics.
 
 ## Performance
 
