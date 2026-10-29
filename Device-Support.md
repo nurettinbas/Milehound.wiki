@@ -27,6 +27,8 @@ A partially open Duo hinge keeps those seams on the fold. One atmosphere covers 
 - **Fold vertical:** detail cards fill the leading screen and the route map fills the trailing screen. Turning either way keeps the open trip on screen. That page has no sheet grabber. After a turn, fold, or unfold, the route glides back to the center of the map that is still visible.
 - Badges, Frequent routes, and month-forecast close circles sit on the **leading** side so they clear the camera and status cluster. Open landscape Badges is four columns. Open landscape Recap cards break on the fold (45/55) rather than in equal halves, so the side tab does not pull the seam off the notch. Upright Duo packs the four Recap hubs into two equal columns from the top: Year in Review then Frequent routes, Badges then This month’s forecast. The year recap story stays full width under them. Daily distance on Statistics is a titled card on the trailing column in both the upright fold and the landscape book. Statistics chart dates shrink to fit each half. The fold gutter stays empty.
 
+The year recap story on iPhone stays portrait, including when the phone is already sideways. The open book and iPad keep that story as a vertical 9:16 column.
+
 Narrow phone landscape, including the closed cover and iPhone SE, rests the trip-detail card on the bottom edge and frames the route in the map above it. A landscape iPhone wider than that cover matches the open book: details on the leading half, the route map on the trailing half.
 
 ## iPad
