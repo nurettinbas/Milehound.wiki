@@ -37,6 +37,8 @@ Wizard trigger, checklist, and last test live in `UserDefaults` (`shortcuts.setu
 
 App Intents: **Start trip**, **Pause trip**, **Resume trip**, **End trip**. Start trip requires **Vehicle**. Widget, Live Activity, and deep links use the same recording bridge.
 
+The first manual **Start** in the app shows a one-time **Eyes on the road** reminder: do not use the phone while driving; a passenger uses the map and controls. Shortcut and automation starts record on their own and never show it.
+
 ## Related
 
 - Repo wizard: [docs/SHORTCUTS_AUTORECORD.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/SHORTCUTS_AUTORECORD.md)
