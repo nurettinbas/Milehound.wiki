@@ -10,7 +10,7 @@ Every row is the same height and has exactly two lines: the title and time, then
 
 On a phone, choosing a row closes the inbox first, then opens the matching screen.
 
-On the open book and on a wide landscape iPhone, choosing a row stays in the inbox and shows that notice beside the list. Both sides share one atmosphere. The list and the preview use the **saved place names**, not the coordinates stored on the notice. **Open** is what leaves the inbox and goes to the matching screen.
+On the open book, on a wide landscape iPhone, and on iPad in both orientations, choosing a row stays in the inbox and shows that notice beside the list. Both sides share one atmosphere. The list and the preview use the **saved place names**, not the coordinates stored on the notice. **Open** is what leaves the inbox and goes to the matching screen.
 
 The preview card fits beside the list and never scrolls. Distance, duration, and speed sit side by side in one row of equal tiles, with no icons, so the row fits a small screen. Vehicle, category, top speed, and fuel sit in two columns under them, and the trip note shows at most two lines. When the screen is short, the card hides the note first, then the details, instead of scrolling.
 

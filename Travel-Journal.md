@@ -2,7 +2,7 @@
 
 Group completed trips under one named travel so the map can show **every member route**. It is a route archive, not a photo diary, social map, or live broadcast. Shipped with schema **V19**.
 
-**Entry point:** Trips tab. Phone portrait uses the segment **Trips | Travels** (TR: **Trip’ler | Seyahatler**). On the widest open book (Duo landscape), on a landscape iPhone wider than the closed Duo cover, and on iPad landscape, both libraries sit side by side: Trips leading, Travels trailing. Turning that Duo upright fades Travels out, then the Trips list widens in place; turning back narrows the list, then fades Travels in. On that wide iPhone the system tab bar stays on the bottom. The closed cover and a narrower phone stay one list. No fifth tab. See [Device Support](Device-Support).
+**Entry point:** Trips tab. Phone portrait uses the segment **Trips | Travels** (TR: **Trip’ler | Seyahatler**). On the widest open book (Duo landscape), on a landscape iPhone wider than the closed Duo cover, and on iPad in both orientations, both libraries sit side by side: Trips leading, Travels trailing. Turning that Duo upright fades Travels out, then the Trips list widens in place; turning back narrows the list, then fades Travels in. On that wide iPhone the system tab bar stays on the bottom. The closed cover and a narrower phone stay one list. No fifth tab. See [Device Support](Device-Support).
 
 ## Two layers (do not mix)
 

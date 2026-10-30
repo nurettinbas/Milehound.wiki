@@ -15,7 +15,7 @@ Settings → **Appearance**. No schema change — Light/Dark/System and the shel
 9. **CarPlay Dashboard** Live Activity uses CarPlay’s system Liquid Glass like Now Playing — no solid plate and no `activityBackgroundTint`. Phone-call snapshot stacking is skipped while the in-call UI owns the dashboard. Lock Screen / Dynamic Island chrome is unchanged.
 10. **Cold-launch intro.** Each fresh launch shows the icon’s road, hound, and corner stopwatch large on the theme color. The hound gallops in place: its legs gather under the body and stretch out while the back flexes (motion adapted from the LottieFiles “Blackhound” animation by Julio Gonzalez; the art stays the icon’s hound). Then the plate closes into the app icon (about 1.7 seconds, soft haptic). Tap anywhere to skip. It does not replay when returning from the background, and it is skipped for Shortcut or widget starts, deep links, and VoiceOver. Reduce Motion shows a still mark. Settings → About → **Play launch intro** plays it again. The **Start** control on every tab uses that same in-place gallop.
 11. **Confirmation toasts** rise from the bottom, above the tab bar (or the bottom safe area on a sheet). Each one is a Liquid Glass card with an animated emblem and a haptic that matches the action: save, delete, merge, warning, Shortcuts automation, or a personal record. Reduce Motion keeps the fade and skips the icon motion.
-12. Phone Settings is one form (Recording through About). On the open book, and on a landscape iPhone wider than the closed Duo cover, Settings is a section list of glass rows (40%) beside the form (60%), and the checkmark follows the visible form section. The list uses short rows; only the form is the long scroller. A partially open hinge keeps the seam on the fold. The wide iPhone does not paint a second background behind the split. The closed cover and a narrower phone keep one column. See [Device Support](Device-Support).
+12. Phone Settings is one form (Recording through About). On the open book, and on a landscape iPhone wider than the closed Duo cover, Settings is a section list of glass rows (40%) beside the form (60%), and the checkmark follows the visible form section. The list uses short rows; only the form is the long scroller. A partially open hinge keeps the seam on the fold. The wide iPhone does not paint a second background behind the split. iPad keeps that section list beside the form in both orientations. Portrait gives the list 30% and the form 70%. Landscape stays on the window midpoint. The closed cover and a narrower phone keep one column. See [Device Support](Device-Support).
 
 Palette hues: Sky, Ocean, Teal, Mint, Forest, Lime, Gold, Sunset, Orange, Coral, Rose, Pink, Magenta, Purple, Violet, Indigo, Slate, Graphite, Sand, Ember.
 
@@ -54,6 +54,6 @@ Device checks live in `DeviceTestChecklist` (open Light wash on Forest/Gold, one
 - [Live Follow](Live-Follow) — path and puck use the selected hue
 - [Stats](Stats) — glass cards follow the same palette
 - [Fuel Estimation](Fuel-Estimation) — trip detail fuel lines
-- [Device Support](Device-Support) — Settings 40/60 on the wide book
+- [Device Support](Device-Support) — Settings 40/60 on the wide book; iPad portrait is 30/70
 - [Notifications](Notifications) — bell capsule
 - [Home](Home)

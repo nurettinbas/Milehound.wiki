@@ -33,7 +33,16 @@ Narrow phone landscape, including the closed cover and iPhone SE, rests the trip
 
 ## iPad
 
-Landscape Trips shows Trips and Travels side by side. Lists, stats, and settings use the wide canvas. Maps use a side panel. Narrow Split View stays the phone layout. iPad portrait, including iPad mini, packs Recap hubs the same way as upright Duo (two equal columns from the top, story full width underneath). Other portrait surfaces stay the phone layout.
+The tab bar stays the system Liquid Glass tab bar. Narrow Split View and Slide Over stay the phone layout.
+
+Portrait and landscape:
+
+- Trips and Travels sit side by side. While a trip is recording, the card sits beside the list, not as a banner across the window.
+- Vehicles keeps the list and the focused vehicle side by side on one atmosphere.
+- Settings keeps the section list beside the form. Portrait gives the list 30% and the form 70%. Landscape stays on the window midpoint.
+- The inbox keeps the list beside the selected notice, the same split as the widest Duo, on one atmosphere.
+
+Landscape only: vehicle detail is 40/60 (profile, then tracking and expenses), and Recap packs cards into the same 45/55 columns as the flat Duo. Portrait stacks vehicle detail into one column and packs Recap hubs the same way as upright Duo (two equal columns from the top, story full width underneath), including iPad mini. Maps use a side panel. Statistics uses the wide canvas.
 
 ## See also
 
@@ -41,7 +50,7 @@ Landscape Trips shows Trips and Travels side by side. Lists, stats, and settings
 - [Vehicle Care](Vehicle-Care) — 60/40 list and 40/60 detail
 - [Stats](Stats) — 45/55 summary and charts
 - [Recap](Recap) — 45/55 card columns
-- [Appearance](Appearance) — Settings 40/60
-- [Notifications](Notifications) — inbox preview on the book
+- [Appearance](Appearance) — Settings 40/60 on the book; iPad portrait is 30/70
+- [Notifications](Notifications) — inbox preview on the book and on iPad
 - [Live Follow](Live-Follow) — route overview clear of the recording card
 - [Home](Home)

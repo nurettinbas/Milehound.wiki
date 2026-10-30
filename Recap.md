@@ -8,7 +8,7 @@ Phone Recap puts each section title on its glass card. As you scroll, the title 
 
 Upright Duo and iPad portrait, including iPad mini, pack the four hubs into two equal columns from the top: Year in Review then Frequent routes, Badges then This month’s forecast. A short card does not leave a hole above the next one. The year recap story stays full width under that grid.
 
-When the Duo hinge is fully open, the leading card column is 45% of the content and the trailing column is 55%. A landscape iPhone wider than the closed Duo cover packs the same cards into those columns. A partially open hinge keeps the seam on the fold. Those landscape columns still drop a card into the shorter column. The closed cover and a narrower phone stay one column. Badges, Frequent routes, and month-forecast close circles sit on the **leading** side so they clear the Duo camera and status cluster. Open landscape Badges is four columns. See [Device Support](Device-Support).
+When the Duo hinge is fully open, the leading card column is 45% of the content and the trailing column is 55%. A landscape iPhone wider than the closed Duo cover, and iPad landscape, pack the same cards into those columns. A partially open hinge keeps the seam on the fold. Those landscape columns still drop a card into the shorter column. The closed cover and a narrower phone stay one column. Badges, Frequent routes, and month-forecast close circles sit on the **leading** side so they clear the Duo camera and status cluster. Open landscape Badges is four columns. See [Device Support](Device-Support).
 
 Repo layout: [docs/YEAR_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/YEAR_TAB.md).
 
