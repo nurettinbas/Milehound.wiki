@@ -12,7 +12,7 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV/LPG cost estimates, 
 | [Appearance](Appearance) | Settings theme (System / Light / Dark), 20-color palette, Home Screen icon, system tab bar, cold-launch intro, Start gallop, confirmation toasts, 44pt Liquid Glass circles, themed share cards |
 | [Stats](Stats) | Glass-card layout, pinned section titles, filters, comparison, 45/55 book, widgets |
 | [Recap](Recap) | Recap tab: pinned titles, upright two-column hubs, year awards, 3D badges, frequent-route map, month forecast, year recap story + chapter rail, January invitation |
-| [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, palette-colored traveled path, route overview clear of the recording card, pause locks pan/zoom, keep-awake, start/pause pins |
+| [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, palette-colored traveled path, route overview clear of the recording card, planned route to a destination with remaining distance and arrival time, pause locks pan/zoom, keep-awake, start/pause pins |
 | [Fuel Estimation](Fuel-Estimation) | Avg vs estimated fuel (v6 additive GPS litres), LPG on the petrol curve, not a pump reading (V22 fields, store tip **V24**) |
 | [Shortcuts](Shortcuts) | Pairing wizard, named Shortcut + Run Shortcut Personal Automations |
 | [Notifications](Notifications) | Inbox from the bell: phone push-through vs book preview, place names, trip deep links, kilometre care reminders |
