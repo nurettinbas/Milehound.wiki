@@ -13,6 +13,7 @@ No schema change — presentation, camera math, session-local pins, and an in-me
 5. While the cover is open the **screen stays awake** (idle timer disabled); closing the map restores auto-lock.
 6. Close (**X**) reverses the hero flight back to the list-card vehicle while the map and chrome fade out.
 7. **Stop** from the map skips the reverse morph and plays end credits on the list.
+8. On the open book (landscape), the wide landscape iPhone, and iPad, the map shares the window with the trip list. Tapping a trip keeps the map open in its pane; the trip opens in the list's pane with its route map on top and the details below. A glass back circle sits on that route map, because the navigation bar is hidden over the live map. Back returns to the list, and the live map never closes. Without the live map, the trip opens the same way beside the recording card. On the upright open Duo, where the card sits on the fold and there is no trip pane, the trip opens as a full page.
 
 While the cover is open, the card’s road animation stays paused (`TrailhoundDisplayLinkTicker`, not `TimelineView`). **Reduce Motion** opens and closes instantly settled (no hero flight / no pose interpolation).
 
