@@ -9,7 +9,7 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV/LPG cost estimates, 
 | [Setup](Setup) | Development setup, signing, tests, Shortcuts |
 | [Architecture](Architecture) | Project layout, data layer, Stats comparison loaders, recording stack (schema **V24**) |
 | [Device Support](Device-Support) | iPhone, wide landscape phone book, Duo closed/open, upright Recap columns, iPad pane shares |
-| [Appearance](Appearance) | Settings theme (System / Light / Dark), 20-color palette, Home Screen icon, system tab bar, cold-launch intro, Start gallop, confirmation toasts, 44pt Liquid Glass circles, themed share cards |
+| [Appearance](Appearance) | Light/Dark switch, Match iPhone, text size, in-app language, 20-color palette, Home Screen icon, Places and categories page, cold-launch intro, Start gallop, themed share cards |
 | [Stats](Stats) | Glass-card layout, pinned section titles, filters, comparison, 45/55 book, widgets |
 | [Recap](Recap) | Recap tab: pinned titles, upright two-column hubs, year awards, 3D badges, frequent-route map, month forecast, year recap story + chapter rail, January invitation |
 | [Live Follow](Live-Follow) | Maps-style follow, speed-based camera, palette-colored traveled path, route overview clear of the recording card, planned route to a destination with remaining distance and arrival time, pause locks pan/zoom, keep-awake, start/pause pins |
