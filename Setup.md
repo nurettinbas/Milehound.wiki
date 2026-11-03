@@ -1,6 +1,6 @@
 # Setup
 
-How to run Trailhound for local development.
+How to run Milehound for local development.
 
 ## Requirements
 
@@ -10,22 +10,22 @@ How to run Trailhound for local development.
 | **Swift** | 5.0 (strict concurrency) |
 | **iOS deployment target** | 17.0 |
 | **Dependencies** | None (Apple frameworks only) |
-| **Bundle IDs** | `com.trailhound.app` · widget: `com.trailhound.app.widget` |
-| **App Group** | `group.com.trailhound.app` |
+| **Bundle IDs** | `com.milehound.app` · widget: `com.milehound.app.widget` |
+| **App Group** | `group.com.milehound.app` |
 
 **iOS 17 is required** — SwiftData, App Intents, and modern WidgetKit need this version. **Live Activity / CarPlay dashboard tile** needs **iOS 18** (`activityFamily.small` four-column layout).
 
 ## Open the project
 
 ```bash
-git clone https://github.com/nurettinbas/Trailhound.git
-cd Trailhound
-open Trailhound.xcodeproj
+git clone https://github.com/nurettinbas/Milehound.git
+cd Milehound
+open Milehound.xcodeproj
 ```
 
 1. Select an **iPhone** simulator or device
 2. Update **Signing & Capabilities** with your Team
-3. Ensure App Group `group.com.trailhound.app` is enabled for the app and widget targets
+3. Ensure App Group `group.com.milehound.app` is enabled for the app and widget targets
 4. Press **⌘R** to run
 
 ### Bundle / capabilities
@@ -73,13 +73,13 @@ CI runs the same script on every push and pull request to `main` via `.github/wo
 
 ## Siri Shortcuts and auto-recording
 
-1. In Trailhound open **Pairing** → follow **Auto-start with Shortcuts**  
-   or add Trailhound actions in the **Shortcuts** app: *Start trip*, *Pause trip*, *Resume trip*, *End trip*
+1. In Milehound open **Pairing** → follow **Auto-start with Shortcuts**  
+   or add Milehound actions in the **Shortcuts** app: *Start trip*, *Pause trip*, *Resume trip*, *End trip*
 2. **Vehicle for automations:** create a *named Shortcut* with *Start trip* and pick **Vehicle** there (e.g. “Start Vespa”). Personal Automations often hide the Vehicle picker if you add Start trip directly.
 3. Create a Personal Automation (Bluetooth / CarPlay / Wi‑Fi connect) whose action is **Run Shortcut** → that named Shortcut. Use *End trip* on disconnect.
 4. Repeat with a second named Shortcut + automation for another vehicle/trigger.
 
-**Siri (EN):** “Start Vespa trip in Trailhound” (vehicle is part of the phrase)  
+**Siri (EN):** “Start Vespa trip in Milehound” (vehicle is part of the phrase)  
 **Siri (TR):** vehicle-aware start phrases; pause / resume / end as before
 
 > In-app Bluetooth audio-route auto-start was removed. Auto-record relies on Shortcuts (named Shortcut + Run Shortcut automation).
@@ -106,6 +106,6 @@ CI runs the same script on every push and pull request to `main` via `.github/wo
 - Travel journal: [Travel Journal](Travel-Journal)
 - Vehicle care: [Vehicle Care](Vehicle-Care)
 - Contributing: [Contributing](Contributing)
-- Fuel engine (repo): [docs/FUEL_ESTIMATION.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/FUEL_ESTIMATION.md)
-- Shortcuts wizard (repo): [docs/SHORTCUTS_AUTORECORD.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/SHORTCUTS_AUTORECORD.md)
-- Release checklist: [TestFlight](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md)
+- Fuel engine (repo): [docs/FUEL_ESTIMATION.md](https://github.com/nurettinbas/Milehound/blob/main/docs/FUEL_ESTIMATION.md)
+- Shortcuts wizard (repo): [docs/SHORTCUTS_AUTORECORD.md](https://github.com/nurettinbas/Milehound/blob/main/docs/SHORTCUTS_AUTORECORD.md)
+- Release checklist: [TestFlight](https://github.com/nurettinbas/Milehound/blob/main/docs/TESTFLIGHT_RELEASE.md)

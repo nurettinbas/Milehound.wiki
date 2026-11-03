@@ -26,7 +26,7 @@ LPG litres add with petrol, diesel, and hybrid. Kilowatt-hours stay on their own
 
 ## Widgets and deep links
 
-Extra Home Screen widgets: **goal ring**, **last trip** (privacy-clipped thumbnail, optional), **monthly cost forecast**. Goal opens **this** tab (`trailhound://stats/goal`). Forecast, recap, routes, and achievements open [Recap](Recap). Recording Pause/Stop stay on the original control widget.
+Extra Home Screen widgets: **goal ring**, **last trip** (privacy-clipped thumbnail, optional), **monthly cost forecast**. Goal opens **this** tab (`milehound://stats/goal`). Forecast, recap, routes, and achievements open [Recap](Recap). Recording Pause/Stop stay on the original control widget.
 
 ## Performance
 
@@ -38,4 +38,4 @@ Extra Home Screen widgets: **goal ring**, **last trip** (privacy-clipped thumbna
 - Filter changes show packed summary-tile skeletons until the snapshot returns (no extra fetch).
 - Recap-tab loaders do **not** run on Stats open.
 
-Repo detail: [docs/STATS_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/STATS_TAB.md) and the Stats section in [PERFORMANCE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md). Palette / glass: [Appearance](Appearance). Fuel totals: [Fuel Estimation](Fuel-Estimation). Recap story / badges / forecast: [Recap](Recap).
+Repo detail: [docs/STATS_TAB.md](https://github.com/nurettinbas/Milehound/blob/main/docs/STATS_TAB.md) and the Stats section in [PERFORMANCE.md](https://github.com/nurettinbas/Milehound/blob/main/docs/PERFORMANCE.md). Palette / glass: [Appearance](Appearance). Fuel totals: [Fuel Estimation](Fuel-Estimation). Recap story / badges / forecast: [Recap](Recap).

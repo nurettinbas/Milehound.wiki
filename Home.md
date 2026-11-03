@@ -1,4 +1,4 @@
-# Trailhound Wiki
+# Milehound Wiki
 
 Privacy-first trip recorder for iOS — GPS routes, fuel/EV/LPG cost estimates, travel journals, vehicle care reminders & expenses (including an on-device receipt photo), Recap tab (year awards / badges / habit routes / forecast / year story), a 20-color Liquid Glass shell, wide-phone and Duo books, and every mile kept on device. Optional tips in Settings → About unlock nothing.
 
@@ -22,23 +22,23 @@ Privacy-first trip recorder for iOS — GPS routes, fuel/EV/LPG cost estimates, 
 
 ## Also in the repo
 
-- [README](https://github.com/nurettinbas/Trailhound#readme)
-- [Battery optimization](https://github.com/nurettinbas/Trailhound/blob/main/docs/BATTERY_OPTIMIZATION.md)
-- [Design system](https://github.com/nurettinbas/Trailhound/blob/main/docs/DESIGN_SYSTEM.md) — Liquid Glass, 20-color shell palette, engine rules
-- [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md)
-- [Fuel estimation (engine)](https://github.com/nurettinbas/Trailhound/blob/main/docs/FUEL_ESTIMATION.md) — bands, write/read paths, calibration (wiki: [Fuel Estimation](Fuel-Estimation))
-- [Stats tab](https://github.com/nurettinbas/Trailhound/blob/main/docs/STATS_TAB.md)
-- [Recap tab](https://github.com/nurettinbas/Trailhound/blob/main/docs/YEAR_TAB.md) (wiki: [Recap](Recap))
-- [Shortcuts wizard (repo)](https://github.com/nurettinbas/Trailhound/blob/main/docs/SHORTCUTS_AUTORECORD.md) (wiki: [Shortcuts](Shortcuts))
-- [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md)
-- [Vehicle care plan (TR)](https://github.com/nurettinbas/Trailhound/blob/main/docs/VEHICLE_CARE_PLAN.md)
-- [Travel journal plan](https://github.com/nurettinbas/Trailhound/blob/main/docs/TRAVEL_JOURNAL_PLAN.md)
-- [Privacy policy](https://github.com/nurettinbas/Trailhound/blob/main/docs/PRIVACY.md) — on-device data, receipt photos, optional tips, diagnostic reports, GDPR / KVKK rights
-- [Gizlilik Politikası ve KVKK Aydınlatma Metni](https://github.com/nurettinbas/Trailhound/blob/main/docs/PRIVACY_TR.md) — Turkish privacy policy and KVKK notice
-- [Acknowledgements](https://github.com/nurettinbas/Trailhound/blob/main/docs/ACKNOWLEDGEMENTS.md) — CC BY-SA 3.0 credits for the trip sounds
-- [Support](https://github.com/nurettinbas/Trailhound/blob/main/docs/SUPPORT.md) — contact and Report a problem
+- [README](https://github.com/nurettinbas/Milehound#readme)
+- [Battery optimization](https://github.com/nurettinbas/Milehound/blob/main/docs/BATTERY_OPTIMIZATION.md)
+- [Design system](https://github.com/nurettinbas/Milehound/blob/main/docs/DESIGN_SYSTEM.md) — Liquid Glass, 20-color shell palette, engine rules
+- [Performance notes](https://github.com/nurettinbas/Milehound/blob/main/docs/PERFORMANCE.md)
+- [Fuel estimation (engine)](https://github.com/nurettinbas/Milehound/blob/main/docs/FUEL_ESTIMATION.md) — bands, write/read paths, calibration (wiki: [Fuel Estimation](Fuel-Estimation))
+- [Stats tab](https://github.com/nurettinbas/Milehound/blob/main/docs/STATS_TAB.md)
+- [Recap tab](https://github.com/nurettinbas/Milehound/blob/main/docs/YEAR_TAB.md) (wiki: [Recap](Recap))
+- [Shortcuts wizard (repo)](https://github.com/nurettinbas/Milehound/blob/main/docs/SHORTCUTS_AUTORECORD.md) (wiki: [Shortcuts](Shortcuts))
+- [TestFlight checklist](https://github.com/nurettinbas/Milehound/blob/main/docs/TESTFLIGHT_RELEASE.md)
+- [Vehicle care plan (TR)](https://github.com/nurettinbas/Milehound/blob/main/docs/VEHICLE_CARE_PLAN.md)
+- [Travel journal plan](https://github.com/nurettinbas/Milehound/blob/main/docs/TRAVEL_JOURNAL_PLAN.md)
+- [Privacy policy](https://github.com/nurettinbas/Milehound/blob/main/docs/PRIVACY.md) — on-device data, receipt photos, optional tips, diagnostic reports, GDPR / KVKK rights
+- [Gizlilik Politikası ve KVKK Aydınlatma Metni](https://github.com/nurettinbas/Milehound/blob/main/docs/PRIVACY_TR.md) — Turkish privacy policy and KVKK notice
+- [Acknowledgements](https://github.com/nurettinbas/Milehound/blob/main/docs/ACKNOWLEDGEMENTS.md) — CC BY-SA 3.0 credits for the trip sounds
+- [Support](https://github.com/nurettinbas/Milehound/blob/main/docs/SUPPORT.md) — contact and Report a problem
 
 ---
 
 **Stack:** SwiftUI · SwiftData · MapKit · CoreLocation · App Intents · WidgetKit · ActivityKit  
-**License:** [MIT](https://github.com/nurettinbas/Trailhound/blob/main/LICENSE)
+**License:** [MIT](https://github.com/nurettinbas/Milehound/blob/main/LICENSE)

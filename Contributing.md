@@ -36,17 +36,17 @@ CI (`iOS Tests`) runs unit + UI tests on `main` pushes and PRs; it should stay g
 
 Users trust local trips, vehicles, places, and categories. Data loss on update is not acceptable.
 
-- Add / remove / rename `@Model` fields only with a versioned migration (`TrailhoundSchemaMigration`, `ModelContainerFactory.currentSchemaVersion`)
+- Add / remove / rename `@Model` fields only with a versioned migration (`MilehoundSchemaMigration`, `ModelContainerFactory.currentSchemaVersion`)
 - No silent store reset or “clean slate” in production paths
 - Prefer read-path optimizations (filters, caches, query shape) over new stored fields when migration cost is high
 - Empty in-memory tests alone are not enough — consider an on-disk store
 
-Typical touchpoints: `ModelContainerFactory.swift`, `TrailhoundSchemaMigration.swift`, `Trailhound/Models/*`.
+Typical touchpoints: `ModelContainerFactory.swift`, `MilehoundSchemaMigration.swift`, `Milehound/Models/*`.
 
 ## Good contribution types
 
 - Bug fixes with regression tests
-- Performance (read path, list/map) — see [PERFORMANCE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md)
+- Performance (read path, list/map) — see [PERFORMANCE.md](https://github.com/nurettinbas/Milehound/blob/main/docs/PERFORMANCE.md)
 - Accessibility and L10n gaps
 - Documentation (README, `docs/`, wiki)
 - Test coverage (especially recording / migration / export)
@@ -71,7 +71,7 @@ Typical touchpoints: `ModelContainerFactory.swift`, `TrailhoundSchemaMigration.s
 - Bugs / features: GitHub Issues
 - Code review: Pull Requests
 
-License: [MIT](https://github.com/nurettinbas/Trailhound/blob/main/LICENSE)
+License: [MIT](https://github.com/nurettinbas/Milehound/blob/main/LICENSE)
 
 ## Related pages
 

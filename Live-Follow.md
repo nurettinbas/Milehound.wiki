@@ -15,7 +15,7 @@ No schema change — presentation, camera math, session-local pins, and an in-me
 7. **Stop** from the map skips the reverse morph and plays end credits on the list.
 8. On the open book (landscape), the wide landscape iPhone, and iPad, the map shares the window with the trip list. Tapping a trip keeps the map open in its pane; the trip opens in the list's pane with its route map on top and the details below. A glass back circle sits on that route map, because the navigation bar is hidden over the live map. Back returns to the list, and the live map never closes. Without the live map, the trip opens the same way beside the recording card. On the upright open Duo, where the card sits on the fold and there is no trip pane, the trip opens as a full page.
 
-While the cover is open, the card’s road animation stays paused (`TrailhoundDisplayLinkTicker`, not `TimelineView`). **Reduce Motion** opens and closes instantly settled (no hero flight / no pose interpolation).
+While the cover is open, the card’s road animation stays paused (`MilehoundDisplayLinkTicker`, not `TimelineView`). **Reduce Motion** opens and closes instantly settled (no hero flight / no pose interpolation).
 
 ## Planned route
 
@@ -25,7 +25,7 @@ While the cover is open, the card’s road animation stays paused (`TrailhoundDi
 4. The chip shows **remaining distance · ~arrival time**. Tap it again to change or **Remove route**.
 5. Off the line (3 fixes over 75 m) the route re-plans, at most every 30 s. Within 50 m of the destination the route clears. Offline and “no route found” show in the chip.
 
-The destination survives closing and reopening the map, is cleared when the trip ends, and is **never saved** — memory only. Directions and searches go straight from the iPhone to Apple; Trailhound has no server (see the [privacy policy](https://github.com/nurettinbas/Trailhound/blob/main/docs/PRIVACY.md)).
+The destination survives closing and reopening the map, is cleared when the trip ends, and is **never saved** — memory only. Directions and searches go straight from the iPhone to Apple; Milehound has no server (see the [privacy policy](https://github.com/nurettinbas/Milehound/blob/main/docs/PRIVACY.md)).
 
 Layouts: phone and landscape phone get a bottom sheet; the open Duo and iPad get a centered form. The top row keeps status and GPS only — GPS on the leading edge, except on the open Duo and the closed landscape cover where it stays trailing, clear of the corner camera.
 
@@ -48,7 +48,7 @@ Heading only advances when GPS course is trustworthy and speed is high enough (~
 | `LiveFollowMapPin` / `LiveFollowGrowingRoute` | Pins + history/tip/overview geometry (display-only) |
 | `LiveFollowPresentation` | Source/dest rects, hero flight Bezier, HUD morph, puck rotation vs map heading |
 | `RecordingCardAnchor` | Card + vehicle mark global frames from `ActiveTripView` |
-| `TrailhoundMotion.liveFollowReveal` | Shared ease-in-out (~1.05s) for map/hero/chrome |
+| `MilehoundMotion.liveFollowReveal` | Shared ease-in-out (~1.05s) for map/hero/chrome |
 | `AppSettings.liveFollowMap3DEnabled` | Persisted 3D/2D preference (defaults on) |
 | `PlannedRouteStore` | Destination, MapKit route, remaining distance / time, reroute throttle. Owned by `TripRecordingService`, memory only |
 | `PlannedRouteProgress` / `DestinationEntryPolicy` | Projection onto the route, arrival, reroute rules; search lock while moving |
@@ -86,7 +86,7 @@ Start-flag images are drawn in UIKit (`RouteMapPinImage` fallback), not SwiftUI 
 
 ## Tests
 
-Unit (in `TrailhoundTests`):
+Unit (in `MilehoundTests`):
 
 - `LiveFollowCameraTests` — interpolator, coast across a 1 Hz gap, no along-track rewind, live GPS target, speed-based `followDistance`, pause freeze, camera-on-vehicle, 3D/2D lerp, Reduce Motion snap, pose ticks while not following, empty `routeVersion` until a recording service is bound
 - `LiveFollowPresentationTests` — HUD/hero rects, circle-on-coordinate puck, heading rotation on north-up overview, Reduce Motion start, close morph
@@ -99,15 +99,15 @@ Unit (in `TrailhoundTests`):
 
 Snapshot: `LiveFollowPlannedRouteSnapshotTests` — destination sheet on phone, landscape, closed / open Duo and iPad (Light + Dark, search and locked), RTL and accessibility text; route chip states.
 
-UI (`TrailhoundUITests`, `-UITesting.plannedRouteSeed`): pick a saved place → estimate chip → remove; destination survives closing the map; search locked while moving; iPad centered form.
+UI (`MilehoundUITests`, `-UITesting.plannedRouteSeed`): pick a saved place → estimate chip → remove; destination survives closing the map; search locked while moving; iPad centered form.
 
-Device checks live in `DeviceTestChecklist` and [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md) (smooth follow of camera + vehicle + palette-colored path with no 1 Hz stall, camera pull-back, trail behind the puck, show entire route with heading chevron, pause locks pan/zoom, keep-awake, start/pause pins).
+Device checks live in `DeviceTestChecklist` and [TestFlight checklist](https://github.com/nurettinbas/Milehound/blob/main/docs/TESTFLIGHT_RELEASE.md) (smooth follow of camera + vehicle + palette-colored path with no 1 Hz stall, camera pull-back, trail behind the puck, show entire route with heading chevron, pause locks pan/zoom, keep-awake, start/pause pins).
 
 ## Related repo docs
 
-- [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md) — display-link, session-owned route (no SwiftUI breadcrumb rebuild), completed-chunk history + growing tail, live GPS target, speed-based camera, planned route uploaded once with `strokeStart` progress
-- [Design system](https://github.com/nurettinbas/Trailhound/blob/main/docs/DESIGN_SYSTEM.md) — route chip, destination sheet, planned line style
-- [TestFlight checklist](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md) — device checks for follow feel
+- [Performance notes](https://github.com/nurettinbas/Milehound/blob/main/docs/PERFORMANCE.md) — display-link, session-owned route (no SwiftUI breadcrumb rebuild), completed-chunk history + growing tail, live GPS target, speed-based camera, planned route uploaded once with `strokeStart` progress
+- [Design system](https://github.com/nurettinbas/Milehound/blob/main/docs/DESIGN_SYSTEM.md) — route chip, destination sheet, planned line style
+- [TestFlight checklist](https://github.com/nurettinbas/Milehound/blob/main/docs/TESTFLIGHT_RELEASE.md) — device checks for follow feel
 
 ## See also
 

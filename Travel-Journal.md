@@ -58,6 +58,6 @@ List rows read denormalized totals. Do not fault `trips` or GPS points while scr
 
 ## Related
 
-- Repo plan: [TRAVEL_JOURNAL_PLAN.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/TRAVEL_JOURNAL_PLAN.md)
-- TestFlight: [TESTFLIGHT_RELEASE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/TESTFLIGHT_RELEASE.md) → Travel journal
+- Repo plan: [TRAVEL_JOURNAL_PLAN.md](https://github.com/nurettinbas/Milehound/blob/main/docs/TRAVEL_JOURNAL_PLAN.md)
+- TestFlight: [TESTFLIGHT_RELEASE.md](https://github.com/nurettinbas/Milehound/blob/main/docs/TESTFLIGHT_RELEASE.md) → Travel journal
 - Architecture data layer: [Architecture](Architecture)

@@ -10,7 +10,7 @@ Upright Duo and iPad portrait, including iPad mini, pack the four hubs into two 
 
 When the Duo hinge is fully open, the leading card column is 45% of the content and the trailing column is 55%. A landscape iPhone wider than the closed Duo cover, and iPad landscape, pack the same cards into those columns. A partially open hinge keeps the seam on the fold. Those landscape columns still drop a card into the shorter column. The closed cover and a narrower phone stay one column. Badges, Frequent routes, and month-forecast close circles sit on the **leading** side so they clear the Duo camera and status cluster. Open landscape Badges is four columns. See [Device Support](Device-Support).
 
-Repo layout: [docs/YEAR_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/YEAR_TAB.md).
+Repo layout: [docs/YEAR_TAB.md](https://github.com/nurettinbas/Milehound/blob/main/docs/YEAR_TAB.md).
 
 ## Layout
 
@@ -34,7 +34,7 @@ Cumulative km (100 silver, 1,000 gold, 10,000 teal platinum, 100,000 lavender di
 
 The Recap strip shows **unlocked medals only**. Expand is a plain toolbar glyph on the card; once expanded, collapse is a **44pt Liquid Glass circle** (`GlassToolbarCollapseButton`). The gallery is full screen, with 3D round medals (unlocked first). Medals stay still until the open has settled. Locked badges show formatted progress (km or counts) without spoiling the next non-km tier.
 
-Share on an unlocked medal is a compact palette-tint chip and exports a **9:16 JPEG story card** (atmosphere, Trailhound mark, glass plate, 3D medal + copy). Instagram / Facebook get the image only; WhatsApp / Messages / Mail keep the badge caption — not a title string.
+Share on an unlocked medal is a compact palette-tint chip and exports a **9:16 JPEG story card** (atmosphere, Milehound mark, glass plate, 3D medal + copy). Instagram / Facebook get the image only; WhatsApp / Messages / Mail keep the badge caption — not a title string.
 
 Newly unlocked badges celebrate on Recap (3 s each, then the next) and also land in the notifications inbox with a local banner (tap opens the gallery). Medals already earned from trips that existed before badges shipped show as unlocked without inbox spam; Recap plays that overlay once so missed unlocks can be watched.
 
@@ -52,7 +52,7 @@ The hub is a **poster**: Canvas sparkline fills the card edge-to-edge. On the ph
 
 ## Widgets and deep links
 
-Extra Home Screen widgets: **goal ring** opens Statistics; **monthly cost forecast** and last-trip stay as before. Deep links `trailhound://stats/forecast|recap|routes|achievements` open **this** tab and the matching full-screen card (URLs stay under `stats/` so widgets and inbox rows keep working). A badge notification opens the gallery already grown. `trailhound://stats/goal` stays on Statistics.
+Extra Home Screen widgets: **goal ring** opens Statistics; **monthly cost forecast** and last-trip stay as before. Deep links `milehound://stats/forecast|recap|routes|achievements` open **this** tab and the matching full-screen card (URLs stay under `stats/` so widgets and inbox rows keep working). A badge notification opens the gallery already grown. `milehound://stats/goal` stays on Statistics.
 
 ## Performance
 
@@ -61,4 +61,4 @@ Extra Home Screen widgets: **goal ring** opens Statistics; **monthly cost foreca
 - Year recap never faults GPS `points`. Frequent-route strokes are cached road polylines (`MKDirections`), not a GPS walk.
 - Forecast sparkline is Canvas — not Swift Charts, no list `TimelineView`.
 
-Repo detail: [docs/YEAR_TAB.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/YEAR_TAB.md) and the Recap tab section in [PERFORMANCE.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md). Palette / glass: [Appearance](Appearance). Stats filters stay on [Stats](Stats).
+Repo detail: [docs/YEAR_TAB.md](https://github.com/nurettinbas/Milehound/blob/main/docs/YEAR_TAB.md) and the Recap tab section in [PERFORMANCE.md](https://github.com/nurettinbas/Milehound/blob/main/docs/PERFORMANCE.md). Palette / glass: [Appearance](Appearance). Stats filters stay on [Stats](Stats).

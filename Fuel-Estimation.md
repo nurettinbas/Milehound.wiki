@@ -1,6 +1,6 @@
 # Fuel estimation
 
-Trailhound shows **two** fuel figures. Neither is a pump reading.
+Milehound shows **two** fuel figures. Neither is a pump reading.
 
 | Label | What it is |
 |-------|------------|
@@ -51,9 +51,9 @@ Changing L/100 on a trip and saving marks **that trip** as a measurement. It doe
 
 ## Schema
 
-Optional GPS-fuel volume / measurement fields on `Trip`, matching rollup volumes, and `VehicleFuelCalibration`. Additive only — existing trips, GPS traces, and Avg fuel stay. Opening an existing store does **not** reset `Trailhound.store`.
+Optional GPS-fuel volume / measurement fields on `Trip`, matching rollup volumes, and `VehicleFuelCalibration`. Additive only — existing trips, GPS traces, and Avg fuel stay. Opening an existing store does **not** reset `Milehound.store`.
 
-Engine, bands, and write/read paths: [docs/FUEL_ESTIMATION.md](https://github.com/nurettinbas/Trailhound/blob/main/docs/FUEL_ESTIMATION.md). Models: [Architecture](Architecture). Stats display: [Stats](Stats).
+Engine, bands, and write/read paths: [docs/FUEL_ESTIMATION.md](https://github.com/nurettinbas/Milehound/blob/main/docs/FUEL_ESTIMATION.md). Models: [Architecture](Architecture). Stats display: [Stats](Stats).
 
 ## See also
 

@@ -1,6 +1,6 @@
 # Device support
 
-Trailhound lays out a normal iPhone, the iPhone Duo (closed and open), a wide landscape iPhone, and iPad. Minimum iOS is **17**. There is no macOS, visionOS, or tvOS target.
+Milehound lays out a normal iPhone, the iPhone Duo (closed and open), a wide landscape iPhone, and iPad. Minimum iOS is **17**. There is no macOS, visionOS, or tvOS target.
 
 The gate is the **window width**, not the marketing name. The closed Duo cover is about 678 pt wide. A landscape window from about 700 pt up to the open-fold span uses the **phone book**: the same panes as the fully flat Duo, while the system tab bar stays on the bottom. iPhone SE and any landscape narrower than that cover stay one column.
 

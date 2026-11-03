@@ -1,18 +1,18 @@
 # Architecture
 
-Trailhound is a native SwiftUI + SwiftData app: offline-first, no account, no cloud, no third-party SDKs.
+Milehound is a native SwiftUI + SwiftData app: offline-first, no account, no cloud, no third-party SDKs.
 
 ## High level
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  Trailhound (app)                                       │
+│  Milehound (app)                                       │
 │  App → Views / ViewModels → Services → SwiftData Models │
 └───────────────┬──────────────────────────▲──────────────┘
                 │ App Group                │
                 ▼                          │
 ┌──────────────────────────┐    ┌─────────────────────────┐
-│ TrailhoundShared         │◄───│ TrailhoundWidget        │
+│ MilehoundShared         │◄───│ MilehoundWidget        │
 │ Recording bridge, Live   │    │ WidgetKit + Live        │
 │ Activity attrs, L10n     │    │ Activity + intents      │
 └──────────────────────────┘    └─────────────────────────┘
@@ -23,7 +23,7 @@ Recording controls (widget, Live Activity, deep links, App Intents) reach the ma
 ## Directory layout
 
 ```
-Trailhound/
+Milehound/
 ├── App/              # Entry, bootstrap, scene lifecycle
 ├── Models/           # SwiftData @Model types
 ├── Services/         # Location, recording, geocoding, export, pairing, vehicle care
@@ -33,17 +33,17 @@ Trailhound/
 ├── Intents/          # App Intents / Siri Shortcuts
 └── Utilities/        # L10n, migration, ModelContainer, live-follow camera/presentation, …
 
-TrailhoundShared/     # App Group bridge
-TrailhoundWidget/     # Widget + Live Activity
-TrailhoundTests/      # Unit / integration (incl. VehicleCare/)
-TrailhoundUITests/    # UI smoke (XCUITest)
+MilehoundShared/     # App Group bridge
+MilehoundWidget/     # Widget + Live Activity
+MilehoundTests/      # Unit / integration (incl. VehicleCare/)
+MilehoundUITests/    # UI smoke (XCUITest)
 scripts/              # CI simulator + xcodebuild
 docs/                 # Battery, design system, Stats, performance, TestFlight, privacy, support
 ```
 
 ## Data layer (SwiftData)
 
-Persistent models (`Trailhound/Models/`):
+Persistent models (`Milehound/Models/`):
 
 | Model | Role |
 |-------|------|
@@ -70,10 +70,10 @@ Product rules for schedules vs expenses: [Vehicle Care](Vehicle-Care). Product r
 ### Schema and migration
 
 - Version: `ModelContainerFactory.currentSchemaVersion` (currently **24**)
-- Schemas: `TrailhoundSchemaMigration.swift` (`TrailhoundSchemaV5` … `V24`)
-- Production container: `ModelContainerFactory.makeSafe()` — on-disk store `Trailhound.store`
+- Schemas: `MilehoundSchemaMigration.swift` (`MilehoundSchemaV5` … `V24`)
+- Production container: `ModelContainerFactory.makeSafe()` — on-disk store `Milehound.store`. A folder that still has `Trailhound.store` is renamed to `Milehound.store` on first open, with its `-wal` and `-shm` files. Trips are kept.
 - Tests: `makeInMemory()` and migration-plan tests (incl. vehicle-care migration coverage, and a real V22 store opening under V23)
-- Do **not** pass `TrailhoundMigrationPlan` to a runtime disk `ModelContainer` — SwiftData aborts with duplicate version checksums. The live tip schema is a single enum (**V24**).
+- Do **not** pass `MilehoundMigrationPlan` to a runtime disk `ModelContainer` — SwiftData aborts with duplicate version checksums. The live tip schema is a single enum (**V24**).
 - **V15:** optional cruise / stop derived fields on `Trip` (`cruiseSpeedKmh`, `cruiseDurationSeconds`, `stopDurationSeconds`) plus matching totals on `TripDailyRollup`; backfilled by `TripDerivedBackfillService`, rollups rebuilt. Shown on trip detail and Stats (summary cards + daily charts). Formula lives in `TripSpeedProfile` (no extra schema fields): **cruise** is moving metres / moving time; **stop** is every interval whose implied speed is below 5 km/h, including multi-minute stands with GPS wander (merge-length gaps are ignored); trip detail shows **travel time** (moving duration, beside clock duration), **most common** (mode of driving pace ≥20 km/h, neighbour-blended; queue crawl does not win the card) and **median** (50th percentile of all moving time). `speedProfileVersion` / `rebuildVersion` bump when the formula changes so existing trips are rewritten — not a schema migration.
 - **V16:** optional per-trip fuel estimate inputs on `Trip` (`fuelConsumptionPer100`, `fuelUnitPrice`). Additive only — existing trips keep stored `estimatedFuelCost` until re-saved. Defaults come from the vehicle’s average consumption and Settings fuel/charge price; trip detail **Avg fuel calculate** (with ?) overrides them and previews **Avg fuel estimate**. UI label **Avg fuel** = distance × consumption × unit price (`FuelCostCalculator`), shown as currency · litres (or kWh) next to **Estimated**. Property name stays `estimatedFuelCost`.
 - **V17:** optional `Trip.mostCommonSpeedKmh` plus rollup weight/product totals. Additive only — existing trips stay intact and are backfilled; Stats shows a **most common** summary card and daily chart (duration-weighted mean of each trip’s driving-pace mode). Median stays trip-detail-only.
@@ -85,13 +85,13 @@ Product rules for schedules vs expenses: [Vehicle Care](Vehicle-Care). Product r
 - **V23:** optional `VehicleExpense.receiptFileName`. Additive only — existing expenses open with `nil` and keep amounts, dates, and installments. The JPEG lives in Application Support `ExpenseReceipts/` (`ExpenseReceiptStore`, long edge ≤ 1600 px). **Read Amount** runs Apple Vision on the device (`ReceiptAmountParser`); nothing fills the amount until the user confirms. Expense category stays the string `categoryRaw`. HGS, parking, and vehicle tax (MTV) are enum cases only — they do not bump the store, and rows are not rewritten on open. Legacy `tax` reads as MTV; stored `parking` stays parking. See [Vehicle Care](Vehicle-Care).
 - **V24:** optional odometer anchor on `VehicleProfile` (`odometerAnchorKm`, `odometerAnchorAt`, `odometerTripMetersSinceAnchor`). Additive only — existing vehicles keep `currentOdometerKm`. The first launch copies that reading into the anchor and does not add older trips. Later trips add on top (`VehicleOdometerService`). See [Vehicle Care](Vehicle-Care).
 
-**User data is sacred.** Adding, removing, or renaming `@Model` properties requires a versioned migration. Resetting the store on a normal release is not acceptable; `resetStoreWithBackup()` is last-resort disaster recovery only (on-disk `Trailhound.store.backup-*`). If the store cannot open, surface a clear error — do not silently replace the database with an empty store. There is no Settings restore UI.
+**User data is sacred.** Adding, removing, or renaming `@Model` properties requires a versioned migration. Resetting the store on a normal release is not acceptable; `resetStoreWithBackup()` is last-resort disaster recovery only (on-disk `Milehound.store.backup-*`). If the store cannot open, surface a clear error — do not silently replace the database with an empty store. There is no Settings restore UI.
 
 See also `docs/PERFORMANCE.md` in the repo.
 
 ## Runtime bootstrap
 
-`TrailhoundApp` → `AppServices.modelContainer` → `AppRuntime`:
+`MilehoundApp` → `AppServices.modelContainer` → `AppRuntime`:
 
 1. `bootstrapRecording` — recording service + ModelContext, launch reconcile
 2. Full bootstrap — geocoding retry, cleanup, rollup/backfill, notifications (incl. vehicle-care reschedule), etc.
@@ -106,11 +106,11 @@ Core services:
 - `VehiclePairingService` — Shortcuts / vehicle pairing
 - `VehiclePhotoStore` — on-disk avatar thumbs; source chooser → ~70% gallery/camera overlay → framing
 - `ExpenseReceiptStore` / `ReceiptAmountParser` — receipt JPEG on disk; on-device total line; confirm before the amount changes
-- `TipJarStore` — StoreKit 2 consumable tips (`com.trailhound.app.tip.small` / `.medium` / `.large`). A tip unlocks nothing and is not written to SwiftData. Apple handles the payment
+- `TipJarStore` — StoreKit 2 consumable tips (`com.milehound.app.tip.small` / `.medium` / `.large`). A tip unlocks nothing and is not written to SwiftData. Apple handles the payment
 - `TripMapSnapshotCache` — list, travel-mosaic, and share-card route thumbs; memory/disk keyed by trip **and** appearance (`{uuid}-light.jpg` / `{uuid}-dark.jpg`); MapKit `traitCollection` on miss only
 - `SocialImageShare` — JPEG temp file + `UIActivityItemSource`. Instagram / Facebook omit caption; WhatsApp / Messages / Mail keep it. Recap story, badge gallery, and trip share all use this payload.
 - `AppIconSync` — selected `shellPalette` → alternate Home Screen icon (coalesced `setAlternateIconName`); Sky keeps the primary Liquid Glass icon
-- `DevLog` — on-device sanitized recording diagnostics (30-day / 2 MB cap). Settings → About → **Report a problem** mails or shares `trailhound-debug.txt`. There is no Dev Log tab.
+- `DevLog` — on-device sanitized recording diagnostics (30-day / 2 MB cap). Settings → About → **Report a problem** mails or shares `milehound-debug.txt`. There is no Dev Log tab.
 - `VehicleOdometerService` — typed odometer plus later trips; O(1) add/remove, full recompute only when the anchor changes or trips are merged
 - `VehicleCareDueCalculator` / `VehicleCareSummaryStore` — due state (date and kilometres) + shared UI summary
 - `VehicleCareNotificationScheduler` — local care reminders
@@ -138,7 +138,7 @@ One stored hue (`ShellPalette`, App Group `shellPalette`; default Sky) plus Ligh
 
 `GlassEngineResolver` (`GlassEngine.swift`) chooses **solid** (Reduce Transparency / frozen map panels), **material** (dark, iOS 17/18, pinned overlays), or **native** (`glassEffect` behind content on iOS 26+ Light cards, Stats full/half cards, grouped list rows, and Badges gallery cells). Overlay collapse and Year recap Share/Close stay native `glassEffect` circles in **Dark** as well. Do not wrap a `List` in `GlassEffectContainer`. Camera, map overlays, share rasters, and the Recap expand plate stay pinned. That expand uses the Support the developer open and close (`RecapCardExpandPresenter` on the app root, not a `fullScreenCover`). Nested tiles are frost fills, not a second glass host. Keyboard accessory chips are frozen overlay chrome. Tokens: `GlassPalette.swift` / `GlassContrast.swift`. Root shell: `.onGlassShell()`. Home Screen icon: `AppIconSync`. Merge/delete confirm is `DeleteConfirmPresenter` on the root host (palette `tintColor`, not system blue). Custom buttons use `.glassPlainHit` so the chrome — not the glyph — is the control. The tab bar is the system iOS 26 `UITabBar` in Light and Dark, bottom and side (do not copy `UITabBarAppearance`). Unselected items stay the system ink. The selected tab uses that appearance’s palette tint. A cold launch plays `LaunchIntroSceneView` (about 1.7 s; tap to skip; skipped for VoiceOver, Shortcut, widget, and deep link). Confirmation toasts rise from the bottom as Liquid Glass cards.
 
-Product flow: [Appearance](Appearance). Tokens: [Design system](https://github.com/nurettinbas/Trailhound/blob/main/docs/DESIGN_SYSTEM.md). No schema change.
+Product flow: [Appearance](Appearance). Tokens: [Design system](https://github.com/nurettinbas/Milehound/blob/main/docs/DESIGN_SYSTEM.md). No schema change.
 
 ## Trip & Stats filters
 
@@ -149,14 +149,14 @@ Product flow: [Appearance](Appearance). Tokens: [Design system](https://github.c
 - Place, journal, or category chips **hide** expense MoM and vehicle $/km (expenses have no those dimensions). Vehicle filter still scopes recorded expenses. In-progress month comparison uses the same days last month (MTD), not the full prior month.
 - Comparison does **not** add a third store scan on Stats open: MoM is a slice of the existing trip/cost snapshots. Recap loaders run when the Recap tab appears (rollups + expenses; derived caches **V21** / **V22**; store tip **V24**). Returning to the Trips tab does not refetch the library (`TripsTabAppear`).
 - Stats **card chrome** (2-up + nested tiles, one native `glassCard` per List row) is documented on [Stats](Stats) — no schema change.
-- Performance: place or journal filter on Stats forces the trip fetch path (rollups have no those dimensions); see [Performance notes](https://github.com/nurettinbas/Trailhound/blob/main/docs/PERFORMANCE.md).
+- Performance: place or journal filter on Stats forces the trip fetch path (rollups have no those dimensions); see [Performance notes](https://github.com/nurettinbas/Milehound/blob/main/docs/PERFORMANCE.md).
 
 ## Extensions and intents
 
 - **App Intents:** Start / Pause / Resume / End trip. *Start trip* requires **Vehicle**. For Personal Automations, bind vehicle in a named Shortcut then **Run Shortcut** (automation UI often hides the picker).
 - **Widget (Home / Lock):** recording state and controls (iOS 17+); extra families for **goal ring**, **last trip** (optional privacy-clipped thumb), and **monthly cost forecast**
-- **Live Activity (iOS 18+):** Lock Screen + Dynamic Island; CarPlay Dashboard uses `activityFamily.small` with four equal columns (vehicle icon, duration, distance, speed). CarPlay is non-interactive (no pause/stop on the tile). The CarPlay family uses `activityBackgroundTint(nil)` so CarPlay can wrap the tile in the same Liquid Glass as Now Playing — do not paint an opaque plate. While CarPlay Phone UI owns the dashboard, snapshot pushes are skipped so dismissing a call does not stack ghost labels. Declared via `supplementalActivityFamilies([.small])` in `TrailhoundWidget`.
-- **Deep link / App Group:** widget or shortcut request → app foreground → recording; `trailhound://stats/goal` opens Statistics; `trailhound://stats/forecast|recap|routes|achievements` open [Recap](Recap)
+- **Live Activity (iOS 18+):** Lock Screen + Dynamic Island; CarPlay Dashboard uses `activityFamily.small` with four equal columns (vehicle icon, duration, distance, speed). CarPlay is non-interactive (no pause/stop on the tile). The CarPlay family uses `activityBackgroundTint(nil)` so CarPlay can wrap the tile in the same Liquid Glass as Now Playing — do not paint an opaque plate. While CarPlay Phone UI owns the dashboard, snapshot pushes are skipped so dismissing a call does not stack ghost labels. Declared via `supplementalActivityFamilies([.small])` in `MilehoundWidget`.
+- **Deep link / App Group:** widget or shortcut request → app foreground → recording; `milehound://stats/goal` opens Statistics; `milehound://stats/forecast|recap|routes|achievements` open [Recap](Recap)
 - **Care notification tap:** opens Pairing → that vehicle’s care screen
 - **Trip notification tap:** opens that trip on the Trips tab. A missing trip stays in the inbox with a not-found line. See [Notifications](Notifications)
 - **Badge / recap notification tap:** opens Recap gallery or last year’s recap story
@@ -167,8 +167,8 @@ Product decision for auto start/stop: not in-app Bluetooth audio-route; **Shortc
 
 | Target | Contents |
 |--------|----------|
-| `TrailhoundTests` | Recording, pairing, data/migration, ViewModels, export, utilities (incl. live follow), VehicleCare |
-| `TrailhoundUITests` | UI smoke |
+| `MilehoundTests` | Recording, pairing, data/migration, ViewModels, export, utilities (incl. live follow), VehicleCare |
+| `MilehoundUITests` | UI smoke |
 | `scripts/run_tests.sh` | Single entry for local + CI |
 
 When changing SwiftData, update migration tests; do not rely only on empty in-memory containers.
