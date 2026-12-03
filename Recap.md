@@ -32,11 +32,11 @@ January plays the **previous** calendar year; other months are year-to-date. Cor
 
 Cumulative km (100 silver, 1,000 gold, 10,000 teal platinum, 100,000 lavender diamond — the full km ladder stays in the gallery even while locked), plus business / streak / cities / night / corridor ladders and trips, hours, long haul, dawn, weekend, fleet, and countries. Each family has its own color, icon, and idle.
 
-The Recap strip shows **unlocked medals only**. Expand is a plain toolbar glyph on the card; once expanded, collapse is a **44pt Liquid Glass circle** (`GlassToolbarCollapseButton`). The gallery is full screen, with 3D round medals (unlocked first). Medals stay still until the open has settled. Locked badges show formatted progress (km or counts) without spoiling the next non-km tier.
+The Recap strip shows **unlocked medals only**. Expand is a plain toolbar glyph on the card; once expanded, collapse is a **44pt Liquid Glass circle** (`GlassToolbarCollapseButton`). The gallery is full screen, with 3D round medals: most recently unlocked first, then locked badges in catalog order (so the km ladder stays together). Medals stay still until the open has settled. Locked badges show formatted progress (km or counts) without spoiling the next non-km tier.
 
 Share on an unlocked medal is a compact palette-tint chip and exports a **9:16 JPEG story card** (atmosphere, Milehound mark, glass plate, 3D medal + copy). Instagram / Facebook get the image only; WhatsApp / Messages / Mail keep the badge caption — not a title string.
 
-Newly unlocked badges celebrate on Recap (3 s each, then the next) and also land in the notifications inbox with a local banner (tap opens the gallery). Medals already earned from trips that existed before badges shipped show as unlocked without inbox spam; Recap plays that overlay once so missed unlocks can be watched.
+Newly unlocked badges celebrate on Recap (3 s each, then the next) and also land in the notifications inbox with a local banner (tap opens the gallery). Once the gallery has finished growing — and after achievements load on a cold deep link — the newest badge gets a short **spotlight**: a sheen in its medal colour, a steady glow, then a fade, with one haptic and a VoiceOver "new" value. Reduce Motion keeps only the glowing rim. The spotlight clears itself; nothing is stored. Medals already earned from trips that existed before badges shipped show as unlocked without inbox spam; Recap plays that overlay once so missed unlocks can be watched.
 
 ## Frequent routes
 

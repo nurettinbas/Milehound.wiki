@@ -2,7 +2,7 @@
 
 Optional full-screen MapKit view while a trip is recording. Open it from the **map control on the Trips recording card**.
 
-No schema change — presentation, camera math, session-local pins, and an in-memory planned route only. Existing trip data is untouched (manual pauses ≥5s may append a `TripStop` for trip-detail consistency).
+No live-map schema change — presentation, camera math, session-local pins, and an in-memory planned route only (the saved-place list order reads `SavedPlace.createdAt`, added in V25; see [Architecture](Architecture)). Existing trip data is untouched (manual pauses ≥5s may append a `TripStop` for trip-detail consistency).
 
 ## Product flow
 
@@ -20,7 +20,7 @@ While the cover is open, the card’s road animation stays paused (`MilehoundDis
 ## Planned route
 
 1. Tap **Destination**, the chip just above the recording card.
-2. Pick a saved place — one tap at any speed. Typing a place search is locked while the car is moving (over about 7 km/h) unless the trip is paused; the sheet says “Search when stopped” instead.
+2. Pick a saved place — one tap at any speed. Saved places are listed most-driven first (counted from the frequent-route corridors), then newest added, then by name. A long list scrolls inside a fixed-height glass box (`.glassScrollableListCard`) so the search field stays on screen; the box shows about 4.5 rows on a phone, 2.5 on a landscape phone, and 6.5 on the open Duo and iPad, and a short list keeps its own height. Typing a place search is locked while the car is moving (over about 7 km/h) unless the trip is paused; the sheet says “Search when stopped” instead.
 3. Apple Maps driving directions (`MKDirections`) draw as a **lighter, see-through line ahead of the car**, the same width as the trail and in the same hue. The driven part stays the solid trail with a thin white edge; the plan is never drawn beside or under it. A red finish pin marks the destination, and **Show entire route** includes it.
 4. The chip shows **remaining distance · ~arrival time**. Tap it again to change or **Remove route**.
 5. Off the line (3 fixes over 75 m) the route re-plans, at most every 30 s. Within 50 m of the destination the route clears. Offline and “no route found” show in the chip.
@@ -30,6 +30,32 @@ The destination survives closing and reopening the map, is cleared when the trip
 Layouts: phone and landscape phone get a bottom sheet; the open Duo and iPad get a centered form. The top row keeps status and GPS only — GPS on the leading edge, except on the open Duo and the closed landscape cover where it stays trailing, clear of the corner camera.
 
 Drawing: one planned overlay per route (new route or reroute only), inserted under the trail. Progress moves the renderer’s `strokeStart` on the tip’s 10 Hz gate rather than swapping the overlay, so the line shrinks smoothly under the puck with no hitch. The cut only moves forward and searches at most 400 m ahead, so a U-turn or the other carriageway close by cannot make it jump.
+
+## Turn approach
+
+The route card under the back button walks through each junction in five phases (`TurnApproach`):
+
+| Phase | When | Card |
+|-------|------|------|
+| Cruise | Far from the next junction | Thin banner: next-turn icon and instruction, ETA row |
+| Prepare | 500 m before (leaves at 540 m) | Banner focuses on the coming turn |
+| Expanded | 100 m before in town; at speed 8 s ahead, up to 400 m (about 270 m at 120 km/h) | Large plate in a deepened theme colour (white text at 4.5:1 or better) that fills in ten slices as the junction nears. One haptic and one VoiceOver line per junction. A turn that follows closely shows as **Then** |
+| Turn moment | About 10 m or 1.5 s before the junction, for 1.2 s | The turn icon rises into the largest clear square of the map, traces the arm to take once, and sinks back into the card |
+| Settling | 0.5 s after the moment | Back to cruise for the next junction |
+
+- The turn moment never covers the car's puck, the card, the HUD and side controls, the Duo hinge, or the camera housing (`TurnMomentLayout`). With no clear square the card flashes instead. Reduce Motion and pause skip it.
+- Straight-ahead and arrival steps have no moment. A missed turn or reroute empties the card and never fires the moment. A junction first met already at its moment (a fresh route or reroute) never says "now". If GPS lag carries the car past before the moment fires, the card only settles.
+- The countdown between fixes moves on by speed, never more than 1.5 s ahead of the last fix.
+- Icons (`ManeuverKind` + `ManeuverGlyph`) draw the real junction: straight, a turn at its real sharpness, keep / fork as a Y with the other arm dimmed, exit, merge, U-turn, a roundabout ring with the exit number (clockwise in left-hand traffic), and arrival.
+- `RouteCardMetrics` sizes the card from the width it actually got: narrow (under 230 pt: closed Duo upright, Slide Over), regular (every upright iPhone, open Duo upright), wide (landscape phones, the closed cover sideways, iPad, book panes). Short landscape screens lay the expanded card out in one row; accessibility text sizes always stack.
+
+### Route matching
+
+`RouteMatcher` places the car on the planned route the way a driver would: in a window from 40 m behind its last position to at least 200 m ahead (farther at speed or after a gap), only on segments pointing within 100° of the car's heading (above 2 m/s). Position can slip back at most 20 m per fix. After three fixes with nothing near, it searches the whole route again. The old nearest-segment search could land on the other side of a divided road, a parallel street, or an overpass, show that part's (often opposite) turn, and call a missed turn.
+
+### Replaying a drive (DEBUG only)
+
+DEBUG builds record every drive with a destination (`RouteTraceRecorder`) to the app's own `Documents/route-traces/*.jsonl` — never to the support log, never in Release. `scripts/trace_to_fixture.py` turns a trace into a `MilehoundTests/Fixtures/RouteTraces` fixture (`--shift` offsets every coordinate so a committed fixture does not reveal where you drove), and `TurnScenarioReplayTests` replays it and checks what the card showed second by second. See [Setup](Setup).
 
 ## Following the car
 
@@ -54,6 +80,13 @@ Heading only advances when GPS course is trustworthy and speed is high enough (~
 | `PlannedRouteProgress` / `DestinationEntryPolicy` | Projection onto the route, arrival, reroute rules; search lock while moving |
 | `LiveFollowPlannedTrim` | Forward-only `strokeStart` cut that follows the car along the planned line |
 | `RecordingRouteChip` / `LiveFollowDestinationSheet` | Destination chip above the recording card; saved places + search sheet |
+| `SavedPlaceDestinationOrdering` / `DestinationListSizing` | Saved-place order (most driven, newest, name) and the scrolling list height per screen class |
+| `RouteMatcher` | Windowed, heading-aware placement of the car on the planned route |
+| `TurnApproach` | Pure phase machine for the next junction (prepare, expanded slices, turn moment, settling) |
+| `ManeuverKind` / `ManeuverGlyph` | Junction classification from MapKit steps and the drawn junction icon |
+| `RouteCardMetrics` | Route card sizes per width class; clear square for the turn moment; plate colours |
+| `TurnMomentLayer` | The turn moment overlay; reads the approach on its own so the map body does not re-render per fix |
+| `RouteTrace` | DEBUG-only drive recorder and the replay fixture format |
 
 Open sequence (high level):
 
@@ -96,8 +129,12 @@ Unit (in `MilehoundTests`):
 - `AppSettingsLiveFollowMapTests` — 3D preference default + persist
 - `PlannedRouteStoreTests` — set / clear, offline, no route, waits for the first fix, reroute throttle, arrival, decimation, stop and discard clear it, driving along the route never swaps the overlay
 - `PlannedRouteProgressTests` — projection, remaining time, search lock, overlay roles and widths, smooth forward-only trim that ignores a nearby later stretch
+- `RouteMatcherTests` / `RouteMatcherPerformanceTests` — window, heading filter, backtrack limit, reacquire; cost on a long route
+- `TurnApproachTests` — junction classification (Turkish fork text reads as keep, road angle beats a misleading verb), phase thresholds and hysteresis, speed-scaled expand distance, slices that never drain on jitter, one moment per junction, no moment after a reroute, a late pass, arrival, or straight; card width classes, clear square, plate contrast on every theme
+- `TurnScenarioReplayTests` — synthetic drives (divided boulevard out and back, grid city, motorway fork, stopped at the junction) and recorded traces (an I-280 exit sequence) replayed against the expected card
+- `SavedPlaceDestinationOrderingTests` / `DestinationListSizingTests` — destination order and list box height
 
-Snapshot: `LiveFollowPlannedRouteSnapshotTests` — destination sheet on phone, landscape, closed / open Duo and iPad (Light + Dark, search and locked), RTL and accessibility text; route chip states.
+Snapshot: `LiveFollowPlannedRouteSnapshotTests` — destination sheet on phone, landscape, closed / open Duo and iPad (Light + Dark, search and locked), RTL and accessibility text; route chip states; a long saved-place list scrolling on every shell. `TurnApproachSnapshotTests` — prepare, expanded, and moment cards across iPhone SE to Pro Max, landscape, closed / open Duo, iPad (split, Slide Over), RTL, AX text, and the full glyph sheet.
 
 UI (`MilehoundUITests`, `-UITesting.plannedRouteSeed`): pick a saved place → estimate chip → remove; destination survives closing the map; search locked while moving; iPad centered form.
 

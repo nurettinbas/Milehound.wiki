@@ -69,6 +69,31 @@ Override simulator destination:
 DESTINATION='platform=iOS Simulator,name=iPhone 17,OS=26.5' ./scripts/run_tests.sh
 ```
 
+Focused runs with live progress, hang detection, and resume (`scripts/test_focus.py`, Python 3, no packages):
+
+```bash
+python3 scripts/test_focus.py                               # turn-guidance suite
+python3 scripts/test_focus.py --only RouteMatcherTests      # one class (repeatable; Class/testName for one test)
+python3 scripts/test_focus.py --suite all                   # every unit test class
+python3 scripts/test_focus.py --resume                      # unfinished + failed tests of the last run
+python3 scripts/test_focus.py --no-build --failed           # rerun last failures without building
+```
+
+Each test gets 60 s (at most 180 s). A test that stops moving for 90 s has its stack sampled to `build/test-focus/hang-*.txt`. Results land in `build/test-focus/last-run.json` as they finish, so an interrupted run resumes where it stopped.
+
+### Replaying a confusing drive
+
+DEBUG builds record every drive with a destination to `Documents/route-traces/*.jsonl` in the app container (never the support log, never in Release). Turn one into a regression test:
+
+```bash
+python3 scripts/trace_to_fixture.py trace.jsonl --print-timeline
+python3 scripts/trace_to_fixture.py trace.jsonl --name kadikoy-fork \
+    --from 120 --to 300 --expect 210-236:right --shift 0.0123,-0.0456
+python3 scripts/test_focus.py --only TurnScenarioReplayTests
+```
+
+`--shift` moves every coordinate by a fixed offset so a committed fixture does not reveal where you drove. See [Live Follow](Live-Follow#turn-approach).
+
 CI runs the same script on every push and pull request to `main` via `.github/workflows/ios-tests.yml`.
 
 ## Siri Shortcuts and auto-recording
