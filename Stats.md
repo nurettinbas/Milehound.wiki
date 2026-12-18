@@ -4,7 +4,7 @@ The Stats tab is a **List** of glass cards — one chrome, not three. Colors fol
 
 Year recap, badges, frequent routes, month forecast, and year awards live on the **[Recap](Recap)** tab — not here.
 
-Premium derived caches shipped with schema **V21**. Estimated fuel volume fields are **V22**. See [Architecture](Architecture).
+Premium derived caches shipped with schema **V21**. Estimated fuel volume fields are **V22**. The Ask panel and the why sentence add no schema. See [Architecture](Architecture).
 
 ## Layout
 
@@ -15,6 +15,8 @@ Premium derived caches shipped with schema **V21**. Estimated fuel volume fields
 5. **Daily / vehicles / categories** — existing swipe pagers, each in a full-width card. Section titles sit on the card: Daily, Weekday, Split, Vehicles, Categories.
 
 Phone Stats puts **Summary** on the goal card and the period inside the hero card and the metrics grid. As you scroll, that title stays on the card while the card shortens from the top. Once only the title strip is left, the strip fades out where it sits and fades back in when you scroll down. The filter card stays in the list.
+
+With Apple Intelligence available and **Settings → Apple Intelligence Suggestions** on, the filter card carries a trailing **Ask** button (hidden while recording, so the card keeps its old layout without a model). The answer uses the same loaders as this tab. When distance changed clearly against the previous period, one generated sentence under the summary metrics grid says why, from the facts already on screen; it loads after the snapshot and never re-renders the page. See [Apple Intelligence](Apple-Intelligence).
 
 Place, journal, or category chips hide expense MoM and vehicle $/km (those filters have no expense dimension). The goal ring stays unfiltered.
 

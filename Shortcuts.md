@@ -37,6 +37,14 @@ Wizard trigger, checklist, and last test live in `UserDefaults` (`shortcuts.setu
 
 App Intents: **Start trip**, **Pause trip**, **Resume trip**, **End trip**. Start trip requires **Vehicle**. Widget, Live Activity, and deep links use the same recording bridge.
 
+**Start trip with this vehicle** is donated when you start from the toolbar, so Siri suggestions learn which car you use. Nothing is donated during a recording.
+
+## Questions
+
+Read-only intents sit next to the recording ones: **Period summary** (distance), **Expense question** (twelve questions — total, by category, a category’s share, fuel spend with litres, cost per km, change from the previous period, top category, month-end forecast, by vehicle, monthly average, upcoming installments, last fill-up), **Next service**, **Fuel range**, and **Last trip**. **Open trip** and **Open vehicle** back the Spotlight results.
+
+They give the same answer as the in-app Ask panel, from the same loaders as Stats. Answers need the device unlocked and return a locked sentence while App Lock guards the app. Details: [Apple Intelligence](Apple-Intelligence).
+
 The first manual **Start** in the app shows a one-time **Eyes on the road** reminder: do not use the phone while driving; a passenger uses the map and controls. Shortcut and automation starts record on their own and never show it.
 
 ## Related
@@ -45,6 +53,7 @@ The first manual **Start** in the app shows a one-time **Eyes on the road** remi
 - Run / Siri: [Setup](Setup)
 - Architecture intents: [Architecture](Architecture)
 - Vehicle profiles: [Vehicle Care](Vehicle-Care)
+- Questions and the Ask panel: [Apple Intelligence](Apple-Intelligence)
 
 ## See also
 

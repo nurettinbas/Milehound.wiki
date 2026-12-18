@@ -42,7 +42,9 @@ A **Travel** chip next to the favorite-place filter (independent per tab). Place
 
 - New model `TravelJournal` (title, date range, optional note, denormalized trip count / distance / fuel, mosaic cover).
 - Optional `Trip.journalID` + relationship (`deleteRule: .nullify`).
-- Existing trips open unassigned. Live tip schema is **V24** (odometer anchor on vehicles); journals themselves are unchanged after V19.
+- Existing trips open unassigned. Live tip schema is **V26** (fill-up litres and tank capacity on vehicles and expenses); journals themselves are unchanged after V19.
+
+Trips search understands dates (*dün*, *last week*, *bu ay*, *March*) plus any other words, without hiding results the old text search found. See [Apple Intelligence](Apple-Intelligence).
 
 List rows read denormalized totals. Do not fault `trips` or GPS points while scrolling. Mosaic cover thumbs come from `TripMapSnapshotCache` and follow Light/Dark **and** the selected palette (same as trip-list maps and trip share cards).
 
