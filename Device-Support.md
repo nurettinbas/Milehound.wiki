@@ -27,6 +27,8 @@ A partially open Duo hinge keeps those seams on the fold. One atmosphere covers 
 - **Fold vertical:** detail cards fill the leading screen and the route map fills the trailing screen. Turning either way keeps the open trip on screen. That page has no sheet grabber. After a turn, fold, or unfold, the route glides back to the center of the map that is still visible.
 - Badges, Frequent routes, and month-forecast close circles sit on the **leading** side so they clear the camera and status cluster. Open landscape Badges is four columns. Open landscape Recap cards break on the fold (45/55) rather than in equal halves, so the side tab does not pull the seam off the notch. Upright Duo packs the four Recap hubs into two equal columns from the top: Year in Review then Frequent routes, Badges then This month’s forecast. The year recap story stays full width under them. Daily distance on Statistics is a titled card on the trailing column in both the upright fold and the landscape book. Statistics chart dates shrink to fit each half. The fold gutter stays empty.
 
+The live-map route card sizes itself to the width it gets, from the closed Duo cover to a landscape phone and iPad, and sits in one row on short landscape screens. A median U-turn shows as one U-turn on every one of those postures. See [Live Follow](Live-Follow).
+
 The **Ask** panel follows the same gate: a bottom glass panel on a normal phone, the closed cover, upright Duo, and narrow Split View; the trailing pane on the open book and the wide landscape iPhone, never across the hinge; a floating trailing panel on full-size iPad. See [Apple Intelligence](Apple-Intelligence).
 
 The year recap story on iPhone stays portrait, including when the phone is already sideways. The open book and iPad keep that story as a vertical 9:16 column.
@@ -54,6 +56,6 @@ Landscape only: vehicle detail is 40/60 (profile, then tracking and expenses), a
 - [Recap](Recap) — 45/55 card columns
 - [Appearance](Appearance) — Settings 40/60 on the book; iPad portrait is 30/70
 - [Notifications](Notifications) — inbox preview on the book and on iPad
-- [Live Follow](Live-Follow) — route overview clear of the recording card
+- [Live Follow](Live-Follow) — route overview clear of the recording card; U-turn card on every posture
 - [Apple Intelligence](Apple-Intelligence) — Ask panel on each posture
 - [Home](Home)
